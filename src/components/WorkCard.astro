@@ -44,12 +44,14 @@ const summaryWords = summary.split(' ');
       )
     }
   </p>
+  <div class="card__text reveal-text">
   <h3 class="card__title">
     {titleWords.map((w, i) => <><span class="word" style={`--i:${i}`}>{w}</span>{' '}</>)}
   </h3>
   <p class="card__summary">
     {summaryWords.map((w, i) => <><span class="word" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}
   </p>
+  </div>
 </article>
 
 <style>
@@ -77,12 +79,12 @@ const summaryWords = summary.split(' ');
   .card .word {
     display: inline-block;
   }
-  .card.reveal .word {
+  .card .reveal-text .word {
     opacity: 0;
     filter: blur(8px);
     transform: translateY(4px);
   }
-  .card.reveal.is-visible .word {
+  .card .reveal-text.is-visible .word {
     animation: word-in 0.6s var(--ease-out) calc(0.15s + var(--i) * 0.045s) forwards;
   }
   @keyframes word-in {
@@ -93,7 +95,7 @@ const summaryWords = summary.split(' ');
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card.reveal .word {
+    .card .reveal-text .word {
       opacity: 1;
       filter: none;
       transform: none;

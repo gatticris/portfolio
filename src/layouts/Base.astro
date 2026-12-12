@@ -29,19 +29,25 @@ const t = useText(lang);
     <slot />
 
     <script>
-      // Fade/slide elements in the first time they scroll into view.
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
+      // Add 'is-visible' the first time an element scrolls into view.
+      // .reveal blocks fade/slide in as soon as they enter; .reveal-text (word-by-word
+      // text) waits until it is well inside the screen, so the animation is actually seen.
+      const watch = (selector: string, bottomMargin: string) => {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
             }
-          }
-        },
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+          },
+          { rootMargin: `0px 0px -${bottomMargin} 0px` },
+        );
+        document.querySelectorAll(selector).forEach((el) => io.observe(el));
+      };
+      watch('.reveal', '8%');
+      watch('.reveal-text', '10%');
     </script>
   </body>
 </html>
