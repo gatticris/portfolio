@@ -1,0 +1,42 @@
+// Loads the text for a language. Every language file has the same keys.
+import en from './en.json';
+
+export const languages = { en } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export function useText(lang: Lang = defaultLang) {
+  return languages[lang];
+}
+
+const escape = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * Turns plain text from the language file into HTML:
+ *  ==text==  -> highlighted (blue) text
+ *  new line  -> line break
+ */
+export function rich(text: string): string {
+  return escape(text)
+    .replace(/==([\s\S]+?)==/g, '<mark>$1</mark>')
+    .replace(/\n/g, '<br />');
+}
+
+/** Same as rich(), but each line of the text becomes its own paragraph. */
+export function richParagraphs(text: string): string[] {
+  // A highlight may continue onto the next line: close and reopen it there.
+  let open = false;
+  return text.split('\n').map((line) => {
+    let out = (open ? '==' : '') + line;
+    const marks = (line.match(/==/g) ?? []).length;
+    if (marks % 2 === 1) open = !open;
+    if (open) out += '==';
+    return rich(out);
+  });
+}
+
+/** Same as rich(), with every word wrapped in its own span (keeps line breaks identical to the Framer site). */
+export function richWords(text: string): string {
+  return rich(text).replace(/(^|>|\s)([^<>\s]+)(?=\s|<|$)/g, '$1<span class="word">$2</span>');
+}

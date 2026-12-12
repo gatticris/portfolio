@@ -1,0 +1,140 @@
+---
+import WorkCard from './WorkCard.astro';
+import Icon from './Icon.astro';
+import { useText, type Lang } from '../i18n';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = useText(Astro.props.lang);
+
+// Cover images, matched to projects by their "id" in the text file.
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.{png,jpg,jpeg,webp}', { eager: true });
+const coverFor = (id: string) => {
+  const hit = Object.entries(covers).find(([path]) => path.includes(`/${id}.`));
+  if (!hit) throw new Error(`No cover image found for project "${id}" in src/assets/work/`);
+  return hit[1].default;
+};
+---
+
+<section class="work" aria-label={t.work.heading}>
+  {
+    t.work.items.map((item, i) => (
+      <WorkCard
+        client={item.client}
+        field={item.field}
+        title={item.title}
+        summary={item.summary}
+        image={coverFor(item.id)}
+        imageAlt={item.imageAlt}
+        comingSoon={'comingSoon' in item && item.comingSoon}
+        comingSoonLabel={t.work.comingSoon}
+        eager={i === 0}
+      />
+    ))
+  }
+</section>
+
+<!-- Floating "View case study" label that follows the mouse over project cards -->
+<div class="cursor-pill" aria-hidden="true">
+  <span class="cursor-pill__label">{t.work.viewCaseStudy}</span>
+  <span class="cursor-pill__icon"><Icon name="plus" size={18} /></span>
+</div>
+
+<script>
+  const pill = document.querySelector<HTMLElement>('.cursor-pill');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (pill && finePointer) {
+    let x = 0,
+      y = 0,
+      px = 0,
+      py = 0,
+      raf = 0;
+    const tick = () => {
+      px += (x - px) * 0.25;
+      py += (y - py) * 0.25;
+      pill.style.transform = `translate3d(${px + 20}px, ${py - 24}px, 0)`;
+      raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    document.querySelectorAll<HTMLElement>('[data-cursor="case"]').forEach((card) => {
+      card.addEventListener('pointerenter', (e) => {
+        x = px = e.clientX;
+        y = py = e.clientY;
+        tick();
+        pill.classList.add('is-on');
+      });
+      card.addEventListener('pointermove', move);
+      card.addEventListener('pointerleave', () => pill.classList.remove('is-on'));
+    });
+  }
+</script>
+
+<style>
+  .work {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    margin-top: -30px;
+    padding: 0 54px 32px;
+  }
+
+  .cursor-pill {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 4px 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s,
+      scale 0.3s var(--ease-out);
+  }
+  .cursor-pill.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  .cursor-pill__label {
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 19px;
+    line-height: 1;
+    color: #000;
+    white-space: nowrap;
+  }
+  .cursor-pill__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #000;
+    color: #fff;
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .work {
+      margin-top: -24px;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .work {
+      margin-top: 0;
+      padding: 0 0 32px;
+    }
+  }
+</style>

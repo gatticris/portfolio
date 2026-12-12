@@ -1,0 +1,82 @@
+---
+import { useText, richWords, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  count: number;
+}
+const t = useText(Astro.props.lang);
+---
+
+<section class="hero">
+  <h2 class="hero__headline" set:html={richWords(t.hero.headline)} />
+  <p class="hero__aside">{t.hero.aside}</p>
+
+  <div class="section-head hero__work-head">
+    <h3>{t.work.heading}</h3>
+    <p class="section-head__count">({Astro.props.count})</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: sticky;
+    top: 30px;
+    height: 672px;
+    padding: 80px 54px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__headline {
+    max-width: 650px;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .hero__headline :global(.word) {
+    display: inline-block;
+  }
+  .hero__headline :global(mark) {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .hero__aside {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
+  .hero__work-head {
+    margin-top: auto;
+    margin-bottom: 61px;
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .hero {
+      top: 24px;
+      height: 504px;
+      padding-top: 32px;
+    }
+    .hero__headline {
+      font-size: 28px;
+      text-wrap: balance;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .hero {
+      top: 30px;
+      height: 438px;
+      padding: 0;
+    }
+    .hero__headline {
+      font-size: 24px;
+    }
+    .hero__work-head {
+      margin-bottom: 20px;
+    }
+  }
+</style>

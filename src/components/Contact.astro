@@ -1,0 +1,258 @@
+---
+import Icon from './Icon.astro';
+import { useText, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = useText(Astro.props.lang);
+const c = t.contact;
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h3 id="contact-title" class="contact__label">{c.heading}</h3>
+
+  <p class="contact__big">
+    <span class="contact__line contact__line--wide">
+      {c.line1}
+      <button class="contact__top" type="button" aria-label={c.backToTop}>
+        <Icon name="arrow-up-right" size={46} />
+      </button>
+    </span>
+    <span class="contact__line contact__line--narrow">
+      {c.line1Mobile}
+      <button class="contact__top" type="button" aria-label={c.backToTop}>
+        <Icon name="arrow-up-right" size={46} />
+      </button>
+    </span>
+    <span class="contact__line contact__line--narrow">{c.line2Mobile}</span>
+    <span class="contact__line">{c.line2}</span>
+  </p>
+
+  <div class="copy">
+    <button class="copy__button" type="button" data-email={c.email}>
+      <span class="copy__tip" aria-hidden="true">{c.copyHint}</span>
+      <span class="copy__texts">
+        <span class="copy__email">{c.email}</span>
+        <span class="copy__done" aria-hidden="true">{c.copied}</span>
+      </span>
+    </button>
+    <a class="copy__mail" href={`mailto:${c.email}`} aria-label={`${t.sidebar.email}: ${c.email}`}>
+      <Icon name="mail" size={20} />
+    </a>
+    <span class="visually-hidden" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.contact__top').forEach((b) =>
+    b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })),
+  );
+
+  document.querySelectorAll<HTMLElement>('.copy').forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>('.copy__button')!;
+    const status = root.querySelector<HTMLElement>('[role="status"]')!;
+    const doneText = root.querySelector<HTMLElement>('.copy__done')!.textContent ?? '';
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const email = button.dataset.email ?? '';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // Older browsers: fall back to a hidden text field.
+        const field = Object.assign(document.createElement('textarea'), { value: email });
+        document.body.append(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      root.classList.add('is-copied');
+      status.textContent = doneText;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        root.classList.remove('is-copied');
+        status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .contact {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    padding: 130px 54px;
+    background: var(--blue);
+    color: #fff;
+  }
+  .contact__label {
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .contact__big {
+    margin-top: 40px;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 150px;
+    line-height: 0.92;
+    letter-spacing: -0.07em;
+  }
+  .contact__line {
+    display: flex;
+    align-items: flex-start;
+    white-space: nowrap;
+  }
+  .contact__line--narrow {
+    display: none;
+  }
+
+  .contact__top {
+    flex: none;
+    width: 110px;
+    height: 110px;
+    margin: 14px 0 0 28px;
+    border-radius: 50%;
+    border: 3px dotted #fff;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    letter-spacing: normal;
+  }
+  .contact__top :global(svg) {
+    width: 46px;
+    height: 46px;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .contact__top:hover :global(svg),
+  .contact__top:focus-visible :global(svg) {
+    transform: rotate(-45deg);
+  }
+
+  .copy {
+    position: relative;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .copy__button {
+    position: relative;
+    padding: 14px 0;
+    border-radius: 50px;
+    font-size: 24px;
+    line-height: 1;
+    color: #fff;
+  }
+  .copy__texts {
+    display: grid;
+  }
+  .copy__email,
+  .copy__done {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.25s,
+      transform 0.3s var(--ease-out);
+  }
+  .copy__done {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .copy.is-copied .copy__email {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .copy.is-copied .copy__done {
+    opacity: 1;
+    transform: none;
+  }
+  .copy__tip {
+    position: absolute;
+    left: -4px;
+    bottom: calc(100% - 6px);
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.2s var(--ease-out);
+  }
+  .copy__button:hover .copy__tip,
+  .copy__button:focus-visible .copy__tip {
+    opacity: 1;
+    transform: none;
+  }
+  .copy__mail {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.2s;
+  }
+  .copy__mail:hover {
+    color: #fff;
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .contact {
+      padding: 96px 54px 48px;
+    }
+    .contact__big {
+      font-size: 80px;
+    }
+    .contact__top {
+      width: 72px;
+      height: 72px;
+      margin: 1px 0 0 18px;
+    }
+    .contact__top :global(svg) {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .contact {
+      padding: 72px 20px 40px;
+    }
+    .contact__label {
+      font-size: 16px;
+    }
+    .contact__big {
+      margin-top: 20px;
+      font-size: 80px;
+    }
+    .contact__line--wide {
+      display: none;
+    }
+    .contact__line--narrow {
+      display: flex;
+    }
+    .contact__top {
+      width: 56px;
+      height: 56px;
+      margin: 9px 0 0 20px;
+    }
+    .contact__top :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+    .copy {
+      margin-top: 19px;
+    }
+    .copy__button {
+      font-size: 20px;
+      padding: 16px 0;
+    }
+  }
+</style>

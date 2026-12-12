@@ -1,0 +1,15 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# full-size source files from Cristina (web copies live in src/assets and public/video)
+originals/
+
+# logs and system files
+npm-debug.log*
+.DS_Store
+.env
+.env.*

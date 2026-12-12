@@ -1,0 +1,178 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  client: string;
+  field: string;
+  title: string;
+  summary: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  comingSoon?: boolean;
+  comingSoonLabel: string;
+  eager?: boolean;
+}
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager } = Astro.props;
+// Words are wrapped one by one so they can blur in, one after another, when the card scrolls into view.
+const titleWords = title.split(' ');
+const summaryWords = summary.split(' ');
+---
+
+<article class:list={['card', 'reveal', { 'card--soon': comingSoon }]}>
+  <div class="card__media" data-cursor={comingSoon ? undefined : 'case'}>
+    <Picture
+      src={image}
+      alt={imageAlt}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={[480, 720, 960, 1440, 1904]}
+      sizes="(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  <p class="card__meta">
+    <span class="card__client">{client}</span>
+    <span class="card__dot" aria-hidden="true"></span>
+    <span>{field}</span>
+    {
+      comingSoon && (
+        <>
+          <span class="card__dot" aria-hidden="true" />
+          <mark class="card__soon">{comingSoonLabel}</mark>
+        </>
+      )
+    }
+  </p>
+  <h3 class="card__title">
+    {titleWords.map((w, i) => <><span class="word" style={`--i:${i}`}>{w}</span>{' '}</>)}
+  </h3>
+  <p class="card__summary">
+    {summaryWords.map((w, i) => <><span class="word" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}
+  </p>
+</article>
+
+<style>
+  .card {
+    padding: 28px 0;
+  }
+  .card + .card {
+    margin-top: 12px;
+  }
+  .card__media {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .card__media :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .card__media[data-cursor]:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  /* word-by-word blur-in of title and summary */
+  .card .word {
+    display: inline-block;
+  }
+  .card.reveal .word {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(4px);
+  }
+  .card.reveal.is-visible .word {
+    animation: word-in 0.6s var(--ease-out) calc(0.15s + var(--i) * 0.045s) forwards;
+  }
+  @keyframes word-in {
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.reveal .word {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+  }
+  .card__media[data-cursor] {
+    cursor: pointer;
+  }
+  .card--soon .card__media :global(img) {
+    opacity: 0.9;
+  }
+
+  .card__meta {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--grey);
+  }
+  .card__client {
+    color: var(--ink-soft);
+  }
+  .card__dot {
+    width: 4px;
+    height: 4px;
+    margin: 0 0 0 -1px;
+    background: var(--grey);
+    transform: rotate(45deg) scale(0.75);
+  }
+  .card__soon {
+    background: rgba(0, 153, 255, 0.18);
+    text-transform: uppercase;
+  }
+  .card--soon .card__meta {
+    font-size: 12px;
+  }
+
+  .card__title {
+    margin-top: 9px;
+    max-width: 600px;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .card__summary {
+    margin-top: 4px;
+    max-width: 600px;
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--grey-warm);
+  }
+
+  @media (max-width: 809.98px) {
+    .card {
+      padding: 24px 0;
+    }
+    .card + .card {
+      margin-top: 0;
+      border-top: 1px solid #d6d6d6;
+    }
+    .card__meta {
+      margin-top: 12px;
+    }
+    .card__title {
+      margin-top: 4px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .card__summary {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+// "Meet me" video: a short silent loop plays by default; the button plays the full video with sound.
+import Icon from './Icon.astro';
+interface Props {
+  caption: string;
+  playLabel: string;
+  pauseLabel: string;
+}
+const { caption, playLabel, pauseLabel } = Astro.props;
+---
+
+<figure class="meet" data-play-label={playLabel} data-pause-label={pauseLabel}>
+  <div class="meet__frame">
+    <video
+      class="meet__preview"
+      src="/video/meet-me-preview.mp4"
+      poster="/video/meet-me-poster.jpg"
+      muted
+      loop
+      autoplay
+      playsinline
+      aria-hidden="true"></video>
+    <video class="meet__full" src="/video/meet-me.mp4" preload="none" playsinline></video>
+    <button class="meet__button" type="button" aria-label={playLabel}>
+      <span class="meet__icon">
+        <Icon name="play" size={26} class="meet__play" />
+        <Icon name="pause" size={22} class="meet__pause" />
+      </span>
+    </button>
+    <svg class="meet__progress" viewBox="0 0 250 313" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        pathLength="1"
+        d="M125 1.5H231.5A17 17 0 0 1 248.5 18.5V294.5A17 17 0 0 1 231.5 311.5H18.5A17 17 0 0 1 1.5 294.5V18.5A17 17 0 0 1 18.5 1.5Z"
+      ></path>
+    </svg>
+  </div>
+  <figcaption class="meet__caption">
+    <span>{caption}</span>
+    <span class="meet__time">0:33</span>
+  </figcaption>
+</figure>
+
+<script>
+  const fmt = (s: number) => {
+    const t = Math.max(0, Math.round(s));
+    return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  };
+  document.querySelectorAll<HTMLElement>('.meet').forEach((root) => {
+    const full = root.querySelector<HTMLVideoElement>('.meet__full')!;
+    const preview = root.querySelector<HTMLVideoElement>('.meet__preview')!;
+    const button = root.querySelector<HTMLButtonElement>('.meet__button')!;
+    const bar = root.querySelector<SVGPathElement>('.meet__progress path')!;
+    const time = root.querySelector<HTMLElement>('.meet__time')!;
+    const { playLabel = '', pauseLabel = '' } = root.dataset;
+
+    const setPlaying = (on: boolean) => {
+      root.classList.toggle('is-playing', on);
+      button.setAttribute('aria-label', on ? pauseLabel : playLabel);
+    };
+    button.addEventListener('click', () => {
+      if (full.paused) {
+        root.classList.add('is-active');
+        full.play();
+        preview.pause();
+      } else {
+        full.pause();
+      }
+    });
+    // The ring is redrawn on every screen frame while playing, so it grows smoothly
+    // (the browser's own time updates only arrive a few times a second).
+    let raf = 0;
+    const draw = () => {
+      if (full.duration) bar.style.strokeDashoffset = String(1 - full.currentTime / full.duration);
+      raf = full.paused ? 0 : requestAnimationFrame(draw);
+    };
+    full.addEventListener('play', () => {
+      setPlaying(true);
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    full.addEventListener('pause', () => setPlaying(false));
+    full.addEventListener('loadedmetadata', () => (time.textContent = fmt(full.duration)));
+    full.addEventListener('timeupdate', () => {
+      if (!full.duration) return;
+      time.textContent = fmt(full.duration - full.currentTime);
+    });
+    full.addEventListener('ended', () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      root.classList.remove('is-active');
+      full.currentTime = 0;
+      bar.style.strokeDashoffset = '1';
+      time.textContent = fmt(full.duration);
+      preview.play();
+    });
+  });
+</script>
+
+<style>
+  .meet {
+    margin: 0;
+    width: 250px;
+  }
+  .meet__frame {
+    position: relative;
+    aspect-ratio: 250 / 313;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #171717;
+    transition: transform 0.4s var(--ease-out);
+    isolation: isolate;
+  }
+  .meet.is-playing .meet__frame {
+    transform: scale(1.03);
+  }
+  .meet video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .meet__preview {
+    opacity: 0.9;
+    transition: opacity 0.3s;
+  }
+  .meet__frame:hover .meet__preview {
+    opacity: 1;
+  }
+  .meet__full {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .meet.is-active .meet__full {
+    opacity: 1;
+  }
+
+  .meet__button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .meet__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(28, 30, 32, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition:
+      transform 0.3s var(--ease-out),
+      opacity 0.3s;
+  }
+  .meet__icon :global(svg) {
+    grid-area: 1 / 1;
+  }
+  .meet__icon :global(.meet__play) {
+    margin-left: 3px;
+  }
+  .meet__icon :global(.meet__pause) {
+    display: none;
+  }
+  .meet__button:hover .meet__icon {
+    transform: scale(1.08);
+  }
+  .meet.is-playing .meet__icon {
+    opacity: 0;
+  }
+  .meet.is-playing .meet__button:hover .meet__icon,
+  .meet.is-playing .meet__button:focus-visible .meet__icon {
+    opacity: 1;
+  }
+  .meet.is-playing .meet__icon :global(.meet__play) {
+    display: none;
+  }
+  .meet.is-playing .meet__icon :global(.meet__pause) {
+    display: block;
+  }
+
+  .meet__progress {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    overflow: visible;
+  }
+  .meet.is-active .meet__progress {
+    opacity: 1;
+  }
+  .meet__progress path {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3px;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+  }
+
+  .meet__caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #777;
+  }
+  .meet__time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .meet {
+      width: 100%;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .meet__preview {
+      opacity: 1;
+    }
+  }
+</style>

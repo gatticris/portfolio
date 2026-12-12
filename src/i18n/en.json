@@ -1,0 +1,145 @@
+{
+  "_howto": "All the words on the English site live in this file. The Italian copy (it.json) has exactly the same keys. Text between ==double equals== is shown highlighted in blue.",
+
+  "meta": {
+    "lang": "en",
+    "title": "Cristina Gatti — Product Designer",
+    "description": "Product Designer working across UX, product, and visual design. Explore selected projects and case studies."
+  },
+
+  "intro": {
+    "hello": "Ciao!",
+    "tagline": "Product Designer — Portfolio 2026"
+  },
+
+  "sidebar": {
+    "status": "Available for work",
+    "location": "Based in Italy",
+    "locationNote": "Open to hybrid opportunities near the Milan area",
+    "videoCaption": "Meet me :)",
+    "videoPlay": "Play video with sound",
+    "videoPause": "Pause video",
+    "name": "Cristina Gatti",
+    "bio": "I used to work in customer support. Now I design products that prevent those support tickets.",
+    "resume": "Resume",
+    "resumeUrl": "https://drive.google.com/file/d/1eDbizVt9xkxoJ_p6fodBu_qrE4cKClgl/view?usp=sharing",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/gatticristina/"
+  },
+
+  "hero": {
+    "headline": "Product Designer with 4+ years of experience across product, UX, web, and marketing — ==from research and strategy to design and launch.==",
+    "aside": "(ex-customer support, receptionist, communication assistant & cookie quality inspector)"
+  },
+
+  "work": {
+    "heading": "Selected work",
+    "viewCaseStudy": "View case study",
+    "comingSoon": "Coming soon",
+    "items": [
+      {
+        "id": "yeelds",
+        "client": "Yeelds",
+        "field": "DeFi / Yield Discovery",
+        "title": "An early idea, and a working MVP.",
+        "summary": "Defining a new product from the ground up, from brand identity to UX/UI.",
+        "imageAlt": "Yeelds app screens next to the line “Scout the best yields & Understand the risks”"
+      },
+      {
+        "id": "homeserve",
+        "client": "HomeServe Germany",
+        "field": "B2C Insurance",
+        "title": "A proven service. A different market.",
+        "summary": "Finding what would make an unfamiliar product worth choosing.",
+        "imageAlt": "A tradesperson arriving at a front door, with a HomeServe phone notification confirming the service request"
+      },
+      {
+        "id": "metrom",
+        "client": "Metrom",
+        "field": "Web3 / DeFi",
+        "title": "A new foundation for Metrom.",
+        "summary": "Bringing structure to an evolving product.",
+        "imageAlt": "Metrom interface pieces: date picker, token selector and a “Campaign published” message"
+      },
+      {
+        "id": "metiq",
+        "client": "Metiq",
+        "field": "Wellness / Sound",
+        "title": "A sound app, built around simplicity and focus.",
+        "summary": "Designing a distraction-free sound experience with offline listening and no ads.",
+        "imageAlt": "Metiq app screens on Android phones, with the line “No ads. Fully offline.”"
+      },
+      {
+        "id": "ostrom",
+        "client": "Ostrom",
+        "field": "B2C Energy",
+        "title": "What if your EV could earn while it charges?",
+        "summary": "Designing Ostrom’s NeoGrid® experience.",
+        "imageAlt": "A phone lock screen showing an Ostrom NeoGrid weekly summary notification, next to an electric car"
+      },
+      {
+        "id": "hundoclub",
+        "client": "HundoClub",
+        "field": "B2C / Social Gaming",
+        "title": "All your games. One place to celebrate them.",
+        "summary": "Co-creating Hundo Club, a platform to track progress, collect rewards, and connect with other players.",
+        "imageAlt": "The HundoClub app icon on a phone home screen, next to the HundoClub logo",
+        "comingSoon": true
+      }
+    ]
+  },
+
+  "testimonials": {
+    "heading": "Words from people I've worked with",
+    "items": [
+      {
+        "id": "federico",
+        "name": "Federico Luzzi",
+        "role": "Co-Founder, CTO at Metrom",
+        "date": "July 12, 2026",
+        "quote": "\"Cristina was never afraid to question things or say when she thought we could do something better. ==She’d often come back with a different idea or point of view, which I really appreciated.==\nWe’d had a pretty frustrating experience with a designer before she joined, so it was honestly a breath of fresh air having her on the team.\""
+      },
+      {
+        "id": "esther",
+        "name": "Esther Huber",
+        "role": "Lean Innovation & UX Research",
+        "date": "July 7, 2025",
+        "quote": "==\"Cristina is incredibly reliable: if you ask her for something, she’ll not only deliver but overdeliver, without ever needing a reminder.==\nShe always meets her deadlines, and on top of that, she’s wonderfully creative, the designs she creates are always clever and innovative, turning even the simplest idea or phrase into something genuinely exciting.\""
+      },
+      {
+        "id": "astrid",
+        "name": "Astrid Bloor",
+        "role": "International Marketing Executive",
+        "date": "June 4, 2025",
+        "quote": "==\"She had a transformative impact on our project, both on the product and on team collaboration.== Her keen eye for design, combined with a deep understanding of user experience, results in visually stunning and highly functional products. She seamlessly integrates feedback while bringing her unique flair, ==consistently meets tight deadlines with impressive speed and flexibility,== and fosters a positive team dynamic.\""
+      },
+      {
+        "id": "carlos",
+        "name": "Carlos Parga",
+        "role": "Product Manager, Founder of Aldea Studio",
+        "date": "October 26, 2024",
+        "quote": "\"She brought creativity and freshness from day one. When I met Cristina 3 years ago, she was a junior designer, fresh out of a bootcamp. Even then, she was already better than half the designers I've encountered.\n==We've worked together on 4 projects, and in each one, she brought a creativity and freshness that never seemed to run out.\"=="
+      },
+      {
+        "id": "besart",
+        "name": "Besart Çopa",
+        "role": "Ex Co-Founder, CEO at Chestr",
+        "date": "July 19, 2022",
+        "quote": "\"Cristina delivers great design, fast and smoothly. ==She has a natural design sense and a great work ethic.==\nShe was able to redesign our mobile, web, and the extension looks in record time, all while ==maintaining an execellent communication line.\"=="
+      }
+    ]
+  },
+
+  "contact": {
+    "heading": "Contact",
+    "line1": "Let’s work",
+    "line2": "together.",
+    "line1Mobile": "Let’s",
+    "line2Mobile": "work.",
+    "email": "cristina.gatti@proton.me",
+    "copyHint": "Copy email",
+    "copied": "Copied to clipboard!",
+    "backToTop": "Back to top"
+  }
+}

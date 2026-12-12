@@ -1,0 +1,90 @@
+---
+// The whole homepage for one language. pages/index.astro (and later pages/it/index.astro) just pick the language.
+import Base from '../layouts/Base.astro';
+import Intro from './Intro.astro';
+import Sidebar from './Sidebar.astro';
+import Hero from './Hero.astro';
+import WorkList from './WorkList.astro';
+import Testimonials from './Testimonials.astro';
+import Contact from './Contact.astro';
+import { useText, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useText(lang);
+const publishedCount = t.work.items.filter((i) => !('comingSoon' in i && i.comingSoon)).length;
+---
+
+<Base lang={lang}>
+  <Intro lang={lang} />
+  <div class="page">
+    <Sidebar lang={lang} />
+    <main class="main">
+      <div class="main__stack">
+        <Hero lang={lang} count={publishedCount} />
+        <WorkList lang={lang} />
+        <Testimonials lang={lang} />
+      </div>
+      <Contact lang={lang} />
+    </main>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 20px;
+  }
+  .main__stack {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+  }
+  /* thin divider between sidebar and content (drawn on top, takes no space) */
+  .main__stack::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: #e5e5e5;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .main__stack {
+    padding-top: 30px;
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .main__stack {
+      padding-top: 24px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .page {
+      display: block;
+    }
+    .main {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .main__stack {
+      padding-top: 0;
+    }
+  }
+</style>

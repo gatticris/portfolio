@@ -1,0 +1,234 @@
+---
+import Icon from './Icon.astro';
+import MeetVideo from './MeetVideo.astro';
+import { useText, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = useText(Astro.props.lang);
+const s = t.sidebar;
+const links = [
+  { icon: 'file', label: s.resume, href: s.resumeUrl, external: true },
+  { icon: 'mail', label: s.email, href: `mailto:${t.contact.email}`, external: false },
+  { icon: 'linkedin', label: s.linkedin, href: s.linkedinUrl, external: true },
+] as const;
+---
+
+<aside class="sidebar">
+  <div class="sidebar__inner">
+    <div class="sidebar__status">
+      <p class="status">
+        <span class="status__dot" aria-hidden="true"></span>
+        <mark>{s.status}</mark>
+      </p>
+      <p class="sidebar__location">{s.location}</p>
+      <p class="sidebar__note">{s.locationNote}</p>
+    </div>
+
+    <MeetVideo caption={s.videoCaption} playLabel={s.videoPlay} pauseLabel={s.videoPause} />
+
+    <div class="sidebar__about">
+      <h1 class="sidebar__name">{s.name}</h1>
+      <p class="sidebar__bio">{s.bio}</p>
+    </div>
+
+    <nav class="sidebar__links">
+      {
+        links.map((l) => (
+          <a
+            class="sidebar__link"
+            href={l.href}
+            {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            <Icon name={l.icon} size={17} />
+            <span>{l.label}</span>
+            <Icon name="arrow-right" size={17} class="sidebar__arrow" />
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: 0 0 25%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px;
+  }
+  .sidebar__inner {
+    height: 100%;
+    padding-top: 96px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.03em;
+  }
+  .status mark {
+    padding: 0 1px;
+  }
+  .status__dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--blue);
+  }
+  .status__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--blue);
+    animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    to {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  .sidebar__location {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.03em;
+  }
+  .sidebar__note {
+    max-width: 250px;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--grey);
+  }
+
+  .sidebar__inner > :global(.meet) {
+    margin-top: 44px;
+  }
+
+  .sidebar__about {
+    margin-top: 28px;
+  }
+  .sidebar__name {
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+  }
+  .sidebar__bio {
+    margin-top: 4px;
+    max-width: 320px;
+    text-wrap: balance;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
+
+  .sidebar__links {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .sidebar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: -0.03em;
+    transition: color 0.2s;
+  }
+  .sidebar__link :global(svg) {
+    flex: none;
+  }
+  .sidebar__link :global(.sidebar__arrow) {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 0.2s,
+      transform 0.25s var(--ease-out);
+  }
+  .sidebar__link:hover,
+  .sidebar__link:focus-visible {
+    color: var(--blue);
+  }
+  .sidebar__link:hover :global(.sidebar__arrow),
+  .sidebar__link:focus-visible :global(.sidebar__arrow) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Tablet */
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .sidebar {
+      padding: 16px 0 16px 16px;
+    }
+    .sidebar__inner {
+      padding-top: 40px;
+    }
+    .sidebar__note,
+    .sidebar__bio {
+      max-width: none;
+    }
+    .sidebar__about {
+      margin-top: 28px;
+    }
+    .sidebar__bio {
+      margin-top: 5px;
+    }
+  }
+
+  /* Phone: sidebar sits on top and the rest of the page slides over it */
+  @media (max-width: 809.98px) {
+    .sidebar {
+      flex: none;
+      height: auto;
+      padding: 20px 20px 40px;
+    }
+    .sidebar__inner {
+      padding-top: 0;
+    }
+    .status {
+      font-size: 12px;
+      line-height: 16.8px;
+    }
+    .sidebar__location {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .sidebar__note {
+      max-width: none;
+      font-size: 13px;
+    }
+    .sidebar__inner > :global(.meet) {
+      margin-top: 25px;
+    }
+    .sidebar__about {
+      margin-top: 23px;
+    }
+    .sidebar__bio {
+      max-width: none;
+      font-size: 14px;
+    }
+    .sidebar__links {
+      margin-top: 20px;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

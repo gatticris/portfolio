@@ -1,0 +1,143 @@
+---
+// Opening animation: blue screen, "Ciao!" types in, then the screen splits open.
+import type { Lang } from '../i18n';
+import { useText } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = useText(Astro.props.lang);
+const letters = [...t.intro.hello];
+---
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__half intro__half--top">
+    <p class="intro__hello">
+      {letters.map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}
+    </p>
+  </div>
+  <div class="intro__half intro__half--bottom">
+    <p class="intro__tagline">{t.intro.tagline}</p>
+  </div>
+  <div class="intro__shade"></div>
+</div>
+
+<script>
+  const intro = document.getElementById('intro');
+  if (intro) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      intro.remove();
+    } else {
+      document.documentElement.classList.add('intro-running');
+      const done = () => {
+        intro.remove();
+        document.documentElement.classList.remove('intro-running');
+      };
+      intro.querySelector('.intro__shade')?.addEventListener('animationend', done);
+      setTimeout(done, 4500); // safety net
+    }
+  }
+</script>
+
+<style>
+  :global(html.intro-running) {
+    overflow: hidden;
+  }
+
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    --open: 2.15s; /* when the screen starts to split */
+  }
+
+  .intro__half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background: var(--blue);
+    display: flex;
+    justify-content: center;
+    animation: 0.75s cubic-bezier(0.65, 0, 0.35, 1) var(--open) forwards;
+  }
+  .intro__half--top {
+    top: 0;
+    align-items: flex-end;
+    animation-name: slide-up;
+  }
+  .intro__half--bottom {
+    bottom: 0;
+    height: 49.5%;
+    align-items: flex-start;
+    animation-name: slide-down;
+  }
+
+  .intro__hello {
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 49px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: #fff;
+    -webkit-text-stroke: 0.3px #fff;
+    padding-bottom: 6px;
+    transform-origin: 50% 100%;
+    animation: hello-settle 0.45s var(--ease-out) 0.75s both;
+  }
+  .intro__hello span {
+    display: inline-block;
+    animation: letter-in 0.3s var(--ease-out) calc(0.2s + var(--i) * 0.09s) both;
+  }
+
+  .intro__tagline {
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    padding-top: 14px;
+    animation: fade-in 0.5s ease 1.05s both;
+  }
+
+  /* dark veil over the page that lifts as the screen opens */
+  .intro__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.35);
+    animation: fade-out 0.6s ease calc(var(--open) + 0.35s) forwards;
+  }
+
+  @keyframes letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+  @keyframes hello-settle {
+    from {
+      transform: scale(1.6);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-up {
+    to {
+      transform: translateY(-101%);
+    }
+  }
+  @keyframes slide-down {
+    to {
+      transform: translateY(101%);
+    }
+  }
+</style>
