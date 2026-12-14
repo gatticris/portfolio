@@ -30,11 +30,13 @@ const escape = (s: string) =>
 
 /**
  * Turns plain text from the language file into HTML:
- *  ==text==  -> highlighted (blue) text
- *  new line  -> line break
+ *  ==text==          -> highlighted (blue) text
+ *  [text](https://…) -> link, opened in a new tab
+ *  new line          -> line break
  */
 export function rich(text: string): string {
   return escape(text)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/==([\s\S]+?)==/g, '<mark>$1</mark>')
     .replace(/\n/g, '<br />');
 }

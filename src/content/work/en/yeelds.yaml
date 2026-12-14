@@ -1,0 +1,106 @@
+# Yeelds case study (English). Text and pictures from the gattic.work overlay.
+quote: '"Good opportunities should be easier to find."'
+logo: ../images/yeelds/logo.svg
+title: Discover better yields. Understand the risks.
+subtitle: Turning a DeFi concept into a brand and product experience, from the ground up.
+tags:
+  - { label: My role, value: Product & Brand Designer }
+  - { label: Industry, value: DeFi · Web3 }
+  - { label: Duration, value: 3 months }
+link: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
+about: |
+  Yeelds is an early-stage DeFi platform designed to help users discover, compare and better understand yield opportunities across decentralized finance protocols.
+  The project aims to bring clarity to a complex ecosystem, making it easier to explore potential returns while understanding the risks behind them.
+cover: ../images/yeelds/02.jpg
+coverAlt: The Yeelds web app in a browser window, showing a Morpho yield with its risk signals and opportunity review
+coverUrl: https://yeelds-monorepo.vercel.app/en/opportunities
+
+blocks:
+  - type: text
+    label: Project overview + my role
+    text: |
+      The goal was to turn an early-stage concept into something people could actually see, explore and interact with. I wanted to create a brand that felt modern and approachable, paired with a ==product experience that made navigating DeFi yields feel a little less overwhelming.==
+      Starting from an initial concept, I shaped the ==brand identity== and translated the product vision into a cohesive digital experience, taking it from ==early ideation through wireframes to a complete high-fidelity MVP.==
+  - type: chips
+    items: [{ text: Brand Identity }, { text: MVP Design }, { text: UX/UI Design }, { text: Prototype }]
+  - type: media
+    src: ../images/yeelds/03.jpg
+    alt: Yeelds brand identity board with the rabbit logo, pink and orange colours, merchandise and the Clash Display and Satoshi typefaces
+
+  - type: text
+    label: Building the brand
+    text: |
+      Before jumping into the product, ==I started by defining Yeelds' visual identity.== The goal was to create something distinctive, fresh and tech-driven, without falling into the typical crypto aesthetic or relying on an overly playful, mascot-style logo.
+  - type: cards
+    cols: 2
+    items:
+      - label: Concept n.1
+        title: The rabbit scout
+        text: |
+          A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
+          The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
+        image: ../images/yeelds/04.png
+        imageAlt: Pencil sketches of the rabbit scout logo
+        imagePosition: bottom
+      - label: Concept n.2
+        title: The planet explorer
+        text: |
+          A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
+          The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
+        image: ../images/yeelds/05.png
+        imageAlt: Pencil sketches of the planet explorer logo
+        imagePosition: bottom
+  - type: text
+    text: As I started sketching and developing some directions, I gradually got a clearer idea of the personality I wanted Yeelds to have and the visual direction that felt right for the brand.
+
+  - type: text
+    label: Creative direction
+    title: Choosing the concept
+    text: |
+      After exploring both concepts, I shared them with the team and voted on our favourite. ==The Rabbit Scout came out as the favourite.==
+      It felt like a good fit for Yeelds, with a playful and curious personality that ==connected nicely with the idea of discovering new opportunities.==
+  - type: ticker
+    height: 460
+    items:
+      - { src: ../images/yeelds/06.png, alt: "Yeelds T-shirt with the rabbit logo and the line “Rabbit scout. Scout the best.”" }
+      - { src: ../images/yeelds/07.png, alt: A Yeelds social media post designed with the rabbit }
+      - { src: ../images/yeelds/08.png, alt: "Yeelds social graphic with the rabbit mascot: “Curious like the Yeelds rabbit?”" }
+      - { src: ../images/yeelds/09.png, alt: "The rejected planet idea on a T-shirt: “Good things orbit here.”" }
+      - { src: ../images/yeelds/10.png, alt: The rejected planet idea as stickers and type }
+
+  - type: text
+    label: UX & wireframes
+    title: The product experience
+    text: |
+      With the visual direction in place, I moved on to understanding the product in more detail.
+      ==I discussed the DeFi market with the founder,== looking at existing platforms, what they were missing, who Yeelds was for and what could make it stand out. We also talked about the ==main problems to solve== and which features should be part of the MVP.
+  - type: cards
+    cols: 2
+    items:
+      - image: ../images/yeelds/board-1.png
+        imageAlt: "Sticky notes under “Market & Differentiation”: Who are the competitors? What do they tell, where do they fail? What's our unique angle? What's the benefit for protocols to be listed here vs elsewhere? What exactly are we solving, and why does it matter? Who feels this pain most strongly? Will they be our audience?"
+      - image: ../images/yeelds/board-2.png
+        imageAlt: "Notes under “What competitors struggle & miss”: a risk layer with safety scoring, historical performance and consistency, and a “flight aggregator style” UX layer that shows the highest yield, safest option and best long term."
+  - type: text
+    text: |
+      Once we had a clearer idea of the product, I started translating these ideas into wireframes, exploring the main screens and organising the content.
+      The wireframes ==gave us a general idea of the platform's structure and main screens.== Since we were working towards a tight launch timeline, we didn't spend time detailing every screen and ==moved fairly quickly into high-fidelity UI design.==
+  - type: ticker
+    height: 340
+    items:
+      - { src: ../images/yeelds/11.png, alt: Yeelds wireframe of a single yield page }
+      - { src: ../images/yeelds/12.png, alt: Yeelds wireframe of the list of all yields }
+      - { src: ../images/yeelds/13.png, alt: Yeelds wireframe of a yield page with filters }
+
+  - type: text
+    label: UI design
+    title: Designing the interface
+    button: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
+    text: |
+      Once the main structure was clear, ==I designed the screens and put together an interactive prototype.== We tested it internally with the team, going through a few rounds of feedback and making adjustments before moving forward with the MVP.
+  - { type: media, src: ../images/yeelds/14.jpg, alt: Yeelds yield discovery dashboard on desktop and phone }
+  - { type: media, src: ../images/yeelds/15.jpg, alt: "Yeelds “Opportunities” table with protocols, APY and risk grades" }
+  - { type: media, src: ../images/yeelds/16.jpg, alt: All yields shown as cards }
+  - { type: media, src: ../images/yeelds/17.jpg, alt: A Morpho yield page on desktop and on a phone }
+  - { type: media, src: ../images/yeelds/18.jpg, alt: Risk profile breakdown of a yield }
+  - { type: media, src: ../images/yeelds/19.jpg, alt: A private deal page with its terms }

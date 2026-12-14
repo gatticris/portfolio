@@ -42,7 +42,7 @@ export async function caseStudies(lang: Lang): Promise<Map<string, CaseStudy>> {
   for (const [id, langs] of byId) {
     const missing = langCodes.filter((l) => !langs.has(l));
     if (missing.length)
-      throw new Error(`Case study "${id}" is missing in: ${missing.join(', ')} (add src/content/work/${missing[0]}/${id}.md)`);
+      throw new Error(`Case study "${id}" is missing in: ${missing.join(', ')} (add src/content/work/${missing[0]}/${id}.yaml)`);
   }
 
   return new Map(all.filter((e) => splitId(e.id).lang === lang).map((e) => [splitId(e.id).id, e]));

@@ -1,4 +1,4 @@
-/* Fonts: self-hosted Geist (body) and Geist Pixel (titles), SIL Open Font License */
+/* Fonts: self-hosted Geist (body), Geist Pixel (titles) and Geist Mono (small case-study labels), SIL Open Font License */
 @font-face {
   font-family: 'Geist';
   src: url('/fonts/Geist-Variable.woff2') format('woff2');
@@ -10,6 +10,13 @@
   font-family: 'Geist Pixel';
   src: url('/fonts/GeistPixel-Square.woff2') format('woff2');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -26,6 +33,7 @@
   --line: #ebebeb;
   --font: 'Geist', system-ui, sans-serif;
   --font-pixel: 'Geist Pixel', 'Geist', monospace;
+  --font-mono: 'Geist Mono', 'Geist', monospace;
   /* fine outline that makes Geist Pixel titles look a little bolder */
   --pixel-stroke: 0.2px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

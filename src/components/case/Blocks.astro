@@ -1,0 +1,752 @@
+---
+// The story of a case study: draws each block from the YAML file, in order.
+import { Picture } from 'astro:assets';
+import Media from './Media.astro';
+import Icon from '../Icon.astro';
+import { rich, richParagraphs } from '../../i18n';
+import type { CaseStudy } from '../../lib/work';
+
+interface Props {
+  blocks: CaseStudy['data']['blocks'];
+}
+const { blocks } = Astro.props;
+const full = '(min-width: 1200px) 900px, (min-width: 810px) 62vw, 100vw';
+let accordionId = 0;
+---
+
+<div class="blocks">
+  {
+    blocks.map((b) => {
+      switch (b.type) {
+        case 'text':
+          return (
+            <section class:list={['b-text', { 'b-text--small': b.small }]}>
+              {b.label && <h2 class="b-label">{b.label}</h2>}
+              {b.title && (
+                <div class="b-title-row">
+                  <h3 class="b-title">{b.title}</h3>
+                  {b.button && (
+                    <a class="b-button" href={b.button.url} target="_blank" rel="noopener">
+                      {b.button.label}
+                      <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  )}
+                </div>
+              )}
+              {b.text && richParagraphs(b.text).map((p) => <p set:html={p} />)}
+            </section>
+          );
+
+        case 'chips':
+          return (
+            <ul class:list={['b-chips', `b-chips--${b.tone}`]}>
+              {b.items.map((c) =>
+                c.url ? (
+                  <li>
+                    <a href={c.url} target="_blank" rel="noopener">{c.text}</a>
+                  </li>
+                ) : (
+                  <li>{c.text}</li>
+                ),
+              )}
+            </ul>
+          );
+
+        case 'media': {
+          const Tag = b.url ? 'a' : 'div';
+          return (
+            <Tag
+              class="b-media"
+              data-caption={b.caption}
+              data-caption-link={b.url ? '' : undefined}
+              {...(b.url ? { href: b.url, target: '_blank', rel: 'noopener' } : {})}
+            >
+              <Media src={b.src} video={b.video} alt={b.alt} sizes={full} />
+            </Tag>
+          );
+        }
+
+        case 'grid':
+          return (
+            <div class="b-grid" style={`--cols:${b.cols};${b.width ? `max-width:${b.width}px` : ''}`}>
+              {b.items.map((m) => (
+                <Media src={m.src} video={m.video} alt={m.alt} sizes={`(min-width: 810px) ${Math.round((b.width ?? 900) / b.cols)}px, 50vw`} />
+              ))}
+            </div>
+          );
+
+        case 'ticker':
+          return (
+            <div class="b-ticker" style={`--h:${b.height}px`} data-caption={b.caption}>
+              <div class="b-ticker__track">
+                {[0, 1].map((copy) => (
+                  <div class="b-ticker__set" aria-hidden={copy === 1 ? 'true' : undefined}>
+                    {b.items.map((m) => (
+                      <Media src={m.src} video={m.video} alt={copy === 1 ? '' : m.alt} sizes={`${m.src ? Math.round((b.height * m.src.width) / m.src.height) : b.height}px`} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+
+        case 'scrollbox':
+          return (
+            <div class="b-scrollbox" data-caption={b.caption} tabindex="0" aria-label={b.alt}>
+              <Picture src={b.src} alt={b.alt} formats={['avif', 'webp']} widths={[b.src.width]} sizes={`${b.src.width}px`} loading="lazy" />
+            </div>
+          );
+
+        case 'cards':
+          return (
+            <div class="b-cards" style={`--cols:${b.cols}`}>
+              {b.items.map((c) => (
+                <article class:list={['b-card', `b-card--img-${c.imagePosition}`]}>
+                  {c.image && (
+                    <div class="b-card__img" style={c.imageHeight ? `height:${c.imageHeight}px` : undefined}>
+                      <Media src={c.image} alt={c.imageAlt} sizes="(min-width: 810px) 450px, 100vw" />
+                    </div>
+                  )}
+                  {(c.label || c.title || c.text) && (
+                    <div class="b-card__text">
+                      {c.label && <p class="b-label">{c.label}</p>}
+                      {c.title && <h4 class="b-card__title" set:html={rich(c.title)} />}
+                      {c.text && richParagraphs(c.text).map((p) => <p class="b-card__body" set:html={p} />)}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          );
+
+        case 'columns':
+          return (
+            <div class="b-columns">
+              {b.items.map((c) => (
+                <div class="b-column">
+                  {c.big && <p class="b-column__big">{c.big}</p>}
+                  <h4 class="b-column__title">{c.title}</h4>
+                  <p class="b-column__text" set:html={rich(c.text)} />
+                </div>
+              ))}
+            </div>
+          );
+
+        case 'accordion': {
+          const name = `acc-${++accordionId}`;
+          return (
+            <div class="b-accordion" data-accordion>
+              <div class="b-accordion__list">
+                {b.items.map((it, i) => (
+                  <details name={name} open={i === 0} data-video={it.video}>
+                    <summary>
+                      <span>{it.title}</span>
+                      <span class="b-accordion__icon" aria-hidden="true">
+                        <Icon name="arrow-right" size={14} />
+                      </span>
+                    </summary>
+                    <p set:html={rich(it.text)} />
+                  </details>
+                ))}
+              </div>
+              <div class="b-phone b-phone--solo">
+                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
+                <video class="b-phone__screen" src={b.items[0].video} autoplay muted loop playsinline preload="metadata" />
+              </div>
+            </div>
+          );
+        }
+
+        case 'phone': {
+          const Tag = b.url ? 'a' : 'div';
+          return (
+            <Tag
+              class="b-phone-scene"
+              data-caption={b.caption}
+              data-caption-link={b.url ? '' : undefined}
+              {...(b.url ? { href: b.url, target: '_blank', rel: 'noopener' } : {})}
+            >
+              <Media src={b.src} alt={b.alt} sizes={full} />
+              <div class="b-phone">
+                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
+                <video class="b-phone__screen" src={b.video} poster={b.video.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata" />
+              </div>
+            </Tag>
+          );
+        }
+      }
+    })
+  }
+</div>
+
+<!-- Caption that follows the mouse over pictures that have one (same style as "View case study" on the homepage) -->
+<div class="cursor-pill" aria-hidden="true">
+  <span class="cursor-pill__label"></span>
+  <span class="cursor-pill__icon"><Icon name="arrow-up-right" size={16} /></span>
+</div>
+
+<script>
+  // Accordion: the phone plays the video of the open row.
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
+    const video = acc.querySelector<HTMLVideoElement>('.b-phone__screen')!;
+    acc.querySelectorAll<HTMLDetailsElement>('details').forEach((d) =>
+      d.addEventListener('toggle', () => {
+        if (d.open && d.dataset.video && !video.src.endsWith(d.dataset.video)) {
+          video.src = d.dataset.video;
+          video.play().catch(() => {});
+        }
+      }),
+    );
+  });
+
+  // Caption pill that follows the mouse.
+  const pill = document.querySelector<HTMLElement>('.cursor-pill');
+  const label = pill?.querySelector<HTMLElement>('.cursor-pill__label');
+  if (pill && label && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, px = 0, py = 0, raf = 0;
+    const tick = () => {
+      px += (x - px) * 0.25;
+      py += (y - py) * 0.25;
+      pill.style.transform = `translate3d(${px + 20}px, ${py - 24}px, 0)`;
+      raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    document.querySelectorAll<HTMLElement>('[data-caption]').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        label.textContent = el.dataset.caption ?? '';
+        pill.classList.toggle('has-link', el.hasAttribute('data-caption-link'));
+        x = px = e.clientX;
+        y = py = e.clientY;
+        tick();
+        pill.classList.add('is-on');
+      });
+      el.addEventListener('pointermove', (e) => {
+        x = e.clientX;
+        y = e.clientY;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      el.addEventListener('pointerleave', () => pill.classList.remove('is-on'));
+    });
+  }
+</script>
+
+<style>
+  .blocks {
+    --text: 18px;
+    font-size: var(--text);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--grey-warm);
+  }
+  .blocks > * + * {
+    margin-top: 40px;
+  }
+  /* more room before a new chapter */
+  .blocks > * + .b-text:has(.b-label) {
+    margin-top: 80px;
+  }
+  .blocks :global(.media) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .blocks :global(mark) {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .blocks :global(a:not([class])) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Text */
+  .b-text {
+    max-width: 760px;
+  }
+  .b-label {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #adadad;
+  }
+  .b-label::before {
+    content: '[';
+  }
+  .b-label::after {
+    content: ']';
+  }
+  .b-title-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+  .b-title {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #0f0f0f;
+  }
+  .b-text > p {
+    margin-top: 14px;
+  }
+  .b-label + p {
+    margin-top: 10px;
+  }
+  .b-title-row + p {
+    margin-top: 12px;
+  }
+  .b-text--small {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .b-text--small > p {
+    margin-top: 0;
+  }
+  .blocks > * + .b-text--small {
+    margin-top: 16px;
+  }
+  .b-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    transition: background 0.2s;
+  }
+  .b-button:hover,
+  .b-button:focus-visible {
+    background: var(--ink);
+  }
+
+  /* Chips */
+  .b-chips {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 18px;
+  }
+  .blocks > * + .b-chips {
+    margin-top: 28px;
+  }
+  .b-chips li,
+  .b-chips a {
+    display: block;
+  }
+  .b-chips--grey li {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--grey-warm);
+  }
+  .b-chips--blue {
+    font-size: 16px;
+  }
+  .b-chips--blue li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--blue-tint);
+    color: var(--blue);
+  }
+
+  /* Pictures */
+  .b-media,
+  .b-phone-scene {
+    display: block;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .b-media[href] :global(.media),
+  .b-phone-scene[href] > :global(.media) {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .b-media[href]:hover :global(.media),
+  .b-phone-scene[href]:hover > :global(.media) {
+    transform: scale(1.03);
+  }
+  .b-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+  .b-grid :global(.media) {
+    border-radius: 12px;
+  }
+  /* A video in a grid takes the height of the pictures next to it */
+  .b-grid:has(:global(img)) {
+    align-items: stretch;
+  }
+  .b-grid :global(video.media) {
+    height: 0;
+    min-height: 100%;
+    object-fit: cover;
+  }
+
+  /* Sliding strip */
+  .b-ticker {
+    overflow: hidden;
+    border-radius: 20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .b-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker 60s linear infinite;
+  }
+  .b-ticker:hover .b-ticker__track {
+    animation-play-state: paused;
+  }
+  .b-ticker__set {
+    display: flex;
+    gap: 16px;
+    padding-right: 16px;
+  }
+  .b-ticker :global(.media) {
+    width: auto;
+    height: var(--h);
+    border-radius: 16px;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b-ticker {
+      overflow-x: auto;
+    }
+    .b-ticker__track {
+      animation: none;
+    }
+  }
+
+  /* Scrollable big picture */
+  .b-scrollbox {
+    height: 640px;
+    overflow: auto;
+    border-radius: 20px;
+    background: #fff;
+    overscroll-behavior: contain;
+  }
+  .b-scrollbox :global(picture),
+  .b-card__img :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .b-scrollbox :global(img) {
+    display: block;
+    max-width: none;
+    width: auto;
+    height: 100%;
+  }
+
+  /* Cards */
+  .b-cards {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 20px;
+  }
+  .b-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .b-card--img-bottom {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .b-card:not(:has(.b-card__text)) {
+    padding: 0;
+    overflow: hidden;
+  }
+  .b-card__img {
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .b-card__img :global(.media) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .b-card:not(:has(.b-card__text)) .b-card__img {
+    border-radius: 0;
+  }
+  .b-card__title {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 20px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #141414;
+  }
+  .b-card .b-label + .b-card__title {
+    margin-top: 6px;
+  }
+  .b-card__body {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #7d7878;
+  }
+
+  /* Columns (with optional big numbers) */
+  .b-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .b-column__big {
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 68px;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    color: #0f0f0f;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #d6d6d6;
+  }
+  .b-column__title {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #141414;
+  }
+  .b-column:not(:has(.b-column__big)) .b-column__title {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #d6d6d6;
+  }
+  .b-column__text {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  /* Accordion + phone */
+  .b-accordion {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 40px;
+    align-items: center;
+  }
+  .b-accordion details {
+    border-bottom: 1px solid #d6d6d6;
+    border-radius: 20px;
+    transition: background 0.3s;
+  }
+  .b-accordion details[open] {
+    background: #fff;
+    border-bottom-color: transparent;
+  }
+  .b-accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px;
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #121212;
+  }
+  .b-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .b-accordion__icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #c8c8c8;
+    display: grid;
+    place-items: center;
+    color: #121212;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .b-accordion details[open] .b-accordion__icon {
+    transform: rotate(90deg);
+  }
+  .b-accordion details p {
+    padding: 0 28px 28px;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  /* Phone with a video inside */
+  .b-phone {
+    position: relative;
+    aspect-ratio: 1736 / 3528;
+  }
+  .b-phone :global(.b-phone__frame) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .b-phone__screen {
+    position: absolute;
+    left: 5%;
+    top: 1.6%;
+    width: 90%;
+    height: 96.8%;
+    object-fit: cover;
+    border-radius: 13% / 6.2%;
+  }
+  .b-phone-scene .b-phone {
+    position: absolute;
+    left: 50%;
+    top: 6.5%;
+    width: 27.8%;
+    transform: translateX(-50%);
+  }
+
+  /* Tablet */
+  @media (max-width: 1199.98px) {
+    .b-columns {
+      gap: 18px;
+    }
+    .b-column__big {
+      font-size: 48px;
+    }
+    .b-column__title {
+      font-size: 20px;
+    }
+    .b-accordion {
+      grid-template-columns: 1fr 200px;
+      gap: 24px;
+    }
+  }
+
+  /* Phone */
+  @media (max-width: 809.98px) {
+    .blocks {
+      --text: 16px;
+    }
+    .blocks > * + * {
+      margin-top: 28px;
+    }
+    .blocks > * + .b-text:has(.b-label) {
+      margin-top: 56px;
+    }
+    .b-title {
+      font-size: 26px;
+    }
+    .b-media,
+    .b-phone-scene,
+    .b-ticker,
+    .b-scrollbox {
+      border-radius: 14px;
+    }
+    .b-scrollbox {
+      height: 420px;
+    }
+    .b-grid {
+      max-width: none !important;
+    }
+    .b-cards,
+    .b-columns {
+      grid-template-columns: 1fr;
+    }
+    .b-accordion {
+      grid-template-columns: 1fr;
+    }
+    .b-accordion .b-phone {
+      width: 220px;
+      margin: 0 auto;
+    }
+    .b-accordion summary {
+      padding: 20px;
+      font-size: 19px;
+    }
+    .b-accordion details p {
+      padding: 0 20px 20px;
+    }
+  }
+
+  /* Caption pill */
+  .cursor-pill {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s,
+      scale 0.3s var(--ease-out);
+  }
+  .cursor-pill.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  .cursor-pill__label {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: #000;
+    white-space: nowrap;
+  }
+  .cursor-pill__icon {
+    display: none;
+    width: 24px;
+    height: 24px;
+    margin-right: -8px;
+    border-radius: 50%;
+    place-items: center;
+    background: #000;
+    color: #fff;
+  }
+  .cursor-pill.has-link .cursor-pill__icon {
+    display: grid;
+  }
+</style>

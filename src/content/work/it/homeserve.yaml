@@ -1,0 +1,146 @@
+# Case study HomeServe (italiano). Traduzione del testo dell'overlay su gattic.work.
+quote: '“La parte difficile non era il design, ma mettere tutti d’accordo su ciò di cui gli utenti avevano davvero bisogno.”'
+logo: ../images/homeserve/logo.svg
+title: Un servizio collaudato. Un mercato diverso.
+subtitle: Aiutare HomeServe Germania a trasformare un servizio assicurativo poco conosciuto in un’esperienza facile da capire e di cui fidarsi.
+credit: { label: Progetto in agenzia con Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
+tags:
+  - { label: Il mio ruolo, value: Product Designer }
+  - { label: Settore, value: B2C · Assicurazioni }
+  - { label: Durata, value: 8 mesi }
+link: { label: Vedi il progetto online, url: https://www.homeserve.de/ }
+about: HomeServe è un fornitore internazionale di assicurazioni e assistenza per la casa, che aiuta milioni di proprietari a proteggere e mantenere la propria abitazione con abbonamenti per i servizi domestici essenziali.
+cover: ../../../assets/work/it/homeserve.png
+coverAlt: Un artigiano arriva alla porta di casa, con una notifica di HomeServe sul telefono che conferma la richiesta di intervento
+coverUrl: https://www.homeserve.de/
+coverCaption: Visita il sito di HomeServe
+
+blocks:
+  - type: text
+    label: Panoramica del progetto
+    text: |
+      Nonostante il successo di HomeServe sui mercati internazionali, l’espansione in Germania presentava una sfida particolare. ==L’assicurazione per le emergenze domestiche era ancora poco conosciuta da molti proprietari,== e questo rendeva difficile comunicarne il valore e distinguersi in un panorama digitale molto competitivo.
+      Di conseguenza, il prodotto faticava a decollare. Troppi ==potenziali clienti abbandonavano lungo il percorso di acquisizione, dal primo contatto con le campagne Meta fino all’acquisto finale.==
+  - type: chips
+    items: [{ text: Ricerca di mercato }, { text: Design sprint }, { text: Test della value proposition }, { text: Strategia di acquisizione }, { text: Web design e UX }]
+  - type: media
+    src: ../images/homeserve/03.jpg
+    alt: Biglietti da visita di HomeServe Germania
+
+  - type: text
+    label: Approccio al progetto
+    text: |
+      Insieme a una UX Researcher, ==ci siamo concentrati su cosa avrebbe reso HomeServe rilevante per i proprietari di casa tedeschi==, da come veniva presentato il servizio a come le persone lo scoprivano, lo capivano e lo valutavano.
+      Abbiamo usato le ricerche online, il posizionamento dei concorrenti e il feedback degli utenti per mettere in discussione le nostre ipotesi e definire la direzione dell’esperienza.
+  - type: text
+    label: Il mio ruolo
+    text: Ho lavorato tra ricerca, test, design e marketing, dal condurre workshop e trasformare gli insight in ipotesi da testare, fino a progettare e realizzare l’esperienza finale.
+  - type: columns
+    items:
+      - { title: Ricerca e strategia, text: "Ho contribuito alla ricerca su pubblico, SEO e mercato per individuare bisogni degli utenti, intenti di ricerca e opportunità" }
+      - { title: Esperimenti di crescita, text: "Ho usato gli insight della ricerca per definire messaggi, landing page e concept pubblicitari, poi abbiamo testato direzioni diverse" }
+      - { title: Web e marketing, text: "Ho progettato e realizzato un sito Webflow conforme alle norme europee sull’accessibilità, oltre ad annunci social e volantini" }
+
+  - type: text
+    label: Scoperta e validazione
+    title: Capire un nuovo mercato
+    text: |
+      Dato che il prodotto era poco conosciuto da molti proprietari di casa tedeschi, ==non esisteva un’unica soluzione “giusta” da progettare.== Prima dovevamo scoprire a cosa rispondevano le persone.
+      Invece di basarci su ipotesi, ==abbiamo trasformato ogni punto di contatto in un esperimento.== Abbiamo testato value proposition, landing page, CTA, campagne Meta e flussi di checkout diversi, per capire cosa funzionava con i proprietari di casa tedeschi e cosa serviva per conquistare la loro fiducia.
+  - type: media
+    video: /work/homeserve/04.mp4
+    alt: Panoramica della lavagna degli sprint del team, con esperimenti, risultati e apprendimenti
+    caption: Idee esplorate, testate e da cui abbiamo imparato
+  - type: text
+    text: L’insight più importante? I clienti non cercavano un elenco di cosa include il piano. ==Volevano capire il valore del prodotto,== come poteva aiutarli in situazioni reali e perché valeva la pena pagarlo.
+  - type: scrollbox
+    src: ../images/homeserve/05.png
+    alt: Lavagna dei test sulle landing page, sprint dopo sprint
+    caption: Scorri dentro il riquadro per vedere altro del lavoro svolto
+
+  - type: text
+    label: Allineamento sulla strategia
+    title: Dalla ricerca alla strategia di prodotto
+    text: Una delle sfide più grandi non è stata progettare la soluzione, ma aiutare il team ad abbracciare una nuova direzione. ==La nostra ricerca metteva in discussione ipotesi che da anni guidavano il prodotto e la sua comunicazione,== e i risultati non erano sempre quelli che gli stakeholder si aspettavano.
+  - type: media
+    src: ../images/homeserve/06.png
+    alt: Un workshop da remoto su una lavagna condivisa con le note e i risultati del team
+    caption: Analizzare insieme i risultati
+  - type: text
+    text: |
+      Invece di basarci sulle opinioni, ==abbiamo portato i dati al tavolo con workshop collaborativi,== risultati dei test e feedback reali degli utenti.
+      Insieme, abbiamo trasformato settimane di ricerca in una direzione di prodotto condivisa e ==ci siamo allineati su tre principi== che hanno guidato ogni scelta di design successiva.
+  - type: cards
+    items:
+      - image: ../images/homeserve/principle-1.png
+        imageAlt: "Banner di HomeServe in tedesco: “Goditi la tua casa. Agli imprevisti pensiamo noi.” con il pulsante Iscriviti oggi"
+        title: Partire dalla tranquillità, non dall’assicurazione
+        text: Spostare il discorso da polizze e coperture al valore concreto che il servizio offre nella vita di tutti i giorni
+      - image: ../images/homeserve/principle-2.png
+        imageAlt: Un partner locale di Schneider & Steffens, un’azienda artigiana tedesca tradizionale
+        title: Creare fiducia fin dal primo contatto
+        text: Rafforzare la credibilità con partner locali, messaggi trasparenti e testimonianze lungo tutto il percorso
+      - image: ../images/homeserve/principle-3.png
+        imageAlt: Una spiegazione interattiva di cosa include e cosa non include la copertura per il riscaldamento
+        title: Spiegare un passo alla volta
+        text: Sostituire informazioni assicurative opprimenti con spiegazioni semplici e interattive, da esplorare con i propri tempi
+
+  - type: text
+    label: Soluzione di design
+    title: Riprogettare l’intera esperienza
+    text: |
+      Quei principi sono diventati la base di tutto ciò che è venuto dopo, e l’esperienza finale era molto diversa dal punto di partenza.
+      ==Abbiamo riprogettato da zero il sito di HomeServe e ripensato completamente il checkout,== creando un percorso guidato che rendeva il servizio più facile da capire, da scegliere con fiducia e da acquistare.
+  - type: media
+    src: ../images/homeserve/10.jpg
+    alt: Il nuovo sito e il nuovo checkout di HomeServe Germania
+    url: https://www.homeserve.de/
+    caption: Visita il sito di HomeServe
+  - type: text
+    label: L’esperienza del sito
+    text: |
+      ==Ogni pagina è stata pensata per rispondere a una domanda diversa== che gli utenti si facevano prima di essere pronti all’acquisto. Alcune presentavano il valore del servizio attraverso situazioni quotidiane, altre puntavano a creare fiducia con i partner locali e le recensioni dei clienti, mentre le pagine informative scomponevano temi assicurativi complessi in spiegazioni semplici e interattive.
+      Invece di chiedere agli utenti di capire il prodotto da soli, abbiamo riprogettato l’esperienza per ==guidarli passo dopo passo, aiutandoli a sentirsi sicuri prima di arrivare al checkout.==
+  - { type: media, src: ../images/homeserve/11.png, alt: Pagine del nuovo sito di HomeServe, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }
+  - { type: media, src: ../images/homeserve/12.png, alt: Altre pagine del nuovo sito di HomeServe, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }
+
+  - type: text
+    label: L’esperienza di checkout
+    text: |
+      Il sito non è stata l’unica cosa a cambiare. Il percorso d’acquisto originale si basava su un unico modulo, seguito da una telefonata per raccogliere le informazioni mancanti e concludere il contratto.
+      Lo abbiamo trasformato in ==un’esperienza guidata in più passaggi, che bilanciava i bisogni degli utenti con i requisiti legali e di business.== Suddividendo il processo in passaggi più brevi e mirati, lo abbiamo reso più semplice da completare, assicurandoci al tempo stesso di raccogliere tutte le informazioni necessarie prima dell’acquisto.
+  - type: media
+    video: /work/homeserve/13.mp4
+    alt: Il nuovo checkout in più passaggi
+  - { type: media, src: ../images/homeserve/14.png, alt: Un telefono con il nuovo checkout di HomeServe, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }
+  - { type: media, src: ../images/homeserve/15.png, alt: Il pagamento nel nuovo checkout di HomeServe su un telefono, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }
+
+  - type: text
+    label: Campagne di lancio
+    title: Portare la nuova esperienza sul mercato
+    text: Il nuovo sito e il nuovo checkout sono stati lanciati insieme a ==una nuova serie di campagne Meta,== che abbiamo ==costruito attorno agli stessi messaggi e alle stesse value proposition== testati durante il progetto.
+  - type: ticker
+    height: 460
+    caption: Gli annunci che abbiamo davvero pubblicato
+    items:
+      - { src: ../images/homeserve/16.jpg, alt: "Annuncio Facebook di HomeServe in tedesco: “Toilette defekt!” (WC rotto!)" }
+      - { video: /work/homeserve/17.mp4, alt: Video annuncio di HomeServe }
+      - { src: ../images/homeserve/18.png, alt: Annuncio Facebook di HomeServe }
+      - { video: /work/homeserve/19.mp4, alt: Video annuncio di HomeServe }
+      - { src: ../images/homeserve/20.png, alt: Annuncio Facebook di HomeServe }
+      - { video: /work/homeserve/21.mp4, alt: Video annuncio di HomeServe }
+      - { src: ../images/homeserve/22.png, alt: Annuncio Facebook di HomeServe }
+      - { video: /work/homeserve/23.mp4, alt: Video annuncio di HomeServe }
+      - { src: ../images/homeserve/24.jpg, alt: Annuncio Facebook di HomeServe }
+      - { video: /work/homeserve/25.mp4, alt: Video annuncio di HomeServe }
+      - { src: ../images/homeserve/26.jpg, alt: Annuncio Facebook di HomeServe }
+
+  - type: text
+    label: I risultati in numeri
+    title: Cosa è cambiato dopo il lancio
+    text: Una volta online la nuova esperienza, abbiamo potuto vederne ==l’impatto già nei primi 3 mesi.==
+  - type: columns
+    items:
+      - { big: "-70%", title: Abbandoni al checkout, text: "Abbiamo semplificato il percorso d’acquisto migliorando la guida, la chiarezza e la fiducia degli utenti in ogni fase" }
+      - { big: "122%", title: Contatti settimanali, text: Abbiamo testato value proposition e messaggi diversi per capire cosa funzionava meglio con i proprietari di casa tedeschi }
+      - { big: "93%", title: Base clienti, text: Risultato raggiunto entro 3 mesi dal lancio del nuovo sito e delle iniziative di marketing }

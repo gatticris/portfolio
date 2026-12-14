@@ -1,34 +1,127 @@
-// Case studies: one Markdown file per project and language,
-// src/content/work/en/<id>.md and src/content/work/it/<id>.md.
+// Case studies: one YAML file per project and language,
+// src/content/work/en/<id>.yaml and src/content/work/it/<id>.yaml.
 // <id> is the project's "id" in src/i18n/<lang>.json (yeelds, homeserve, ...).
-// The left bar of the page (logo, title, tags, about) comes from the top part of the file;
-// the story on the right is the rest of the file.
+// The top part fills the fixed left bar (quote, logo, title, tags, about);
+// "blocks" is the story on the right, one block after another, top to bottom.
+//
+// Text in blocks: a new line starts a new paragraph, ==text== is highlighted in blue,
+// [text](https://...) is a link. Images and logos live in src/content/work/images/<id>/,
+// videos (and their still frames) in public/work/<id>/.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const work = defineCollection({
-  loader: glob({ pattern: '*/*.md', base: './src/content/work' }),
-  schema: ({ image }) =>
-    z.object({
+  loader: glob({ pattern: '*/*.yaml', base: './src/content/work' }),
+  schema: ({ image }) => {
+    const link = z.object({ label: z.string(), url: z.string().url() });
+    // One picture or one video. Videos play silently on a loop, like on the Framer site.
+    const media = z.object({
+      src: image().optional(),
+      video: z.string().optional(),
+      alt: z.string().default(''),
+    });
+    const block = z.discriminatedUnion('type', [
+      // Small [LABEL], big title, paragraphs. "button" sits next to the title.
+      z.object({
+        type: z.literal('text'),
+        label: z.string().optional(),
+        title: z.string().optional(),
+        button: link.optional(),
+        text: z.string().optional(),
+        small: z.boolean().default(false),
+      }),
+      // A row of rounded tags. tone "blue" = highlighted figures.
+      z.object({
+        type: z.literal('chips'),
+        tone: z.enum(['grey', 'blue']).default('grey'),
+        items: z.array(z.object({ text: z.string(), url: z.string().url().optional() })),
+      }),
+      // A full-width picture or video. "caption" follows the mouse; with "url" it is a link.
+      z.object({
+        type: z.literal('media'),
+        ...media.shape,
+        caption: z.string().optional(),
+        url: z.string().url().optional(),
+      }),
+      // Pictures side by side. "width" limits the row (in px), like the narrower rows on Framer.
+      z.object({
+        type: z.literal('grid'),
+        cols: z.number().int().min(1).max(4),
+        width: z.number().optional(),
+        items: z.array(media),
+      }),
+      // A strip of pictures that slowly slides sideways.
+      z.object({
+        type: z.literal('ticker'),
+        height: z.number().default(420),
+        caption: z.string().optional(),
+        items: z.array(media),
+      }),
+      // A big picture inside a box that can be scrolled.
+      z.object({ type: z.literal('scrollbox'), src: image(), alt: z.string(), caption: z.string().optional() }),
+      // Grey cards with a picture and/or a small label, title and text.
+      z.object({
+        type: z.literal('cards'),
+        cols: z.number().int().min(1).max(3).default(3),
+        items: z.array(
+          z.object({
+            image: image().optional(),
+            imageAlt: z.string().default(''),
+            imagePosition: z.enum(['top', 'bottom']).default('top'),
+            imageHeight: z.number().optional(),
+            label: z.string().optional(),
+            title: z.string().optional(),
+            text: z.string().optional(),
+          }),
+        ),
+      }),
+      // Columns of title + line + text, optionally with a big number on top.
+      z.object({
+        type: z.literal('columns'),
+        items: z.array(z.object({ big: z.string().optional(), title: z.string(), text: z.string() })),
+      }),
+      // Opening rows on the left, a phone on the right that plays the open row's video.
+      z.object({
+        type: z.literal('accordion'),
+        frame: image(),
+        items: z.array(z.object({ title: z.string(), text: z.string(), video: z.string() })),
+      }),
+      // A picture with a phone in the middle playing a video.
+      z.object({
+        type: z.literal('phone'),
+        src: image(),
+        alt: z.string(),
+        frame: image(),
+        video: z.string(),
+        caption: z.string().optional(),
+        url: z.string().url().optional(),
+      }),
+    ]);
+
+    return z.object({
       // true while the page is not ready: it shows a "draft" notice,
       // and it is left out of the real (published) site until this is set to false.
       draft: z.boolean().default(false),
-      // Project logo above the title. Without it, the client name is shown as text.
+      quote: z.string().optional(),
       logo: image().optional(),
-      // Big title and the line under it. Without them, the homepage card's title and summary are used.
       title: z.string().optional(),
       subtitle: z.string().optional(),
-      // Small tags under the title, e.g. My role / Industry / Duration.
+      // Small note under the subtitle, e.g. "Agency work at Bonanza Studios".
+      credit: link.optional(),
       tags: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
-      // Optional black button after the tags, e.g. "Check MVP".
-      link: z.object({ label: z.string(), url: z.string().url() }).optional(),
-      // Short "About <client>" text at the bottom of the left bar. A new line starts a new line.
+      link: link.optional(),
+      // A short highlighted notice, e.g. that the product is no longer live.
+      notice: z.string().optional(),
       about: z.string().optional(),
-      // Big image at the top. Leave out to use the homepage cover of this language.
+      // Big image at the top of the story. Without it, the homepage cover is used.
       cover: image().optional(),
       coverAlt: z.string().optional(),
-    }),
+      coverCaption: z.string().optional(),
+      coverUrl: z.string().url().optional(),
+      blocks: z.array(block).default([]),
+    });
+  },
 });
 
 export const collections = { work };

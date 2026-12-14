@@ -1,0 +1,93 @@
+# Ostrom case study (English). Text and pictures from the gattic.work overlay.
+quote: '"The challenge was designing a completely new feature that felt native to an already well-established product."'
+logo: ../images/ostrom/logo.svg
+title: What if your EV could earn while it charges?
+subtitle: Bringing NeoGrid® into Ostrom’s existing app, so users can charge their EVs when energy is cheapest and earn through energy trading.
+credit: { label: Agency work at Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
+tags:
+  - { label: My role, value: Product Designer }
+  - { label: Industry, value: B2C · Energy }
+  - { label: Duration, value: 2 months }
+link: { label: View live project, url: https://www.ostrom.de/en }
+about: Ostrom is a German green energy provider building smarter ways for people to use, manage, and participate in the energy system.
+cover: ../images/ostrom/02.png
+coverAlt: A phone lock screen showing an Ostrom NeoGrid weekly summary notification, next to an electric car
+coverUrl: https://www.ostrom.de/en/neogrid-ai
+coverCaption: Visit Ostrom NeoGrid® page
+
+blocks:
+  - type: text
+    label: Project overview
+    text: |
+      NeoGrid is Ostrom’s smart charging feature, designed to make EV charging more flexible and responsive to the energy grid. By automatically shifting charging to better times, the idea was to ==help balance energy demand while giving EV owners a financial incentive to participate.==
+      Ostrom had already defined the concept and the technology behind it. The challenge was turning that complex system into a clear product experience that could fit naturally into the existing Ostrom app.
+  - type: media
+    src: ../images/ostrom/03.png
+    alt: "Ostrom's NeoGrid web page: “Lower your electricity costs – with NeoGrid® AI”"
+  - type: text
+    text: NeoGrid was designed to make smart charging more valuable for EV owners, both through lower charging costs and the potential to earn from their participation.
+  - type: chips
+    tone: blue
+    items:
+      - { text: Up to 68% potential savings on EV charging costs¹ }
+      - { text: Up to €300/year potential earnings through NeoGrid², url: "https://cdn.prod.website-files.com/66842a7859add92820bb72af/67beef77e03289d7e7a5ae11_Neon-Intelligentes-Laden.pdf" }
+  - type: text
+    small: true
+    text: |
+      [¹ Based on a Neon Neue Energieökonomik study commissioned by Rabot Energy.](https://cdn.prod.website-files.com/66842a7859add92820bb72af/67beef77e03289d7e7a5ae11_Neon-Intelligentes-Laden.pdf)
+      [² Ostrom's published NeoGrid figure.](https://www.ostrom.de/post/sparen-und-verdienen-mit-smartem-e-auto-laden-und-neogrid-virtuelles-kraftwerk)
+
+  - type: text
+    label: My role
+    text: |
+      I acted as the ==design bridge between engineering and product,== translating the technical possibilities of NeoGrid into a user flow that could actually be understood and tested.
+      I designed the experience from activating the feature and understanding how smart charging works to seeing the rewards users could earn, exploring different directions through iterations and prototypes and testing each promising version with the team.
+  - type: chips
+    items: [{ text: App design }, { text: UX & UI }, { text: Prototyping }, { text: Cross-functional }]
+
+  - type: text
+    label: Design flow
+    title: Figuring out how it should work
+    text: |
+      I worked through the flow with product and engineering, exploring different ways to structure the experience and make each step clear.
+      We also looked at ==how the flow could build on existing patterns and structures within the Ostrom app,== using workshops to keep the experience smooth and consistent across the product.
+  - type: media
+    src: ../images/ostrom/04.png
+    alt: The NeoGrid user flow mapped out step by step
+  - type: text
+    text: From there, I mapped out the experience in Figma using Ostrom’s existing design system, creating a ==high-fidelity draft that gave us something concrete to review== and iterate on.
+
+  - type: text
+    label: Edge cased & iterations
+    title: Designing for what could go wrong
+    text: |
+      As we iterated on the experience, the team flagged different scenarios where NeoGrid might behave differently or ==where users could lose control.==
+      I translated those potential issues into clear interactions, so the experience could guide users instead of leaving them wondering what happened.
+  - type: accordion
+    frame: ../images/ostrom/05.png
+    items:
+      - title: Keeping users in control
+        text: NeoGrid handles charging automatically, but users can still take control whenever their plans change. A manual override lets them pause or adjust charging without having to disable optimization altogether.
+        video: /work/ostrom/06.mp4
+      - title: Making limitations clear
+        text: When a requested charging level can't be reached, the app explains why instead of leaving users guessing. It also suggests an achievable alternative, so they can still make an informed decision.
+        video: /work/ostrom/13.mp4
+      - title: When NeoGrid isn't available
+        text: NeoGrid only works under certain conditions, so the experience needs to make those limitations clear. Instead of failing silently, the app explains why optimization isn't available and what users can do next.
+        video: /work/ostrom/14.mp4
+  - { type: media, src: ../images/ostrom/07.png, alt: A hand holding a phone with the devices screen of the Ostrom app, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visit Ostrom NeoGrid® page }
+  - { type: media, src: ../images/ostrom/08.jpg, alt: A hand holding a phone with NeoGrid charging for a Tesla Model S, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visit Ostrom NeoGrid® page }
+
+  - type: text
+    label: Design solution
+    title: The Final NeoGrid experience
+    text: |
+      The final flow brings NeoGrid into the existing Ostrom app, guiding users through ==activation, smart charging, and the rewards they can earn along the way.==
+      The experience was then extended into Meta ads to introduce NeoGrid and support its launch.
+  - type: phone
+    src: ../images/ostrom/09.jpg
+    alt: The NeoGrid flow playing in the Ostrom app on a phone
+    frame: ../images/ostrom/05.png
+    video: /work/ostrom/10.mp4
+  - { type: media, src: ../images/ostrom/11.png, alt: A hand holding a phone with charging statistics and NeoGrid credits, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visit Ostrom NeoGrid® page }
+  - { type: media, src: ../images/ostrom/12.jpg, alt: A hand holding a phone with a NeoGrid ad on Facebook, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visit Ostrom NeoGrid® page }

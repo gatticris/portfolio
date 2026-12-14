@@ -1,0 +1,82 @@
+# Metrom case study (English). Text and pictures from the gattic.work overlay.
+quote: '"Metrom had grown, but the experience needed to catch up."'
+logo: ../images/metrom/logo.svg
+title: "From design system to campaign builder: simplified web3 campaign creation."
+subtitle: Reshaping Metrom’s core experience as the product continued to grow.
+tags:
+  - { label: My role, value: Product Designer }
+  - { label: Industry, value: Web3 / DeFi }
+  - { label: Duration, value: 2 months }
+notice: "Project update: this product is no longer live following the company's closure in late 2026. The case study is preserved here for portfolio purposes."
+about: |
+  Metrom is a Web3 platform that helps protocols create and manage incentive campaigns across multiple blockchain ecosystems.
+  Users can earn rewards by providing liquidity, staking assets, or interacting with decentralized applications.
+cover: ../images/metrom/02.png
+coverAlt: "Metrom interface pieces: date picker, token selector and a “Campaign published” message"
+coverUrl: https://app.metrom.xyz/en?type=rewards
+
+blocks:
+  - type: text
+    label: Project overview
+    text: As Metrom’s product grew, its existing experience became harder to navigate and maintain. The goal was to ==restructure the core flows and create a more consistent experience across the product.==
+  - type: chips
+    items: [{ text: Design system }, { text: UX/UI Design }, { text: Prototyping }, { text: Internal testing }]
+  - type: media
+    src: ../images/metrom/03.png
+    alt: "Who Metrom is designed for: campaign creators and liquidity providers"
+  - type: text
+    label: My role
+    text: As the main Product Designer, I ==led workshops== with Metrom’s CEO and CTO, explored and prototyped different Campaign Builder concepts, ==reworked key product flows, and built the product’s first design system.==
+
+  - type: text
+    label: Product audit
+    title: Understanding how the campaign builder had evolved
+    text: |
+      When I joined Metrom, the Campaign Builder had already been through several releases.
+      New features had been added as the product evolved, but the experience hadn't been reorganized around them. I went through the flow step by step to ==understand where the structure was getting in the way.==
+  - type: cards
+    items:
+      - image: ../images/metrom/04.jpg
+        imageAlt: The old campaign form, with DEX, pool, start date and end date fields
+        imageHeight: 250
+        title: The structure hadn't kept up
+        text: New features had been added over time, but the overall flow hadn't been reorganized around them
+      - image: ../images/metrom/05.png
+        imageAlt: A chain selector set to Base, with campaign types listed below
+        imageHeight: 250
+        title: Important features were easy to miss
+        text: Some options only appeared under specific conditions, making them harder to discover
+      - image: ../images/metrom/06.png
+        imageAlt: A date and time picker for the campaign duration
+        imageHeight: 250
+        title: States weren't always clear
+        text: Some elements looked inactive even when available, making it harder to tell what could be clicked or changed
+
+  - type: text
+    label: Exploration & ideation
+    title: Turning early ideas into a working flow
+    text: |
+      With the main issues clear, I started exploring different ways to structure the Campaign Builder.
+      ==I worked through ideas with the team, turning them into prototypes and refining the flow as we went.==
+  - type: media
+    src: ../images/metrom/07.png
+    alt: A remote workshop on the new campaign builder, with notes on a shared board
+  - type: text
+    text: As the new flow took shape, I then turned repeated patterns into reusable components and ==built Metrom’s first design system== alongside it.
+
+  - type: text
+    label: Design solution
+    title: A smarter (and cleaner) way to build a campaign
+    text: |
+      The new, redesigned flow brings a few key improvements:
+      ==More efficient flow==: clear stages make campaign creation easier to follow, with less scrolling;
+      ==Features visible when needed==: options are always available without overwhelming the flow;
+      ==Live preview==: users can now see how their campaign is taking shape ad they built it
+  - type: media
+    video: /work/metrom/08.mp4
+    alt: Creating a campaign with the redesigned campaign builder
+  - { type: media, src: ../images/metrom/09.png, alt: The redesigned campaign builder }
+  - { type: media, src: ../images/metrom/10.png, alt: Another step of the redesigned campaign builder }
+  - { type: media, src: ../images/metrom/11.png, alt: Setting the rewards in the campaign builder, with a live preview }
+  - { type: media, src: ../images/metrom/12.png, alt: Choosing the price range in the campaign builder }
+  - { type: media, src: ../images/metrom/13.png, alt: Connecting a wallet to launch the campaign }
