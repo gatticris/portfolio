@@ -5,12 +5,9 @@ import LangSwitch from './LangSwitch.astro';
 import { useText, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
-  /** The name is the page's main heading on the homepage only; other pages have their own. */
-  nameIsHeading?: boolean;
 }
-const { lang, nameIsHeading = true } = Astro.props;
+const { lang } = Astro.props;
 const t = useText(lang);
-const NameTag = nameIsHeading ? 'h1' : 'p';
 const s = t.sidebar;
 const links = [
   { icon: 'file', label: s.resume, href: s.resumeUrl, external: true },
@@ -36,7 +33,7 @@ const links = [
     <MeetVideo caption={s.videoCaption} playLabel={s.videoPlay} pauseLabel={s.videoPause} />
 
     <div class="sidebar__about">
-      <NameTag class="sidebar__name">{s.name}</NameTag>
+      <h1 class="sidebar__name">{s.name}</h1>
       <p class="sidebar__bio">{s.bio}</p>
     </div>
 

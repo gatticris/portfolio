@@ -1,21 +1,29 @@
 ---
-# BOZZA. Tutto ciò che è tra [parentesi quadre] è una traccia per Cristina: va sostituito con il testo vero.
-# Titolo, cliente, settore e sommario vengono dalla scheda in homepage (src/i18n/it.json).
+# BOZZA. Le parti tra [parentesi quadre] sono tracce per Cristina: vanno sostituite con il testo vero.
 draft: true
-facts:
-  - label: Ruolo
-    value: "[es. Product Designer]"
-  - label: Periodo
-    value: "[es. 2025, 4 mesi]"
-  - label: Team
-    value: "[es. 2 founder, 1 sviluppatore]"
-  - label: Cosa ho fatto
-    value: "[es. Brand, UX/UI, MVP]"
+logo: ../images/yeelds/logo.svg
+title: Scopri i rendimenti migliori. Valuta i rischi.
+subtitle: Trasformare un concept DeFi in un brand e in un’esperienza di prodotto, partendo da zero.
+tags:
+  - label: Il mio ruolo
+    value: Product & Brand Designer
+  - label: Settore
+    value: DeFi / Web3
+  - label: Durata
+    value: 3 mesi
+link:
+  label: Vedi l’MVP
+  url: https://yeelds-monorepo.vercel.app/en/opportunities
+about: |
+  Yeelds è una piattaforma DeFi in fase iniziale, pensata per aiutare gli utenti a scoprire, confrontare e capire meglio le opportunità di rendimento offerte dai protocolli di finanza decentralizzata.
+  L’obiettivo del progetto è portare chiarezza in un ecosistema complesso, rendendo più semplice esplorare i possibili guadagni senza perdere di vista i rischi che comportano.
 ---
 
-## Il contesto
+## Panoramica del progetto + il mio ruolo
 
-[Che cos’è Yeelds, a chi si rivolge e come sei entrata nel progetto? Bastano due o tre frasi.]
+L’obiettivo era trasformare un concept ancora in fase iniziale in qualcosa che le persone potessero davvero vedere, esplorare e usare. Volevo creare un brand moderno e accessibile, affiancato da **un’esperienza di prodotto capace di rendere il mondo dei rendimenti DeFi un po’ meno difficile da affrontare.**
+
+Partendo da un concept iniziale, ho definito l’**identità del brand** e tradotto la visione del prodotto in un’esperienza digitale coerente, accompagnandola **dalle prime idee ai wireframe, fino a un MVP completo in alta fedeltà.**
 
 ## La sfida
 

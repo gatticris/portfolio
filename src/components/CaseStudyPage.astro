@@ -1,15 +1,15 @@
 ---
 // The shared layout of every case study page, in any language.
-// Title, client, field and summary come from the homepage card (src/i18n/<lang>.json);
-// the rest of the page is the Markdown file src/content/work/<lang>/<id>.md.
-import { Picture } from 'astro:assets';
+// Left: a fixed bar with Back, the EN / IT switch, logo, title, tags and the "About" text.
+// Right: cover image and the story. Everything comes from src/content/work/<lang>/<id>.md
+// (and, when left out there, from the homepage card in src/i18n/<lang>.json).
+import { Picture, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Sidebar from './Sidebar.astro';
 import LangSwitch from './LangSwitch.astro';
 import Contact from './Contact.astro';
 import Icon from './Icon.astro';
-import { useText, localPath, type Lang } from '../i18n';
+import { useText, localPath, rich, type Lang } from '../i18n';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
 interface Props {
@@ -19,87 +19,97 @@ const { entry } = Astro.props;
 const { lang, id } = splitId(entry.id);
 const t = useText(lang as Lang);
 const c = t.caseStudy;
+const d = entry.data;
 const items = t.work.items;
 const project = items.find((i) => i.id === id);
 if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with id "${id}" in src/i18n/${lang}.json`);
 
 const { Content } = await render(entry);
-const cover = entry.data.cover ?? coverFor(id, lang);
-const coverAlt = entry.data.coverAlt ?? project.imageAlt;
+const title = d.title ?? project.title;
+const subtitle = d.subtitle ?? project.summary;
+const cover = d.cover ?? coverFor(id, lang);
+const coverAlt = d.coverAlt ?? project.imageAlt;
 const home = localPath('/', lang);
 
 // Next project: the next card on the homepage that has a case study page (wrapping around).
 const pages = await caseStudies(lang);
 const here = items.indexOf(project);
 const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
-const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 108px), calc(100vw - 40px)';
+const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.67 - 96px), (min-width: 810px) calc(62vw - 72px), calc(100vw - 40px)';
 ---
 
-<Base
-  lang={lang}
-  title={c.pageTitle.replace('{client}', project.client)}
-  description={`${project.title} ${project.summary}`}
-  noindex={entry.data.draft}
->
+<Base lang={lang} title={c.pageTitle.replace('{client}', project.client)} description={subtitle} noindex={d.draft}>
   <div class="page">
-    <div class="page__sidebar">
-      <Sidebar lang={lang} nameIsHeading={false} />
-    </div>
-
-    <main class="main">
-      <div class="main__stack">
-        <!-- Phones: a slim bar instead of the full sidebar -->
-        <div class="topbar">
-          <a class="topbar__name" href={home}>{t.sidebar.name}</a>
+    <aside class="bar">
+      <div class="bar__inner">
+        <div class="bar__top">
+          <a class="back" href={`${home}#work`}>
+            <Icon name="arrow-left" size={14} />
+            <span>{c.back}</span>
+          </a>
           <LangSwitch lang={lang} />
         </div>
 
-        <article class="cs">
-          {entry.data.draft && <p class="cs__draft"><mark>{c.draftNotice}</mark></p>}
+        <div class="bar__head">
+          {
+            d.logo ? (
+              <Image class="bar__logo" src={d.logo} alt={project.client} height={32} />
+            ) : (
+              <p class="bar__client">{project.client}</p>
+            )
+          }
+          <h1 class="bar__title">{title}</h1>
+          <p class="bar__subtitle">{subtitle}</p>
+        </div>
 
-          <header class="cs__head">
-            <a class="cs__back" href={`${home}#work`}>
-              <Icon name="arrow-left" size={16} />
-              <span>{c.backToWork}</span>
-            </a>
-            <p class="cs__meta">
-              <span class="cs__client">{project.client}</span>
-              <span class="cs__dot" aria-hidden="true"></span>
-              <span>{project.field}</span>
-            </p>
-            <h1 class="cs__title">{project.title}</h1>
-            <p class="cs__summary">{project.summary}</p>
+        {
+          (d.tags.length > 0 || d.link) && (
+            <ul class="tags">
+              {d.tags.map((tag) => (
+                <li class="tag">
+                  <span class="tag__label">{tag.label}:</span> {tag.value}
+                </li>
+              ))}
+              {d.link && (
+                <li>
+                  <a class="tag tag--link" href={d.link.url} target="_blank" rel="noopener">
+                    {d.link.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                </li>
+              )}
+            </ul>
+          )
+        }
 
-            {
-              entry.data.facts.length > 0 && (
-                <dl class="cs__facts">
-                  {entry.data.facts.map((f) => (
-                    <div class="cs__fact">
-                      <dt>{f.label}</dt>
-                      <dd>{f.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )
-            }
-          </header>
+        {
+          d.about && (
+            <section class="about">
+              <h2 class="label">{c.about.replace('{client}', project.client)}</h2>
+              <p class="about__text" set:html={rich(d.about.trim())} />
+            </section>
+          )
+        }
+      </div>
+    </aside>
 
-          <div class="cs__cover">
-            <Picture
-              src={cover}
-              alt={coverAlt}
-              formats={['avif', 'webp']}
-              fallbackFormat="jpg"
-              widths={[480, 720, 960, 1440, 1904]}
-              sizes={imgSizes}
-              loading="eager"
-            />
-          </div>
+    <main class="main">
+      <div class="main__stack">
+        <div class="cs__cover">
+          <Picture
+            src={cover}
+            alt={coverAlt}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[480, 720, 960, 1440, 1904]}
+            sizes={imgSizes}
+            loading="eager"
+          />
+        </div>
 
-          <div class="prose">
-            <Content />
-          </div>
-        </article>
+        <div class="prose">
+          <Content />
+        </div>
 
         <nav class="cs-nav" aria-label={c.nextProject}>
           {
@@ -124,8 +134,8 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
               </a>
             )
           }
-          <a class="cs__back cs__back--end" href={`${home}#work`}>
-            <Icon name="arrow-left" size={16} />
+          <a class="back" href={`${home}#work`}>
+            <Icon name="arrow-left" size={14} />
             <span>{c.backToWork}</span>
           </a>
         </nav>
@@ -133,10 +143,12 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
       <Contact lang={lang} />
     </main>
   </div>
+
+  {d.draft && <p class="draft" role="note"><mark>{c.draftNotice}</mark></p>}
 </Base>
 
 <style>
-  /* Page frame: same as the homepage (sidebar left, content right) */
+  /* Page frame: fixed bar on the left, content on the right */
   .page {
     display: flex;
     align-items: flex-start;
@@ -144,19 +156,165 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     max-width: 1440px;
     margin: 0 auto;
   }
-  .page__sidebar {
-    display: contents;
+
+  /* ---------- Left bar ---------- */
+  .bar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 33%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 60px 40px 40px 48px;
   }
+  .bar::-webkit-scrollbar {
+    display: none;
+  }
+  .bar__inner {
+    max-width: 296px;
+    margin-left: auto;
+  }
+  .bar__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.03em;
+    transition: color 0.2s;
+  }
+  .back :global(svg) {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--blue);
+  }
+  .back:hover :global(svg),
+  .back:focus-visible :global(svg) {
+    transform: translateX(-3px);
+  }
+
+  .bar__head {
+    margin-top: 52px;
+    animation: rise 0.8s var(--ease-out) both;
+  }
+  .bar__logo {
+    display: block;
+    width: auto;
+    height: 28px;
+  }
+  .bar__client {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.03em;
+  }
+  .bar__title {
+    margin-top: 32px;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 35px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .bar__subtitle {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
+
+  .tags {
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    animation: rise 0.8s 0.08s var(--ease-out) both;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.03em;
+  }
+  .tag__label {
+    color: var(--grey);
+  }
+  .tag--link {
+    background: var(--ink);
+    color: #fff;
+    transition: background 0.2s;
+  }
+  .tag--link :global(svg) {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .tag--link:hover,
+  .tag--link:focus-visible {
+    background: var(--blue);
+  }
+  .tag--link:hover :global(svg),
+  .tag--link:focus-visible :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .about {
+    margin-top: 36px;
+    animation: rise 0.8s 0.16s var(--ease-out) both;
+  }
+  /* Small [BRACKETED] labels, also used for the section titles on the right */
+  .label,
+  .prose :global(h2) {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .label::before,
+  .prose :global(h2)::before {
+    content: '[';
+  }
+  .label::after,
+  .prose :global(h2)::after {
+    content: ']';
+  }
+  .about__text {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
+
+  /* ---------- Right side ---------- */
   .main {
     flex: 1;
     min-width: 0;
-    margin-left: 20px;
   }
   .main__stack {
     position: relative;
     z-index: 1;
     background: var(--bg);
-    padding: 30px 54px 96px;
+    padding: 60px 48px 96px;
   }
   .main__stack::before {
     content: '';
@@ -168,108 +326,7 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     background: #e5e5e5;
     pointer-events: none;
   }
-  .topbar {
-    display: none;
-  }
-
-  /* Header */
-  .cs__draft {
-    margin-bottom: 24px;
-    font-size: 13px;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-  }
-  .cs__draft mark {
-    padding: 4px 8px;
-    border-radius: 6px;
-  }
-  .cs__head {
-    padding-top: 50px;
-    animation: rise 0.8s var(--ease-out) both;
-  }
-  .cs__back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 15px;
-    line-height: 21px;
-    letter-spacing: -0.03em;
-    color: var(--grey);
-    transition: color 0.2s;
-  }
-  .cs__back :global(svg) {
-    transition: transform 0.25s var(--ease-out);
-  }
-  .cs__back:hover,
-  .cs__back:focus-visible {
-    color: var(--blue);
-  }
-  .cs__back:hover :global(svg),
-  .cs__back:focus-visible :global(svg) {
-    transform: translateX(-3px);
-  }
-  .cs__meta {
-    margin-top: 48px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 4px;
-    font-size: 14px;
-    line-height: 1.4;
-    letter-spacing: -0.03em;
-    color: var(--grey);
-  }
-  .cs__client {
-    color: var(--ink-soft);
-  }
-  .cs__dot {
-    width: 4px;
-    height: 4px;
-    margin: 0 0 0 -1px;
-    background: var(--grey);
-    transform: rotate(45deg) scale(0.75);
-  }
-  .cs__title {
-    margin-top: 12px;
-    max-width: 760px;
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    -webkit-text-stroke: var(--pixel-stroke) currentColor;
-    font-size: 44px;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-  .cs__summary {
-    margin-top: 14px;
-    max-width: 600px;
-    font-size: 20px;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
-    color: var(--grey-warm);
-  }
-  .cs__facts {
-    margin: 40px 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px 24px;
-    padding-top: 20px;
-    border-top: 1px solid #d6d6d6;
-  }
-  .cs__fact dt {
-    font-size: 13px;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    color: var(--grey);
-  }
-  .cs__fact dd {
-    margin: 4px 0 0;
-    font-size: 15px;
-    line-height: 1.35;
-    letter-spacing: -0.03em;
-  }
   .cs__cover {
-    margin-top: 48px;
     border-radius: 20px;
     overflow: hidden;
     background: #e6e6e6;
@@ -282,43 +339,39 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(20px);
     }
   }
 
   /* Story text from the Markdown file. Text keeps a comfortable reading width; images use the full width. */
   .prose {
-    margin-top: 72px;
-    font-size: 17px;
-    line-height: 1.55;
-    letter-spacing: -0.02em;
-    color: var(--ink-soft);
+    margin-top: 44px;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
   }
   .prose > :global(*) {
     max-width: 680px;
   }
   .prose :global(h2) {
-    margin-top: 80px;
-    font-family: var(--font-pixel);
-    -webkit-text-stroke: var(--pixel-stroke) currentColor;
-    font-size: 28px;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-    color: var(--ink);
+    margin-top: 64px;
   }
   .prose :global(h2:first-child) {
     margin-top: 0;
   }
   .prose :global(h3) {
-    margin-top: 40px;
-    font-size: 18px;
-    line-height: 1.4;
+    margin-top: 32px;
+    font-size: 17px;
+    line-height: 1.3;
     letter-spacing: -0.03em;
     color: var(--ink);
   }
-  .prose :global(h2 + *),
+  .prose :global(h2 + *) {
+    margin-top: 6px;
+  }
   .prose :global(h3 + *) {
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .prose :global(p),
   .prose :global(ul),
@@ -331,11 +384,11 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     padding-left: 1.2em;
   }
   .prose :global(li + li) {
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .prose :global(strong) {
     font-weight: 600;
-    color: var(--ink);
+    color: var(--ink-soft);
   }
   .prose :global(a) {
     color: var(--blue);
@@ -347,7 +400,7 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     padding-left: 20px;
     border-left: 2px solid var(--blue);
     font-size: 22px;
-    line-height: 1.3;
+    line-height: 1.25;
     letter-spacing: -0.03em;
     color: var(--ink);
   }
@@ -360,13 +413,13 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     border-top: 1px solid #d6d6d6;
   }
 
-  /* Images and videos: full width, rounded like the homepage cards.
+  /* Images and videos: full width, rounded like the cover.
      Two images on consecutive lines (no empty line between) sit side by side. */
   .prose > :global(p:has(> img)),
   .prose > :global(video),
   .prose > :global(p:has(> video)) {
     max-width: none;
-    margin-top: 40px;
+    margin-top: 32px;
   }
   .prose :global(p:has(> img + img)) {
     display: grid;
@@ -382,7 +435,7 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
   }
   /* An image caption: a line in *italics* right below an image */
   .prose > :global(p:has(> img) + p:has(> em:only-child)) {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 13px;
     line-height: 1.4;
     color: var(--grey);
@@ -441,8 +494,32 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     color: var(--grey-warm);
   }
 
+  /* Draft notice: a small floating note, only while the page is a draft */
+  .draft {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 60;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .draft mark {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #e4f3ff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .cs__head,
+    .bar__head,
+    .tags,
+    .about,
     .cs__cover {
       animation: none;
     }
@@ -450,110 +527,82 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
 
   /* Tablet */
   @media (min-width: 810px) and (max-width: 1199.98px) {
+    .bar {
+      flex-basis: 38%;
+      padding: 32px 28px 32px 24px;
+    }
+    .bar__inner {
+      max-width: none;
+    }
+    .bar__head {
+      margin-top: 40px;
+    }
+    .bar__title {
+      font-size: 30px;
+    }
     .main__stack {
-      padding-top: 24px;
-    }
-    .cs__head {
-      padding-top: 16px;
-    }
-    .cs__meta {
-      margin-top: 32px;
-    }
-    .cs__title {
-      font-size: 34px;
-    }
-    .cs__summary {
-      font-size: 18px;
-    }
-    .cs__facts {
-      grid-template-columns: 1fr 1fr;
+      padding: 32px 28px 72px;
     }
   }
 
-  /* Phone: no sidebar, a slim bar with the name and the language switch */
+  /* Phone: the bar becomes the top of the page, followed by the story */
   @media (max-width: 809.98px) {
     .page {
       display: block;
     }
-    .page__sidebar {
-      display: none;
+    .bar {
+      position: static;
+      height: auto;
+      overflow: visible;
+      padding: 20px 20px 8px;
     }
-    .main {
-      margin: 0;
+    .bar__inner {
+      max-width: none;
+    }
+    .bar__head {
+      margin-top: 36px;
+    }
+    .bar__logo {
+      height: 24px;
+    }
+    .bar__title {
+      margin-top: 24px;
+      font-size: 30px;
+    }
+    .tags {
+      margin-top: 24px;
+    }
+    .tag {
+      font-size: 14px;
+    }
+    .about {
+      margin-top: 28px;
     }
     .main__stack {
-      padding: 0 20px 72px;
+      padding: 28px 20px 72px;
     }
     .main__stack::before {
       display: none;
     }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 -20px;
-      padding: 14px 20px;
-      background: rgba(242, 242, 242, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .topbar__name {
-      font-size: 15px;
-      line-height: 21px;
-      letter-spacing: -0.03em;
-    }
-    .cs__draft {
-      margin: 8px 0 0;
-    }
-    .cs__head {
-      padding-top: 20px;
-    }
-    .cs__meta {
-      margin-top: 28px;
-      font-size: 13px;
-    }
-    .cs__title {
-      margin-top: 8px;
-      font-size: 28px;
-      line-height: 1.15;
-    }
-    .cs__summary {
-      margin-top: 10px;
-      font-size: 16px;
-    }
-    .cs__facts {
-      margin-top: 28px;
-      grid-template-columns: 1fr 1fr;
-    }
-    .cs__cover {
-      margin-top: 32px;
-    }
     .prose {
-      margin-top: 48px;
-      font-size: 16px;
+      margin-top: 36px;
     }
     .prose :global(h2) {
-      margin-top: 56px;
-      font-size: 22px;
+      margin-top: 48px;
     }
     .prose > :global(p:has(> img)),
     .prose > :global(video),
     .prose > :global(p:has(> video)) {
-      margin-top: 28px;
+      margin-top: 24px;
     }
     .prose :global(p:has(> img + img)) {
       grid-template-columns: 1fr;
       gap: 12px;
     }
     .prose :global(img),
-    .prose :global(video) {
+    .prose :global(video),
+    .cs__cover {
       border-radius: 14px;
-    }
-    .prose :global(blockquote) {
-      font-size: 19px;
     }
     .cs-nav {
       margin-top: 72px;
@@ -564,6 +613,9 @@ const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (
     }
     .next__summary {
       font-size: 14px;
+    }
+    .draft {
+      bottom: 12px;
     }
   }
 </style>
