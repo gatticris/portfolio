@@ -74,13 +74,33 @@ blocks:
     text: |
       With the visual direction in place, I moved on to understanding the product in more detail.
       ==I discussed the DeFi market with the founder,== looking at existing platforms, what they were missing, who Yeelds was for and what could make it stand out. We also talked about the ==main problems to solve== and which features should be part of the MVP.
-  - type: cards
-    cols: 2
+  - type: boards
     items:
-      - image: ../images/yeelds/board-1.png
-        imageAlt: "Sticky notes under “Market & Differentiation”: Who are the competitors? What do they tell, where do they fail? What's our unique angle? What's the benefit for protocols to be listed here vs elsewhere? What exactly are we solving, and why does it matter? Who feels this pain most strongly? Will they be our audience?"
-      - image: ../images/yeelds/board-2.png
-        imageAlt: "Notes under “What competitors struggle & miss”: a risk layer with safety scoring, historical performance and consistency, and a “flight aggregator style” UX layer that shows the highest yield, safest option and best long term."
+      - title: Market & Differentiation
+        tone: blue
+        notes:
+          - { tilt: -3, text: "Who are the competitors? What do they tell, ==where do they fail?==", author: Cristina Gatti }
+          - { tilt: 2, text: "What's our ==unique angle?== (e.g. snap previews, comparison (?) simplicity)", author: Cristina Gatti }
+          - { tilt: -1, text: "What's the benefit for protocols to be listed here vs elsewhere??", author: Cristina Gatti }
+          - { tilt: 1, text: "==What exactly are we solving==, and why does it matter?", author: Cristina Gatti }
+          - { tilt: 2, text: "Who feels this pain most strongly? Will they be our audience?", author: Cristina Gatti }
+      - title: What competitors struggle & Miss
+        tone: yellow
+        notes:
+          - tilt: -1
+            number: 1
+            heading: Risk layer / Safety scoring
+            bullets: ['show labels like "High risk/medium risk/safer etc.)', 'use factors like audit status, TVL history, protocol age']
+            after: → no competitors make this simple right now
+          - tilt: 0
+            number: 2
+            heading: Historical performance / Consistency
+            bullets: ["instead of just showing today's APR, show stability (e.g. has this pool been steady or spiky?)", 'investors love predictability']
+          - tilt: -1
+            number: 3
+            heading: 'UX Layer: "flight aggregator style"'
+            bullets: ['e.g. Skyscanner shows cheapest/fastest/best, we could show:', [Highest yiled/safest option/best long term]]
+            after: → competitors rarely present "decision friendly" results
   - type: text
     text: |
       Once we had a clearer idea of the product, I started translating these ideas into wireframes, exploring the main screens and organising the content.

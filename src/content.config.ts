@@ -76,6 +76,30 @@ const work = defineCollection({
           }),
         ),
       }),
+      // Boards of sticky notes (Yeelds research): each note is slightly tilted and
+      // straightens and grows a little under the mouse. Blue notes sit side by side,
+      // yellow notes are stacked full width.
+      z.object({
+        type: z.literal('boards'),
+        items: z.array(
+          z.object({
+            title: z.string(),
+            tone: z.enum(['blue', 'yellow']).default('blue'),
+            notes: z.array(
+              z.object({
+                tilt: z.number().default(0), // degrees
+                number: z.number().int().optional(),
+                heading: z.string().optional(),
+                text: z.string().optional(),
+                // A list inside a list is written as a list of texts.
+                bullets: z.array(z.union([z.string(), z.array(z.string())])).default([]),
+                after: z.string().optional(),
+                author: z.string().optional(),
+              }),
+            ),
+          }),
+        ),
+      }),
       // Columns of title + line + text, optionally with a big number on top.
       z.object({
         type: z.literal('columns'),

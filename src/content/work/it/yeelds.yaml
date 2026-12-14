@@ -74,13 +74,33 @@ blocks:
     text: |
       Definita la direzione visiva, sono passata a capire il prodotto più nel dettaglio.
       ==Ho analizzato il mercato DeFi insieme al founder,== osservando le piattaforme esistenti, cosa mancava loro, a chi si rivolgeva Yeelds e cosa poteva renderlo diverso. Abbiamo anche parlato dei ==principali problemi da risolvere== e di quali funzionalità includere nell’MVP.
-  - type: cards
-    cols: 2
+  - type: boards
     items:
-      - image: ../images/yeelds/board-1.png
-        imageAlt: "Post-it sotto “Market & Differentiation” (mercato e differenziazione), in inglese: chi sono i concorrenti e dove falliscono? Qual è il nostro punto di forza unico? Che vantaggio hanno i protocolli a essere elencati qui? Cosa stiamo risolvendo esattamente e perché conta? Chi sente di più questo problema?"
-      - image: ../images/yeelds/board-2.png
-        imageAlt: "Note sotto “What competitors struggle & miss” (dove i concorrenti mancano), in inglese: un livello di rischio con punteggio di sicurezza, l’andamento storico e la costanza dei rendimenti, e un’esperienza “stile comparatore di voli” con il rendimento più alto, l’opzione più sicura e la migliore sul lungo periodo."
+      - title: Mercato e differenziazione
+        tone: blue
+        notes:
+          - { tilt: -3, text: "Chi sono i concorrenti? Cosa raccontano, ==dove falliscono?==", author: Cristina Gatti }
+          - { tilt: 2, text: "Qual è il nostro ==punto di forza unico?== (es. anteprime rapide, confronto (?) semplicità)", author: Cristina Gatti }
+          - { tilt: -1, text: "Che vantaggio hanno i protocolli a essere elencati qui invece che altrove??", author: Cristina Gatti }
+          - { tilt: 1, text: "==Cosa stiamo risolvendo esattamente==, e perché è importante?", author: Cristina Gatti }
+          - { tilt: 2, text: "Chi sente di più questo problema? Sarà il nostro pubblico?", author: Cristina Gatti }
+      - title: Dove i concorrenti faticano e cosa manca
+        tone: yellow
+        notes:
+          - tilt: -1
+            number: 1
+            heading: Livello di rischio / Punteggio di sicurezza
+            bullets: ['mostrare etichette come "Rischio alto/rischio medio/più sicuro ecc.)', 'usare fattori come stato dell’audit, storico del TVL, età del protocollo']
+            after: → nessun concorrente lo rende semplice oggi
+          - tilt: 0
+            number: 2
+            heading: Andamento storico / Costanza
+            bullets: ["invece di mostrare solo l’APR di oggi, mostrare la stabilità (es. questo pool è stato stabile o altalenante?)", 'gli investitori amano la prevedibilità']
+          - tilt: -1
+            number: 3
+            heading: 'Esperienza: "stile comparatore di voli"'
+            bullets: ['es. Skyscanner mostra il più economico/il più veloce/il migliore, noi potremmo mostrare:', [Rendimento più alto/opzione più sicura/migliore sul lungo periodo]]
+            after: → i concorrenti raramente presentano risultati "facili da scegliere"
   - type: text
     text: |
       Una volta chiarita l’idea di prodotto, ho iniziato a tradurla in wireframe, esplorando le schermate principali e organizzando i contenuti.

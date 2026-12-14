@@ -119,6 +119,54 @@ let accordionId = 0;
             </div>
           );
 
+        case 'boards':
+          return (
+            <div class="b-cards" style="--cols:2">
+              {b.items.map((board) => (
+                <article class:list={['b-card', 'b-board', `b-board--${board.tone}`]}>
+                  <h4 class="b-board__title">{board.title}</h4>
+                  <div class="b-board__notes">
+                    {board.notes.map((n) => (
+                      <div class="b-note" style={`--tilt:${n.tilt}deg`}>
+                        {n.heading && (
+                          <p class="b-note__heading">
+                            {n.number && <span class="b-note__num">{n.number}.</span>}
+                            <mark>{n.heading}</mark>
+                          </p>
+                        )}
+                        {n.text && <p set:html={rich(n.text)} />}
+                        {n.bullets.length > 0 && (
+                          <ul>
+                            {n.bullets.map((item, i) =>
+                              Array.isArray(item) ? null : (
+                                <li>
+                                  {item}
+                                  {Array.isArray(n.bullets[i + 1]) && (
+                                    <ul>
+                                      {(n.bullets[i + 1] as string[]).map((sub) => (
+                                        <li>{sub}</li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </li>
+                              ),
+                            )}
+                          </ul>
+                        )}
+                        {n.after && (
+                          <p>
+                            <mark class="b-note__after">{n.after}</mark>
+                          </p>
+                        )}
+                        {n.author && <p class="b-note__author">{n.author}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          );
+
         case 'columns':
           return (
             <div class="b-columns">
@@ -586,6 +634,102 @@ let accordionId = 0;
   .b-card:not(:has(.b-card__text)) .b-card__img {
     border-radius: 0;
   }
+  /* Boards of sticky notes */
+  .b-board {
+    gap: 0;
+  }
+  .b-board__title {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 18px;
+    line-height: 1.2;
+    color: #141414;
+  }
+  .b-board__notes {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 28px 0 8px;
+  }
+  .b-board--yellow .b-board__notes {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 16px;
+  }
+  .b-note {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    width: 130px;
+    padding: 16px;
+    border-radius: 4px;
+    background: rgba(0, 153, 255, 0.12);
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #121212;
+    transform: rotate(var(--tilt));
+    transition: transform 0.35s var(--ease-out);
+  }
+  .b-note:hover {
+    z-index: 1;
+    transform: rotate(0deg) scale(1.05);
+  }
+  .b-note :global(mark) {
+    background: rgba(0, 153, 255, 0.12);
+    color: #0099ff;
+    font-weight: 600;
+  }
+  .b-note__author {
+    font-size: 10px;
+    line-height: 1.2;
+    color: #706e6e;
+  }
+  .b-board--yellow .b-note {
+    width: auto;
+    gap: 2px;
+    background: rgba(252, 216, 68, 0.17);
+  }
+  .b-board--yellow .b-note :global(mark) {
+    background: rgba(242, 228, 170, 0.47);
+  }
+  .b-note__heading {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2px;
+    color: #eba607;
+    font-weight: 600;
+  }
+  .b-board--yellow .b-note__heading :global(mark) {
+    color: #eba607;
+  }
+  .b-board--yellow .b-note .b-note__after {
+    color: #2b2004;
+    font-weight: 500;
+  }
+  .b-note ul {
+    padding-left: 19px;
+    list-style: disc;
+  }
+  .b-note ul ul {
+    list-style: circle;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b-note {
+      transition: none;
+    }
+  }
+
   .b-card__title {
     font-family: var(--font-pixel);
     font-weight: 400;
