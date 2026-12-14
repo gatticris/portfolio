@@ -6,8 +6,15 @@ import { useText, richParagraphs, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
 }
-const t = useText(Astro.props.lang);
-const items = t.testimonials.items;
+const { lang } = Astro.props;
+const t = useText(lang);
+// A quote written in another language gets a "See original" button that shows that language's wording.
+const items = t.testimonials.items.map((p) => {
+  const writtenIn = p.writtenIn as Lang;
+  const original =
+    writtenIn !== lang ? useText(writtenIn).testimonials.items.find((o) => o.id === p.id)?.quote : undefined;
+  return { ...p, writtenIn, original };
+});
 
 // Profile photos, matched by "id" in the text file.
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.{png,jpg,jpeg,webp}', { eager: true });
@@ -64,10 +71,28 @@ const photoFor = (id: string) => {
           aria-labelledby={`person-${p.id}`}
           hidden={i !== 0}
         >
-          <blockquote class="quote__text">
+          <blockquote class="quote__text quote__text--shown">
             {richParagraphs(p.quote).map((para) => <p set:html={para} />)}
           </blockquote>
-          <p class="quote__date">{p.date}</p>
+          {p.original && (
+            <blockquote class="quote__text quote__text--original" lang={p.writtenIn} hidden>
+              {richParagraphs(p.original).map((para) => <p set:html={para} />)}
+            </blockquote>
+          )}
+          <p class="quote__foot">
+            <span class="quote__date">{p.date}</span>
+            {p.original && (
+              <button
+                class="quote__toggle"
+                type="button"
+                aria-pressed="false"
+                data-original={t.testimonials.seeOriginal}
+                data-translation={t.testimonials.seeTranslation}
+              >
+                {t.testimonials.seeOriginal}
+              </button>
+            )}
+          </p>
         </div>
       ))
     }
@@ -115,6 +140,26 @@ const photoFor = (id: string) => {
     const panels = [...section.querySelectorAll<HTMLElement>('.quote')];
     // Split up front so line breaks stay the same before and after the animation.
     section.querySelectorAll<HTMLElement>('.quote__text').forEach(splitChars);
+
+    // "See original": one setting for the whole section, so every quote switches together.
+    const toggles = [...section.querySelectorAll<HTMLButtonElement>('.quote__toggle')];
+    let showOriginal = false;
+    const setOriginal = (on: boolean) => {
+      showOriginal = on;
+      section.querySelectorAll<HTMLElement>('.quote__text--shown').forEach((q) => (q.hidden = on));
+      section.querySelectorAll<HTMLElement>('.quote__text--original').forEach((q) => (q.hidden = !on));
+      toggles.forEach((b) => {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = (on ? b.dataset.translation : b.dataset.original) ?? '';
+      });
+    };
+    toggles.forEach((b) =>
+      b.addEventListener('click', () => {
+        setOriginal(!showOriginal);
+        const active = panels.findIndex((p) => !p.hidden);
+        if (active >= 0) show(active);
+      }),
+    );
 
     const show = (index: number, focus = false) => {
       tabs.forEach((tab, i) => {
@@ -264,12 +309,28 @@ const photoFor = (id: string) => {
       opacity: 0.22;
     }
   }
-  .quote__date {
+  .quote__foot {
     margin-top: 21px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
     font-size: 12px;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--grey-warm);
+  }
+  .quote__toggle {
+    text-decoration: underline;
+    text-decoration-color: rgba(112, 110, 110, 0.4);
+    text-underline-offset: 3px;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+  }
+  .quote__toggle:hover,
+  .quote__toggle:focus-visible {
+    color: var(--blue);
+    text-decoration-color: currentColor;
   }
 
   @media (max-width: 809.98px) {

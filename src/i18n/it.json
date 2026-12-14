@@ -1,0 +1,158 @@
+{
+  "_howto": "All the words on the Italian site live in this file. It has exactly the same keys as en.json. Text between ==double equals== is shown highlighted in blue. In testimonials, writtenIn is the language the person originally wrote in: when it differs from this page's language, the quote shows a See original button that brings up the wording from that language's file.",
+
+  "meta": {
+    "lang": "it",
+    "title": "Cristina Gatti — Product Designer",
+    "description": "Product Designer tra UX, prodotto e visual design. Scopri una selezione di progetti e case study."
+  },
+
+  "intro": {
+    "hello": "Ciao!",
+    "tagline": "Product Designer — Portfolio 2026"
+  },
+
+  "sidebar": {
+    "status": "Disponibile",
+    "location": "Con base in Italia, Sondrio",
+    "locationNote": "Aperta a opportunità in modalità ibrida nell’area di Milano",
+    "videoCaption": "Conosciamoci :)",
+    "videoPlay": "Riproduci il video con l’audio",
+    "videoPause": "Metti in pausa il video",
+    "name": "Cristina Gatti",
+    "bio": "Dopo aver lavorato nell’assistenza clienti, oggi progetto prodotti per evitare che gli utenti abbiano bisogno di contattarla.",
+    "resume": "CV",
+    "resumeUrl": "/cv/CV-ITA.pdf",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/gatticristina/"
+  },
+
+  "language": {
+    "label": "Lingua",
+    "en": "Inglese",
+    "it": "Italiano"
+  },
+
+  "hero": {
+    "headline": "Product Designer con oltre 4 anni di esperienza tra prodotto, UX, web e marketing, ==dalla ricerca e strategia alla progettazione e al lancio.==",
+    "aside": "(ex assistenza clienti, receptionist, assistente alla comunicazione e addetta al controllo qualità di biscotti)"
+  },
+
+  "work": {
+    "heading": "Progetti selezionati",
+    "viewCaseStudy": "Vedi il case study",
+    "comingSoon": "A breve",
+    "items": [
+      {
+        "id": "yeelds",
+        "client": "Yeelds",
+        "field": "DeFi / Yield Discovery",
+        "title": "Un’idea appena nata, e un MVP funzionante.",
+        "summary": "Definire un nuovo prodotto da zero, dall’identità del brand alla UX/UI.",
+        "imageAlt": "Schermate dell’app Yeelds accanto alla scritta “Scopri i rendimenti migliori & Valuta i rischi”"
+      },
+      {
+        "id": "homeserve",
+        "client": "HomeServe Germany",
+        "field": "Assicurazioni B2C",
+        "title": "Un servizio collaudato. Un mercato diverso.",
+        "summary": "Capire cosa avrebbe spinto le persone a scegliere un prodotto che non conoscevano.",
+        "imageAlt": "Un tecnico arriva alla porta di casa, con una notifica HomeServe sul telefono che conferma la richiesta di intervento"
+      },
+      {
+        "id": "metrom",
+        "client": "Metrom",
+        "field": "Web3 / DeFi",
+        "title": "Nuove fondamenta per Metrom.",
+        "summary": "Dare struttura a un prodotto in continua evoluzione.",
+        "imageAlt": "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
+      },
+      {
+        "id": "metiq",
+        "client": "Metiq",
+        "field": "Benessere / Suono",
+        "title": "Un’app di suoni, pensata per la semplicità e la concentrazione.",
+        "summary": "Progettare un’esperienza d’ascolto senza distrazioni, anche offline e senza pubblicità.",
+        "imageAlt": "Schermate dell’app Metiq su telefoni Android, con la scritta “Senza pubblicità. Completamente offline.”"
+      },
+      {
+        "id": "ostrom",
+        "client": "Ostrom",
+        "field": "Energia B2C",
+        "title": "E se la tua auto elettrica guadagnasse mentre si ricarica?",
+        "summary": "Progettare l’esperienza NeoGrid® di Ostrom.",
+        "imageAlt": "La schermata di blocco di un telefono con la notifica del riepilogo settimanale di Ostrom NeoGrid, accanto a un’auto elettrica"
+      },
+      {
+        "id": "hundoclub",
+        "client": "HundoClub",
+        "field": "B2C / Social Gaming",
+        "title": "Tutti i tuoi giochi. Un solo posto per celebrarli.",
+        "summary": "Co-creare Hundo Club, una piattaforma per seguire i propri progressi, ottenere ricompense ed entrare in contatto con altri giocatori.",
+        "imageAlt": "L’icona dell’app HundoClub sulla schermata home di un telefono, accanto al logo di HundoClub",
+        "comingSoon": true
+      }
+    ]
+  },
+
+  "testimonials": {
+    "heading": "Cosa dicono di me",
+    "seeOriginal": "Vedi originale",
+    "seeTranslation": "Vedi traduzione",
+    "items": [
+      {
+        "id": "federico",
+        "name": "Federico Luzzi",
+        "role": "Co-Founder e CTO di Metrom",
+        "date": "12 luglio 2026",
+        "writtenIn": "en",
+        "quote": "\"Cristina non ha mai avuto paura di mettere in discussione le cose o di dire quando pensava che potessimo fare meglio. ==Spesso tornava con un’idea o un punto di vista diverso, e l’ho sempre apprezzato molto.==\nPrima del suo arrivo avevamo avuto un’esperienza piuttosto frustrante con un altro designer, quindi averla nel team è stata davvero una boccata d’aria fresca.\""
+      },
+      {
+        "id": "esther",
+        "name": "Esther Huber",
+        "role": "Lean Innovation & UX Research",
+        "date": "7 luglio 2025",
+        "writtenIn": "en",
+        "quote": "==\"Cristina è incredibilmente affidabile: se le chiedi qualcosa, non si limita a consegnarlo, va oltre le aspettative, senza mai bisogno di un promemoria.==\nRispetta sempre le scadenze e, in più, è straordinariamente creativa: i suoi design sono sempre intelligenti e innovativi, e trasformano anche l’idea o la frase più semplice in qualcosa di davvero entusiasmante.\""
+      },
+      {
+        "id": "astrid",
+        "name": "Astrid Bloor",
+        "role": "International Marketing Executive",
+        "date": "4 giugno 2025",
+        "writtenIn": "en",
+        "quote": "==\"Ha trasformato il nostro progetto, sia nel prodotto sia nella collaborazione del team.== Il suo occhio attento per il design, unito a una profonda conoscenza della user experience, dà vita a prodotti visivamente straordinari e altamente funzionali. Integra i feedback con naturalezza mettendoci il suo tocco personale, ==rispetta sempre scadenze strette con una velocità e una flessibilità impressionanti== e crea un clima positivo nel team.\""
+      },
+      {
+        "id": "carlos",
+        "name": "Carlos Parga",
+        "role": "Product Manager, fondatore di Aldea Studio",
+        "date": "26 ottobre 2024",
+        "writtenIn": "en",
+        "quote": "\"Ha portato creatività e freschezza fin dal primo giorno. Quando ho conosciuto Cristina 3 anni fa, era una junior designer appena uscita da un bootcamp. Già allora era più brava di metà dei designer che avevo incontrato.\n==Abbiamo lavorato insieme a 4 progetti, e in ognuno ha portato una creatività e una freschezza che sembravano non finire mai.\"=="
+      },
+      {
+        "id": "besart",
+        "name": "Besart Çopa",
+        "role": "Ex Co-Founder e CEO di Chestr",
+        "date": "19 luglio 2022",
+        "writtenIn": "en",
+        "quote": "\"Cristina realizza ottimi design, in modo rapido e senza intoppi. ==Ha un talento naturale per il design e una grande etica del lavoro.==\nHa ridisegnato l’aspetto della nostra app mobile, del sito web e dell’estensione in tempi record, ==mantenendo sempre una comunicazione eccellente.\"=="
+      }
+    ]
+  },
+
+  "contact": {
+    "heading": "Contatti",
+    "line1": "Lavoriamo",
+    "line2": "insieme.",
+    "line1Mobile": "Dai,",
+    "line2Mobile": "creiamo",
+    "email": "cristina.gatti@proton.me",
+    "copyHint": "Copia email",
+    "copied": "Copiata negli appunti!",
+    "backToTop": "Torna su"
+  }
+}

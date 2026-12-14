@@ -1,12 +1,28 @@
 // Loads the text for a language. Every language file has the same keys.
 import en from './en.json';
+import it from './it.json';
 
-export const languages = { en } as const;
+export const languages = { en, it } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
+export const langCodes = Object.keys(languages) as Lang[];
 
 export function useText(lang: Lang = defaultLang) {
   return languages[lang];
+}
+
+/** '/it/work/metrom' -> '/work/metrom': the page's address without the language part. */
+export function pagePath(pathname: string): string {
+  const parts = pathname.split('/');
+  if (langCodes.includes(parts[1] as Lang) && parts[1] !== defaultLang) parts.splice(1, 1);
+  return parts.join('/') || '/';
+}
+
+/** The address of a page in a given language: English has no prefix, Italian starts with /it. */
+export function localPath(path: string, lang: Lang): string {
+  const clean = pagePath(path);
+  if (lang === defaultLang) return clean;
+  return clean === '/' ? `/${lang}/` : `/${lang}${clean}`;
 }
 
 const escape = (s: string) =>

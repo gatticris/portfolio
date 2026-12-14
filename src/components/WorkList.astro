@@ -7,14 +7,21 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   lang: Lang;
 }
-const t = useText(Astro.props.lang);
+const { lang } = Astro.props;
+const t = useText(lang);
 
 // Cover images, matched to projects by their "id" in the text file.
-const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.{png,jpg,jpeg,webp}', { eager: true });
+// English covers are in src/assets/work/; other languages put their own in a subfolder
+// (src/assets/work/it/metiq.png). A language without its own cover uses the English one.
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/work/**/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+});
+const findCover = (folder: string, id: string) =>
+  Object.entries(covers).find(([path]) => new RegExp(`^${folder}/${id}\\.[a-z]+$`).test(path))?.[1].default;
 const coverFor = (id: string) => {
-  const hit = Object.entries(covers).find(([path]) => path.includes(`/${id}.`));
-  if (!hit) throw new Error(`No cover image found for project "${id}" in src/assets/work/`);
-  return hit[1].default;
+  const cover = findCover(`../assets/work/${lang}`, id) ?? findCover('../assets/work', id);
+  if (!cover) throw new Error(`No cover image found for project "${id}" in src/assets/work/`);
+  return cover;
 };
 ---
 
