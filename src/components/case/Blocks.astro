@@ -199,6 +199,83 @@ let accordionId = 0;
     );
   });
 
+  // Sliding strips: move slowly on their own, pause under the mouse, and can be
+  // grabbed and dragged (mouse or finger), with a little glide on release.
+  document.querySelectorAll<HTMLElement>('.b-ticker').forEach((ticker) => {
+    const track = ticker.querySelector<HTMLElement>('.b-ticker__track')!;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ticker.classList.add('is-js');
+    const SECONDS_PER_LOOP = 60;
+    let offset = 0, loop = 1, hovered = false, visible = false, dragging = false;
+    let startX = 0, startOffset = 0, lastX = 0, lastT = 0, velocity = 0, prev = 0, raf = 0;
+    const measure = () => (loop = track.scrollWidth / 2 || 1);
+    const place = () => {
+      offset = ((offset % loop) + loop) % loop;
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    };
+    const frame = (t: number) => {
+      const dt = prev ? Math.min(t - prev, 50) : 16;
+      prev = t;
+      if (!dragging) {
+        if (Math.abs(velocity) > 0.02) {
+          offset += velocity * dt;
+          velocity *= Math.pow(0.95, dt / 16);
+        } else if (!hovered && !still) {
+          velocity = 0;
+          offset += (loop / (SECONDS_PER_LOOP * 1000)) * dt;
+        }
+      }
+      place();
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    };
+    const start = () => {
+      if (!raf) {
+        prev = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+    }).observe(ticker);
+    new ResizeObserver(measure).observe(track);
+    measure();
+
+    ticker.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') hovered = true;
+    });
+    ticker.addEventListener('pointerleave', () => (hovered = false));
+    ticker.addEventListener('dragstart', (e) => e.preventDefault());
+    ticker.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      velocity = 0;
+      startX = lastX = e.clientX;
+      startOffset = offset;
+      lastT = e.timeStamp;
+      ticker.setPointerCapture(e.pointerId);
+      ticker.classList.add('is-dragging');
+    });
+    ticker.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      offset = startOffset - (e.clientX - startX);
+      const dt = e.timeStamp - lastT;
+      if (dt > 0) velocity = -(e.clientX - lastX) / dt;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+      start();
+    });
+    const release = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (e.timeStamp - lastT > 80) velocity = 0; // held still before letting go
+      ticker.classList.remove('is-dragging');
+      start();
+    };
+    ticker.addEventListener('pointerup', release);
+    ticker.addEventListener('pointercancel', release);
+  });
+
   // Caption pill that follows the mouse.
   const pill = document.querySelector<HTMLElement>('.cursor-pill');
   const label = pill?.querySelector<HTMLElement>('.cursor-pill__label');
@@ -417,6 +494,20 @@ let accordionId = 0;
   .b-ticker:hover .b-ticker__track {
     animation-play-state: paused;
   }
+  /* With the script on, it moves the strip and you can drag it */
+  .b-ticker.is-js {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .b-ticker.is-js .b-ticker__track {
+    animation: none;
+    will-change: transform;
+  }
+  .b-ticker.is-dragging {
+    cursor: grabbing;
+  }
   .b-ticker__set {
     display: flex;
     gap: 16px;
@@ -433,7 +524,7 @@ let accordionId = 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .b-ticker {
+    .b-ticker:not(.is-js) {
       overflow-x: auto;
     }
     .b-ticker__track {
