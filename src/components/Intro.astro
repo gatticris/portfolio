@@ -20,6 +20,16 @@ const letters = [...t.intro.hello];
   </div>
   <div class="intro__shade"></div>
 </div>
+<script is:inline>
+  // Play the intro only when arriving from outside the site, not when coming back
+  // from a case study or switching language. Runs right away, so it never flashes.
+  (function () {
+    try {
+      var ref = document.referrer;
+      if (ref && new URL(ref).origin === location.origin) document.getElementById('intro').remove();
+    } catch (e) {}
+  })();
+</script>
 
 <script>
   const intro = document.getElementById('intro');

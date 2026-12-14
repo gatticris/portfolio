@@ -12,15 +12,25 @@ interface Props {
   comingSoon?: boolean;
   comingSoonLabel: string;
   eager?: boolean;
+  /** Case study page; without it the card is not a link. */
+  href?: string;
 }
-const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager } = Astro.props;
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href } = Astro.props;
+// The image and the title both open the case study. The image link is skipped by keyboard
+// and screen readers, so each card is a single stop: the title.
+const Media = href ? 'a' : 'div';
+const TitleLink = href ? 'a' : 'span';
 // Words are wrapped one by one so they can blur in, one after another, when the card scrolls into view.
 const titleWords = title.split(' ');
 const summaryWords = summary.split(' ');
 ---
 
 <article class:list={['card', 'reveal', { 'card--soon': comingSoon }]}>
-  <div class="card__media" data-cursor={comingSoon ? undefined : 'case'}>
+  <Media
+    class="card__media"
+    data-cursor={comingSoon ? undefined : 'case'}
+    {...(href ? { href, tabindex: -1, 'aria-hidden': 'true' } : {})}
+  >
     <Picture
       src={image}
       alt={imageAlt}
@@ -30,7 +40,7 @@ const summaryWords = summary.split(' ');
       sizes="(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)"
       loading={eager ? 'eager' : 'lazy'}
     />
-  </div>
+  </Media>
   <p class="card__meta">
     <span class="card__client">{client}</span>
     <span class="card__dot" aria-hidden="true"></span>
@@ -46,7 +56,9 @@ const summaryWords = summary.split(' ');
   </p>
   <div class="card__text reveal-text">
   <h3 class="card__title">
-    {titleWords.map((w, i) => <><span class="word" style={`--i:${i}`}>{w}</span>{' '}</>)}
+    <TitleLink class="card__link" {...(href ? { href } : {})}>
+      {titleWords.map((w, i) => <><span class="word" style={`--i:${i}`}>{w}</span>{' '}</>)}
+    </TitleLink>
   </h3>
   <p class="card__summary">
     {summaryWords.map((w, i) => <><span class="word" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}
@@ -65,6 +77,16 @@ const summaryWords = summary.split(' ');
     border-radius: 20px;
     overflow: hidden;
     background: #e6e6e6;
+  }
+  .card__media {
+    display: block;
+  }
+  .card__link {
+    transition: color 0.2s;
+  }
+  a.card__link:hover,
+  a.card__link:focus-visible {
+    color: var(--blue);
   }
   .card__media :global(img) {
     width: 100%;

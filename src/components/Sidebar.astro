@@ -1,18 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import MeetVideo from './MeetVideo.astro';
-import { useText, langCodes, localPath, type Lang } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import { useText, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
+  /** The name is the page's main heading on the homepage only; other pages have their own. */
+  nameIsHeading?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, nameIsHeading = true } = Astro.props;
 const t = useText(lang);
-const switchLinks = langCodes.map((code) => ({
-  code,
-  href: localPath(Astro.url.pathname, code),
-  name: t.language[code],
-  current: code === lang,
-}));
+const NameTag = nameIsHeading ? 'h1' : 'p';
 const s = t.sidebar;
 const links = [
   { icon: 'file', label: s.resume, href: s.resumeUrl, external: true },
@@ -29,26 +27,7 @@ const links = [
           <span class="status__dot" aria-hidden="true"></span>
           <mark>{s.status}</mark>
         </p>
-        <nav class="lang-switch" aria-label={t.language.label}>
-          {
-            switchLinks.map((l, i) => (
-              <>
-                {i > 0 && <span class="lang-switch__sep" aria-hidden="true">/</span>}
-                <a
-                  class="lang-switch__link"
-                  href={l.href}
-                  hreflang={l.code}
-                  lang={l.code}
-                  data-lang-choice={l.code}
-                  aria-label={l.name}
-                  aria-current={l.current ? 'page' : undefined}
-                >
-                  {l.code.toUpperCase()}
-                </a>
-              </>
-            ))
-          }
-        </nav>
+        <LangSwitch lang={lang} />
       </div>
       <p class="sidebar__location">{s.location}</p>
       <p class="sidebar__note">{s.locationNote}</p>
@@ -57,7 +36,7 @@ const links = [
     <MeetVideo caption={s.videoCaption} playLabel={s.videoPlay} pauseLabel={s.videoPause} />
 
     <div class="sidebar__about">
-      <h1 class="sidebar__name">{s.name}</h1>
+      <NameTag class="sidebar__name">{s.name}</NameTag>
       <p class="sidebar__bio">{s.bio}</p>
     </div>
 
@@ -78,19 +57,6 @@ const links = [
     </nav>
   </div>
 </aside>
-
-<script>
-  // Remember the language picked with the switch; from then on it wins over the browser setting.
-  document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]').forEach((a) =>
-    a.addEventListener('click', () => {
-      try {
-        localStorage.setItem('lang', a.dataset.langChoice ?? '');
-      } catch {
-        // Storage blocked (private mode): the switch still works, it just isn't remembered.
-      }
-    }),
-  );
-</script>
 
 <style>
   .sidebar {
@@ -115,29 +81,6 @@ const links = [
     justify-content: space-between;
     gap: 12px;
   }
-  .lang-switch {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 14px;
-    line-height: 21px;
-    letter-spacing: -0.03em;
-    color: var(--grey);
-  }
-  .lang-switch__link {
-    transition: color 0.2s;
-  }
-  .lang-switch__link[aria-current='page'] {
-    color: var(--ink);
-  }
-  .lang-switch__link:hover,
-  .lang-switch__link:focus-visible {
-    color: var(--blue);
-  }
-  .lang-switch__sep {
-    color: #c4c4c4;
-  }
-
   .status {
     display: flex;
     align-items: center;
@@ -254,7 +197,7 @@ const links = [
     }
     /* The sidebar is too narrow here for status and switch on one line:
        the switch moves into the empty space above the status. */
-    .lang-switch {
+    .sidebar__top :global(.lang-switch) {
       position: absolute;
       top: 0;
       right: 16px;
@@ -284,9 +227,6 @@ const links = [
     .status {
       font-size: 12px;
       line-height: 16.8px;
-    }
-    .lang-switch {
-      font-size: 13px;
     }
     .sidebar__location {
       margin-top: 4px;

@@ -96,6 +96,13 @@
     ]
   },
 
+  "caseStudy": {
+    "pageTitle": "{client}: case study — Cristina Gatti",
+    "backToWork": "Tutti i progetti",
+    "nextProject": "Progetto successivo",
+    "draftNotice": "Bozza: testi e immagini di questa pagina sono provvisori, e la pagina non è ancora pubblicata."
+  },
+
   "testimonials": {
     "heading": "Cosa dicono di me",
     "seeOriginal": "Vedi originale",

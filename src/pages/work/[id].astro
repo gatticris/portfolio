@@ -1,0 +1,12 @@
+---
+// One page per case study: /work/<id>. The text is in src/content/work/en/<id>.md.
+import CaseStudyPage from '../../components/CaseStudyPage.astro';
+import { caseStudies } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const pages = await caseStudies('en');
+  return [...pages].map(([id, entry]) => ({ params: { id }, props: { entry } }));
+}
+---
+
+<CaseStudyPage entry={Astro.props.entry} />

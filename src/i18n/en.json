@@ -96,6 +96,13 @@
     ]
   },
 
+  "caseStudy": {
+    "pageTitle": "{client}: case study — Cristina Gatti",
+    "backToWork": "All work",
+    "nextProject": "Next project",
+    "draftNotice": "Draft: the text and images on this page are placeholders, and the page is not published yet."
+  },
+
   "testimonials": {
     "heading": "Words from people I've worked with",
     "seeOriginal": "See original",

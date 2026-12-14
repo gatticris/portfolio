@@ -2,30 +2,18 @@
 import WorkCard from './WorkCard.astro';
 import Icon from './Icon.astro';
 import { useText, type Lang } from '../i18n';
-import type { ImageMetadata } from 'astro';
+import { coverFor, caseStudies, caseStudyPath } from '../lib/work';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useText(lang);
-
-// Cover images, matched to projects by their "id" in the text file.
-// English covers are in src/assets/work/; other languages put their own in a subfolder
-// (src/assets/work/it/metiq.png). A language without its own cover uses the English one.
-const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/work/**/*.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
-const findCover = (folder: string, id: string) =>
-  Object.entries(covers).find(([path]) => new RegExp(`^${folder}/${id}\\.[a-z]+$`).test(path))?.[1].default;
-const coverFor = (id: string) => {
-  const cover = findCover(`../assets/work/${lang}`, id) ?? findCover('../assets/work', id);
-  if (!cover) throw new Error(`No cover image found for project "${id}" in src/assets/work/`);
-  return cover;
-};
+// Cards link to their case study page once one exists (src/content/work/<lang>/<id>.md).
+const pages = await caseStudies(lang);
 ---
 
-<section class="work" aria-label={t.work.heading}>
+<section class="work" id="work" aria-label={t.work.heading}>
   {
     t.work.items.map((item, i) => (
       <WorkCard
@@ -33,7 +21,8 @@ const coverFor = (id: string) => {
         field={item.field}
         title={item.title}
         summary={item.summary}
-        image={coverFor(item.id)}
+        image={coverFor(item.id, lang)}
+        href={pages.has(item.id) ? caseStudyPath(item.id, lang) : undefined}
         imageAlt={item.imageAlt}
         comingSoon={'comingSoon' in item && item.comingSoon}
         comingSoonLabel={t.work.comingSoon}

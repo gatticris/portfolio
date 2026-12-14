@@ -1,0 +1,569 @@
+---
+// The shared layout of every case study page, in any language.
+// Title, client, field and summary come from the homepage card (src/i18n/<lang>.json);
+// the rest of the page is the Markdown file src/content/work/<lang>/<id>.md.
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sidebar from './Sidebar.astro';
+import LangSwitch from './LangSwitch.astro';
+import Contact from './Contact.astro';
+import Icon from './Icon.astro';
+import { useText, localPath, type Lang } from '../i18n';
+import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
+
+interface Props {
+  entry: CaseStudy;
+}
+const { entry } = Astro.props;
+const { lang, id } = splitId(entry.id);
+const t = useText(lang as Lang);
+const c = t.caseStudy;
+const items = t.work.items;
+const project = items.find((i) => i.id === id);
+if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with id "${id}" in src/i18n/${lang}.json`);
+
+const { Content } = await render(entry);
+const cover = entry.data.cover ?? coverFor(id, lang);
+const coverAlt = entry.data.coverAlt ?? project.imageAlt;
+const home = localPath('/', lang);
+
+// Next project: the next card on the homepage that has a case study page (wrapping around).
+const pages = await caseStudies(lang);
+const here = items.indexOf(project);
+const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
+const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 108px), calc(100vw - 40px)';
+---
+
+<Base
+  lang={lang}
+  title={c.pageTitle.replace('{client}', project.client)}
+  description={`${project.title} ${project.summary}`}
+  noindex={entry.data.draft}
+>
+  <div class="page">
+    <div class="page__sidebar">
+      <Sidebar lang={lang} nameIsHeading={false} />
+    </div>
+
+    <main class="main">
+      <div class="main__stack">
+        <!-- Phones: a slim bar instead of the full sidebar -->
+        <div class="topbar">
+          <a class="topbar__name" href={home}>{t.sidebar.name}</a>
+          <LangSwitch lang={lang} />
+        </div>
+
+        <article class="cs">
+          {entry.data.draft && <p class="cs__draft"><mark>{c.draftNotice}</mark></p>}
+
+          <header class="cs__head">
+            <a class="cs__back" href={`${home}#work`}>
+              <Icon name="arrow-left" size={16} />
+              <span>{c.backToWork}</span>
+            </a>
+            <p class="cs__meta">
+              <span class="cs__client">{project.client}</span>
+              <span class="cs__dot" aria-hidden="true"></span>
+              <span>{project.field}</span>
+            </p>
+            <h1 class="cs__title">{project.title}</h1>
+            <p class="cs__summary">{project.summary}</p>
+
+            {
+              entry.data.facts.length > 0 && (
+                <dl class="cs__facts">
+                  {entry.data.facts.map((f) => (
+                    <div class="cs__fact">
+                      <dt>{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )
+            }
+          </header>
+
+          <div class="cs__cover">
+            <Picture
+              src={cover}
+              alt={coverAlt}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[480, 720, 960, 1440, 1904]}
+              sizes={imgSizes}
+              loading="eager"
+            />
+          </div>
+
+          <div class="prose">
+            <Content />
+          </div>
+        </article>
+
+        <nav class="cs-nav" aria-label={c.nextProject}>
+          {
+            next && (
+              <a class="next" href={caseStudyPath(next.id, lang)}>
+                <div class="section-head">
+                  <h2>{c.nextProject}</h2>
+                  <span class="section-head__count">{next.client}</span>
+                </div>
+                <div class="next__media">
+                  <Picture
+                    src={coverFor(next.id, lang)}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    fallbackFormat="jpg"
+                    widths={[480, 720, 960, 1440]}
+                    sizes={imgSizes}
+                  />
+                </div>
+                <p class="next__title">{next.title}</p>
+                <p class="next__summary">{next.summary}</p>
+              </a>
+            )
+          }
+          <a class="cs__back cs__back--end" href={`${home}#work`}>
+            <Icon name="arrow-left" size={16} />
+            <span>{c.backToWork}</span>
+          </a>
+        </nav>
+      </div>
+      <Contact lang={lang} />
+    </main>
+  </div>
+</Base>
+
+<style>
+  /* Page frame: same as the homepage (sidebar left, content right) */
+  .page {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .page__sidebar {
+    display: contents;
+  }
+  .main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 20px;
+  }
+  .main__stack {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    padding: 30px 54px 96px;
+  }
+  .main__stack::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: #e5e5e5;
+    pointer-events: none;
+  }
+  .topbar {
+    display: none;
+  }
+
+  /* Header */
+  .cs__draft {
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .cs__draft mark {
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .cs__head {
+    padding-top: 50px;
+    animation: rise 0.8s var(--ease-out) both;
+  }
+  .cs__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.03em;
+    color: var(--grey);
+    transition: color 0.2s;
+  }
+  .cs__back :global(svg) {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .cs__back:hover,
+  .cs__back:focus-visible {
+    color: var(--blue);
+  }
+  .cs__back:hover :global(svg),
+  .cs__back:focus-visible :global(svg) {
+    transform: translateX(-3px);
+  }
+  .cs__meta {
+    margin-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--grey);
+  }
+  .cs__client {
+    color: var(--ink-soft);
+  }
+  .cs__dot {
+    width: 4px;
+    height: 4px;
+    margin: 0 0 0 -1px;
+    background: var(--grey);
+    transform: rotate(45deg) scale(0.75);
+  }
+  .cs__title {
+    margin-top: 12px;
+    max-width: 760px;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .cs__summary {
+    margin-top: 14px;
+    max-width: 600px;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
+  .cs__facts {
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px 24px;
+    padding-top: 20px;
+    border-top: 1px solid #d6d6d6;
+  }
+  .cs__fact dt {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--grey);
+  }
+  .cs__fact dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+  }
+  .cs__cover {
+    margin-top: 48px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e6e6e6;
+    animation: rise 0.9s 0.1s var(--ease-out) both;
+  }
+  .cs__cover :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  /* Story text from the Markdown file. Text keeps a comfortable reading width; images use the full width. */
+  .prose {
+    margin-top: 72px;
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: var(--ink-soft);
+  }
+  .prose > :global(*) {
+    max-width: 680px;
+  }
+  .prose :global(h2) {
+    margin-top: 80px;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h3) {
+    margin-top: 40px;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .prose :global(h2 + *),
+  .prose :global(h3 + *) {
+    margin-top: 12px;
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.2em;
+  }
+  .prose :global(li + li) {
+    margin-top: 6px;
+  }
+  .prose :global(strong) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .prose :global(a) {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose :global(blockquote) {
+    margin: 40px 0 0;
+    padding-left: 20px;
+    border-left: 2px solid var(--blue);
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .prose :global(blockquote p) {
+    margin-top: 0;
+  }
+  .prose :global(hr) {
+    margin: 64px 0 0;
+    border: 0;
+    border-top: 1px solid #d6d6d6;
+  }
+
+  /* Images and videos: full width, rounded like the homepage cards.
+     Two images on consecutive lines (no empty line between) sit side by side. */
+  .prose > :global(p:has(> img)),
+  .prose > :global(video),
+  .prose > :global(p:has(> video)) {
+    max-width: none;
+    margin-top: 40px;
+  }
+  .prose :global(p:has(> img + img)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .prose :global(img),
+  .prose :global(video) {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    background: #e6e6e6;
+  }
+  /* An image caption: a line in *italics* right below an image */
+  .prose > :global(p:has(> img) + p:has(> em:only-child)) {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--grey);
+  }
+  .prose :global(p:has(> img) + p > em:only-child) {
+    font-style: normal;
+  }
+
+  /* End of page: next project and back link */
+  .cs-nav {
+    margin-top: 120px;
+    padding-top: 28px;
+    border-top: 1px solid #d6d6d6;
+  }
+  .next {
+    display: block;
+    margin-bottom: 40px;
+  }
+  .next .section-head h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+  }
+  .next__media {
+    margin-top: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .next__media :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .next:hover .next__media :global(img) {
+    transform: scale(1.05);
+  }
+  .next__title {
+    margin-top: 15px;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    transition: color 0.2s;
+  }
+  .next:hover .next__title,
+  .next:focus-visible .next__title {
+    color: var(--blue);
+  }
+  .next__summary {
+    margin-top: 4px;
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--grey-warm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs__head,
+    .cs__cover {
+      animation: none;
+    }
+  }
+
+  /* Tablet */
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .main__stack {
+      padding-top: 24px;
+    }
+    .cs__head {
+      padding-top: 16px;
+    }
+    .cs__meta {
+      margin-top: 32px;
+    }
+    .cs__title {
+      font-size: 34px;
+    }
+    .cs__summary {
+      font-size: 18px;
+    }
+    .cs__facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Phone: no sidebar, a slim bar with the name and the language switch */
+  @media (max-width: 809.98px) {
+    .page {
+      display: block;
+    }
+    .page__sidebar {
+      display: none;
+    }
+    .main {
+      margin: 0;
+    }
+    .main__stack {
+      padding: 0 20px 72px;
+    }
+    .main__stack::before {
+      display: none;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 -20px;
+      padding: 14px 20px;
+      background: rgba(242, 242, 242, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .topbar__name {
+      font-size: 15px;
+      line-height: 21px;
+      letter-spacing: -0.03em;
+    }
+    .cs__draft {
+      margin: 8px 0 0;
+    }
+    .cs__head {
+      padding-top: 20px;
+    }
+    .cs__meta {
+      margin-top: 28px;
+      font-size: 13px;
+    }
+    .cs__title {
+      margin-top: 8px;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+    .cs__summary {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .cs__facts {
+      margin-top: 28px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .cs__cover {
+      margin-top: 32px;
+    }
+    .prose {
+      margin-top: 48px;
+      font-size: 16px;
+    }
+    .prose :global(h2) {
+      margin-top: 56px;
+      font-size: 22px;
+    }
+    .prose > :global(p:has(> img)),
+    .prose > :global(video),
+    .prose > :global(p:has(> video)) {
+      margin-top: 28px;
+    }
+    .prose :global(p:has(> img + img)) {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .prose :global(img),
+    .prose :global(video) {
+      border-radius: 14px;
+    }
+    .prose :global(blockquote) {
+      font-size: 19px;
+    }
+    .cs-nav {
+      margin-top: 72px;
+    }
+    .next__title {
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .next__summary {
+      font-size: 14px;
+    }
+  }
+</style>
