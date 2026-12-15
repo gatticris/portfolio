@@ -1,0 +1,166 @@
+---
+// Click a picture that has no link of its own to see it bigger, on top of the page.
+// Pictures inside the sliding strips (they are dragged) and the scroll boxes are left out.
+import Icon from '../Icon.astro';
+
+interface Props {
+  /** Read out for each picture you can enlarge, e.g. "View larger". */
+  enlarge: string;
+  close: string;
+  /** Name of the enlarged view, read out when it opens. */
+  label: string;
+}
+const { enlarge, close, label } = Astro.props;
+---
+
+<dialog class="lightbox" aria-label={label} data-enlarge={enlarge}>
+  <button class="lightbox__close" type="button" aria-label={close}>
+    <Icon name="close" size={18} />
+  </button>
+  <div class="lightbox__stage"></div>
+</dialog>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  const stage = box?.querySelector<HTMLElement>('.lightbox__stage');
+  if (box && stage) {
+    const enlarge = box.dataset.enlarge ?? '';
+    const pictures = [...document.querySelectorAll<HTMLImageElement>('.cs__cover img, .blocks img')].filter(
+      (img) => !img.closest('a, .b-ticker, .b-scrollbox'),
+    );
+
+    const open = (img: HTMLImageElement) => {
+      const original = img.closest('picture') ?? img;
+      const copy = original.cloneNode(true) as HTMLElement;
+      // Ask the browser for a file big enough for the whole screen, and drop the page's own styling.
+      [copy, ...copy.querySelectorAll('*')].forEach((el) => {
+        if (el.matches('source, img')) el.setAttribute('sizes', '92vw');
+        el.removeAttribute('class');
+        el.removeAttribute('style');
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        [...el.attributes].forEach((a) => a.name.startsWith('data-astro') && el.removeAttribute(a.name));
+      });
+      const big = copy.matches('img') ? (copy as HTMLImageElement) : copy.querySelector('img');
+      if (big) {
+        big.loading = 'eager';
+        big.alt = img.alt;
+      }
+      stage.replaceChildren(copy);
+      box.showModal();
+    };
+
+    pictures.forEach((img) => {
+      img.classList.add('is-zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', img.alt ? `${enlarge}: ${img.alt}` : enlarge);
+      img.addEventListener('click', () => open(img));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(img);
+        }
+      });
+    });
+
+    // A click anywhere closes it (Esc too, built in).
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => stage.replaceChildren());
+  }
+</script>
+
+<style>
+  :global(.is-zoomable) {
+    cursor: zoom-in;
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+    opacity: 0;
+    transition:
+      opacity 0.25s var(--ease-out),
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+  }
+  .lightbox::backdrop {
+    background: rgba(242, 242, 242, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .lightbox__stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 56px 4vw;
+    box-sizing: border-box;
+  }
+  .lightbox__stage :global(picture) {
+    display: contents;
+  }
+  .lightbox__stage :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 112px);
+    max-height: calc(100dvh - 112px);
+    border-radius: 12px;
+    transform: scale(1);
+    transition: transform 0.3s var(--ease-out);
+  }
+  @starting-style {
+    .lightbox[open] .lightbox__stage :global(img) {
+      transform: scale(0.96);
+    }
+  }
+  .lightbox__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #141414;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  .lightbox__close:hover {
+    background: #141414;
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox,
+    .lightbox__stage :global(img) {
+      transition: none;
+    }
+  }
+</style>

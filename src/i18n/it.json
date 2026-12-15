@@ -102,6 +102,9 @@
     "backToWork": "Tutti i progetti",
     "about": "Cos’è {client}",
     "nextProject": "Progetto successivo",
+    "enlarge": "Vedi più grande",
+    "close": "Chiudi",
+    "lightbox": "Immagine ingrandita",
     "draftNotice": "Bozza: testi e immagini di questa pagina sono provvisori, e la pagina non è ancora pubblicata."
   },
 

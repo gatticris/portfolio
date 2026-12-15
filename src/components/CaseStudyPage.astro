@@ -10,6 +10,7 @@ import Contact from './Contact.astro';
 import Icon from './Icon.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
+import Lightbox from './case/Lightbox.astro';
 import { useText, localPath, rich, type Lang } from '../i18n';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
@@ -143,6 +144,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       </div>
       <Contact lang={lang} />
     </main>
+    <Lightbox enlarge={c.enlarge} close={c.close} label={c.lightbox} />
   </div>
 
   {d.draft && <p class="draft" role="note"><mark>{c.draftNotice}</mark></p>}

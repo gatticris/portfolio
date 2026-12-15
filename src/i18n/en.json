@@ -102,6 +102,9 @@
     "backToWork": "All work",
     "about": "About {client}",
     "nextProject": "Next project",
+    "enlarge": "View larger",
+    "close": "Close",
+    "lightbox": "Enlarged image",
     "draftNotice": "Draft: the text and images on this page are placeholders, and the page is not published yet."
   },
 
