@@ -70,6 +70,8 @@ const work = defineCollection({
             imageAlt: z.string().default(''),
             imagePosition: z.enum(['top', 'bottom']).default('top'),
             imageHeight: z.number().optional(),
+            /** true: a tall picture keeps its full width and scrolls up and down inside its box. */
+            imageScroll: z.boolean().default(false),
             /** false: the picture does not open bigger on click. */
             zoom: z.boolean().default(true),
             label: z.string().optional(),

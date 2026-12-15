@@ -103,7 +103,12 @@ let accordionId = 0;
               {b.items.map((c) => (
                 <article class:list={['b-card', `b-card--img-${c.imagePosition}`]}>
                   {c.image && (
-                    <div class="b-card__img" style={c.imageHeight ? `height:${c.imageHeight}px` : undefined} data-no-zoom={c.zoom ? undefined : ''}>
+                    <div
+                      class:list={['b-card__img', { 'b-card__img--scroll': c.imageScroll }]}
+                      style={c.imageHeight ? `height:${c.imageHeight}px` : undefined}
+                      data-no-zoom={c.zoom && !c.imageScroll ? undefined : ''}
+                      tabindex={c.imageScroll ? '0' : undefined}
+                    >
                       <Media src={c.image} alt={c.imageAlt} sizes="(min-width: 810px) 450px, 100vw" />
                     </div>
                   )}
@@ -675,6 +680,16 @@ let accordionId = 0;
   .b-card:not(:has(.b-card__text)) .b-card__img {
     border-radius: 0;
   }
+  /* A tall picture at full width that scrolls up and down inside its box */
+  .b-card__img--scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .b-card__img--scroll :global(picture),
+  .b-card__img--scroll :global(.media) {
+    height: auto;
+  }
   /* Boards of sticky notes */
   .b-board {
     gap: 0;
@@ -778,6 +793,7 @@ let accordionId = 0;
   }
 
   .b-card__title {
+    margin: 0;
     font-family: var(--font-pixel);
     font-weight: 400;
     -webkit-text-stroke: var(--pixel-stroke) currentColor;

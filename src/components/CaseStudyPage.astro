@@ -95,7 +95,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           )
         }
 
-        {d.notice && <p class="bar__notice" set:html={rich(d.notice)} />}
 
         {
           d.about && (
@@ -109,6 +108,14 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     </aside>
 
     <header class="cs-head">
+      {
+        d.notice && (
+          <p class="cs-notice">
+            <Icon name="info" size={20} />
+            <span set:html={rich(d.notice)} />
+          </p>
+        )
+      }
       <h1 class="cs-head__title">{title}</h1>
       <p class="cs-head__subtitle">{subtitle}</p>
     </header>
@@ -254,16 +261,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   .bar__credit:focus-visible {
     color: var(--blue);
   }
-  .bar__notice {
-    margin-top: 24px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #fff;
-    font-size: 13px;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: var(--ink-soft);
-  }
   .bar__logo {
     display: block;
     width: auto;
@@ -351,6 +348,24 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     background: var(--bg);
     padding: 60px 48px 0;
     animation: rise 0.8s var(--ease-out) both;
+  }
+  /* Info banner above the title (e.g. Metrom), same colours as the live site */
+  .cs-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 153, 255, 0.08);
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(0, 153, 255, 0.8);
+  }
+  .cs-notice :global(svg) {
+    flex: none;
   }
   .cs-head__title {
     max-width: 18em;

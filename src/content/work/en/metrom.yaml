@@ -40,6 +40,7 @@ blocks:
       - image: ../images/metrom/04.jpg
         imageAlt: The old campaign form, with DEX, pool, start date and end date fields
         imageHeight: 250
+        imageScroll: true
         title: The structure hadn't kept up
         text: New features had been added over time, but the overall flow hadn't been reorganized around them
       - image: ../images/metrom/05.png

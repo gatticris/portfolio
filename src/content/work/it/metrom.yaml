@@ -40,6 +40,7 @@ blocks:
       - image: ../images/metrom/04.jpg
         imageAlt: Il vecchio modulo della campagna, con i campi DEX, pool, data di inizio e data di fine
         imageHeight: 250
+        imageScroll: true
         title: La struttura non aveva tenuto il passo
         text: Le nuove funzionalità erano state aggiunte nel tempo, ma il flusso complessivo non era mai stato riorganizzato
       - image: ../images/metrom/05.png
