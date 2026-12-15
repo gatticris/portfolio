@@ -54,6 +54,18 @@ export function richParagraphs(text: string): string[] {
   });
 }
 
+/** Like richParagraphs(), but lines starting with "- " are gathered into bullet lists. */
+export function richBlocks(text: string): ({ p: string } | { list: string[] })[] {
+  const out: ({ p: string } | { list: string[] })[] = [];
+  for (const html of richParagraphs(text)) {
+    const last = out[out.length - 1];
+    if (!html.startsWith('- ')) out.push({ p: html });
+    else if (last && 'list' in last) last.list.push(html.slice(2));
+    else out.push({ list: [html.slice(2)] });
+  }
+  return out;
+}
+
 /** Same as rich(), with every word wrapped in its own span (keeps line breaks identical to the Framer site). */
 export function richWords(text: string): string {
   return rich(text).replace(/(^|>|\s)([^<>\s]+)(?=\s|<|$)/g, '$1<span class="word">$2</span>');

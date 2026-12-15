@@ -4,7 +4,8 @@
 // The top part fills the page header: title and subtitle above the cover, the quote as a comment pin on it, and the fixed left bar (logo, tags, about);
 // "blocks" is the story on the right, one block after another, top to bottom.
 //
-// Text in blocks: a new line starts a new paragraph, ==text== is highlighted in blue,
+// Text in blocks: a new line starts a new paragraph, "- " at the start of a line makes a
+// bullet point (in "text" blocks), ==text== is highlighted in blue,
 // [text](https://...) is a link. Images and logos live in src/content/work/images/<id>/,
 // videos (and their still frames) in public/work/<id>/.
 import { defineCollection } from 'astro:content';

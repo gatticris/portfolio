@@ -3,7 +3,7 @@
 import { Picture } from 'astro:assets';
 import Media from './Media.astro';
 import Icon from '../Icon.astro';
-import { rich, richParagraphs } from '../../i18n';
+import { rich, richBlocks, richParagraphs } from '../../i18n';
 import type { CaseStudy } from '../../lib/work';
 
 interface Props {
@@ -33,7 +33,18 @@ let accordionId = 0;
                   )}
                 </div>
               )}
-              {b.text && richParagraphs(b.text).map((p) => <p set:html={p} />)}
+              {b.text &&
+                richBlocks(b.text).map((part) =>
+                  'list' in part ? (
+                    <ul class="b-list">
+                      {part.list.map((item) => (
+                        <li set:html={item} />
+                      ))}
+                    </ul>
+                  ) : (
+                    <p set:html={part.p} />
+                  ),
+                )}
             </section>
           );
 
@@ -460,6 +471,34 @@ let accordionId = 0;
   .b-text > p {
     margin-top: 14px;
   }
+  /* Lines are kept about the same length, as on the Framer site (no single word left alone) */
+  .b-text > p,
+  .b-list li,
+  .b-title,
+  .b-card__title,
+  .b-card__body,
+  .b-column__text {
+    text-wrap: balance;
+  }
+  /* Bullet points, with blue dots */
+  .b-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .b-list li {
+    position: relative;
+    padding-left: 1.35em;
+  }
+  .b-list li + li {
+    margin-top: 4px;
+  }
+  .b-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+  }
   .b-label + p {
     margin-top: 10px;
   }
@@ -689,6 +728,17 @@ let accordionId = 0;
   .b-card__img--scroll :global(picture),
   .b-card__img--scroll :global(.media) {
     height: auto;
+  }
+  /* The picture fades out at the bottom, a hint that there is more to scroll */
+  .b-card__img--scroll::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 90px;
+    margin-top: -40px;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff 90%);
+    pointer-events: none;
   }
   /* Boards of sticky notes */
   .b-board {

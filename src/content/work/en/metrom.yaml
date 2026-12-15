@@ -71,9 +71,9 @@ blocks:
     title: A smarter (and cleaner) way to build a campaign
     text: |
       The new, redesigned flow brings a few key improvements:
-      ==More efficient flow==: clear stages make campaign creation easier to follow, with less scrolling;
-      ==Features visible when needed==: options are always available without overwhelming the flow;
-      ==Live preview==: users can now see how their campaign is taking shape ad they built it
+      - ==More efficient flow==: clear stages make campaign creation easier to follow, with less scrolling;
+      - ==Features visible when needed==: options are always available without overwhelming the flow;
+      - ==Live preview==: users can now see how their campaign is taking shape ad they built it
   - type: media
     video: /work/metrom/08.mp4
     alt: Creating a campaign with the redesigned campaign builder

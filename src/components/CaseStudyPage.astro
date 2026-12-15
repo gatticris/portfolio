@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
-import { useText, localPath, rich, type Lang } from '../i18n';
+import { useText, localPath, rich, richParagraphs, type Lang } from '../i18n';
 import avatar from '../assets/people/cristina.jpg';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
@@ -100,7 +100,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           d.about && (
             <section class="about">
               <h2 class="label">{c.about.replace('{client}', project.client)}</h2>
-              <p class="about__text" set:html={rich(d.about.trim())} />
+              {richParagraphs(d.about.trim()).map((p) => (
+                <p class="about__text" set:html={p} />
+              ))}
             </section>
           )
         }
@@ -337,6 +339,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     line-height: 1.25;
     letter-spacing: -0.03em;
     color: var(--grey-warm);
+  }
+  .about__text + .about__text {
+    margin-top: 12px;
   }
 
   /* ---------- Right side ---------- */

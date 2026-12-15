@@ -71,9 +71,9 @@ blocks:
     title: Un modo più intelligente (e più pulito) di creare una campagna
     text: |
       Il nuovo flusso riprogettato porta alcuni miglioramenti chiave:
-      ==Un flusso più efficiente==: fasi chiare rendono la creazione della campagna più facile da seguire, con meno scorrimento;
-      ==Funzioni visibili quando servono==: le opzioni sono sempre disponibili senza appesantire il flusso;
-      ==Anteprima dal vivo==: ora gli utenti vedono la campagna prendere forma mentre la costruiscono.
+      - ==Un flusso più efficiente==: fasi chiare rendono la creazione della campagna più facile da seguire, con meno scorrimento;
+      - ==Funzioni visibili quando servono==: le opzioni sono sempre disponibili senza appesantire il flusso;
+      - ==Anteprima dal vivo==: ora gli utenti vedono la campagna prendere forma mentre la costruiscono.
   - type: media
     video: /work/metrom/08.mp4
     alt: Creazione di una campagna con il nuovo campaign builder
