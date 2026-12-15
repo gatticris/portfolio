@@ -247,13 +247,15 @@ let accordionId = 0;
     );
   });
 
-  // Sliding strips: move slowly on their own, pause under the mouse, and can be
+  // Sliding strips: move slowly on their own, slow down under the mouse, and can be
   // grabbed and dragged (mouse or finger), with a little glide on release.
   document.querySelectorAll<HTMLElement>('.b-ticker').forEach((ticker) => {
     const track = ticker.querySelector<HTMLElement>('.b-ticker__track')!;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     ticker.classList.add('is-js');
     const SECONDS_PER_LOOP = 60;
+    const HOVER_SPEED = 0.5; // share of the normal speed while the mouse is over the strip
+    let speed = 1;
     let offset = 0, loop = 1, hovered = false, visible = false, dragging = false;
     let startX = 0, startOffset = 0, lastX = 0, lastT = 0, velocity = 0, prev = 0, raf = 0;
     const measure = () => (loop = track.scrollWidth / 2 || 1);
@@ -268,9 +270,11 @@ let accordionId = 0;
         if (Math.abs(velocity) > 0.02) {
           offset += velocity * dt;
           velocity *= Math.pow(0.95, dt / 16);
-        } else if (!hovered && !still) {
+        } else if (!still) {
           velocity = 0;
-          offset += (loop / (SECONDS_PER_LOOP * 1000)) * dt;
+          // ease towards the target speed instead of jumping
+          speed += ((hovered ? HOVER_SPEED : 1) - speed) * (1 - Math.pow(0.9, dt / 16));
+          offset += (loop / (SECONDS_PER_LOOP * 1000)) * speed * dt;
         }
       }
       place();
@@ -536,9 +540,6 @@ let accordionId = 0;
     display: flex;
     width: max-content;
     animation: ticker 60s linear infinite;
-  }
-  .b-ticker:hover .b-ticker__track {
-    animation-play-state: paused;
   }
   /* With the script on, it moves the strip and you can drag it */
   .b-ticker.is-js {
