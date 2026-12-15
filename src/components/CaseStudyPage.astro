@@ -396,7 +396,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     position: relative;
   }
   .pin {
-    --pin-bg: color-mix(in srgb, var(--pin-color, #fff) 16%, #fff);
+    --pin-bg: color-mix(in srgb, var(--pin-color, #fff) 8%, #fff);
     position: absolute;
     top: 24px;
     right: 24px;
@@ -454,7 +454,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   /* Where supported: every pin at the same light level, keeping its colour's hue */
   @supports (color: oklch(from red l c h)) {
     .pin {
-      --pin-bg: oklch(from var(--pin-color, #fff) 0.95 calc(c * 0.45) h);
+      --pin-bg: oklch(from var(--pin-color, #fff) 0.975 min(calc(c * 0.22), 0.025) h);
     }
   }
   @keyframes pin-pop {
