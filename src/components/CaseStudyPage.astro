@@ -12,6 +12,7 @@ import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
 import { useText, localPath, rich, type Lang } from '../i18n';
+import avatar from '../assets/people/cristina.jpg';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
 interface Props {
@@ -29,6 +30,8 @@ if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with 
 const title = d.title ?? project.title;
 const subtitle = d.subtitle ?? project.summary;
 const cover = d.cover ?? coverFor(id, lang);
+// Cristina's thought, shown as a design-comment pin on the cover (without the quote marks).
+const quote = d.quote?.trim().replace(/^["“”]+|["“”]+$/g, '');
 const coverAlt = d.coverAlt ?? project.imageAlt;
 const home = localPath('/', lang);
 
@@ -53,7 +56,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
         </div>
 
         <div class="bar__head">
-          {d.quote && <p class="bar__quote">{d.quote}</p>}
           {
             d.logo ? (
               <Image class="bar__logo" src={d.logo} alt={project.client} height={32} />
@@ -61,8 +63,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
               <p class="bar__client">{project.client}</p>
             )
           }
-          <h1 class="bar__title">{title}</h1>
-          <p class="bar__subtitle">{subtitle}</p>
           {
             d.credit && (
               <a class="bar__credit" href={d.credit.url} target="_blank" rel="noopener">
@@ -105,16 +105,38 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       </div>
     </aside>
 
+    <header class="cs-head">
+      <h1 class="cs-head__title">{title}</h1>
+      <p class="cs-head__subtitle">{subtitle}</p>
+    </header>
+
     <main class="main">
       <div class="main__stack">
-        <CoverTag
-          class="cs__cover"
-          data-caption={d.coverCaption}
-          data-caption-link={d.coverUrl ? '' : undefined}
-          {...(d.coverUrl ? { href: d.coverUrl, target: '_blank', rel: 'noopener' } : {})}
-        >
-          <Media src={cover} alt={coverAlt} sizes={imgSizes} eager />
-        </CoverTag>
+        <div class="hero">
+          <CoverTag
+            class="cs__cover"
+            data-caption={d.coverCaption}
+            data-caption-link={d.coverUrl ? '' : undefined}
+            {...(d.coverUrl ? { href: d.coverUrl, target: '_blank', rel: 'noopener' } : {})}
+          >
+            <Media src={cover} alt={coverAlt} sizes={imgSizes} eager />
+          </CoverTag>
+          {
+            quote && (
+              <figure class="pin">
+                <span class="pin__avatar">
+                  <Image src={avatar} alt="" width={64} height={64} />
+                </span>
+                <figcaption class="pin__bubble">
+                  <span class="pin__name">{t.sidebar.name}</span>
+                  <blockquote class="pin__text">
+                    <p>{quote}</p>
+                  </blockquote>
+                </figcaption>
+              </figure>
+            )
+          }
+        </div>
 
         <div class="story">
           <Blocks blocks={d.blocks} />
@@ -151,10 +173,12 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 </Base>
 
 <style>
-  /* Page frame: fixed bar on the left, content on the right */
+  /* Page frame: fixed bar on the left; title, then cover and story, on the right */
   .page {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 33% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
     min-height: 100vh;
     max-width: 1440px;
     margin: 0 auto;
@@ -162,9 +186,10 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   /* ---------- Left bar ---------- */
   .bar {
+    grid-column: 1;
+    grid-row: 1 / 3;
     position: sticky;
     top: 0;
-    flex: 0 0 33%;
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
@@ -207,14 +232,10 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   .bar__head {
     margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     animation: rise 0.8s var(--ease-out) both;
-  }
-  .bar__quote {
-    margin-bottom: 28px;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--grey-warm);
   }
   .bar__credit {
     display: inline-block;
@@ -250,23 +271,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     line-height: 28px;
     letter-spacing: -0.03em;
   }
-  .bar__title {
-    margin-top: 32px;
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    -webkit-text-stroke: var(--pixel-stroke) currentColor;
-    font-size: 35px;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-  }
-  .bar__subtitle {
-    margin-top: 10px;
-    font-size: 16px;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    color: var(--grey-warm);
-  }
-
   .tags {
     margin: 32px 0 0;
     padding: 0;
@@ -336,16 +340,44 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   }
 
   /* ---------- Right side ---------- */
+  .cs-head {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    padding: 60px 48px 0;
+    animation: rise 0.8s var(--ease-out) both;
+  }
+  .cs-head__title {
+    max-width: 18em;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .cs-head__subtitle {
+    max-width: 36em;
+    margin-top: 14px;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--grey-warm);
+  }
   .main {
-    flex: 1;
+    grid-column: 2;
+    grid-row: 2;
     min-width: 0;
   }
   .main__stack {
     position: relative;
     z-index: 1;
     background: var(--bg);
-    padding: 60px 48px 96px;
+    padding: 32px 48px 96px;
   }
+  .cs-head::before,
   .main__stack::before {
     content: '';
     position: absolute;
@@ -355,6 +387,75 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     width: 1px;
     background: #e5e5e5;
     pointer-events: none;
+  }
+  /* Cover with Cristina's thought pinned on it, like a design comment */
+  .hero {
+    position: relative;
+  }
+  .pin {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(360px, calc(100% - 48px));
+    margin: 0;
+  }
+  .pin__avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 3px;
+    border-radius: 50% 50% 50% 0;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    transform-origin: bottom left;
+    animation: pin-pop 0.5s 0.7s var(--ease-out) both;
+  }
+  .pin__avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 50% 0;
+    object-fit: cover;
+  }
+  .pin__bubble {
+    display: block;
+    padding: 10px 14px 12px;
+    border-radius: 16px 16px 16px 4px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    transform-origin: bottom left;
+    animation: pin-open 0.5s 0.95s var(--ease-out) both;
+  }
+  .pin__name {
+    display: block;
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .pin__text {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--ink-soft);
+  }
+  @keyframes pin-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+  @keyframes pin-open {
+    from {
+      opacity: 0;
+      transform: translate(-6px, 6px) scale(0.92);
+    }
   }
   .cs__cover {
     display: block;
@@ -455,6 +556,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .cs-head,
+    .pin__avatar,
+    .pin__bubble,
     .bar__head,
     .tags,
     .about,
@@ -465,8 +569,10 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   /* Tablet */
   @media (min-width: 810px) and (max-width: 1199.98px) {
+    .page {
+      grid-template-columns: 38% minmax(0, 1fr);
+    }
     .bar {
-      flex-basis: 38%;
       padding: 32px 28px 32px 24px;
     }
     .bar__inner {
@@ -475,68 +581,57 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     .bar__head {
       margin-top: 40px;
     }
-    .bar__title {
-      font-size: 30px;
+    .cs-head {
+      padding: 32px 28px 0;
     }
     .main__stack {
-      padding: 32px 28px 72px;
+      padding: 28px 28px 72px;
     }
   }
 
   /* Phone: the bar becomes the top of the page, followed by the story */
   @media (max-width: 809.98px) {
+    /* Order on a phone: Back + language, logo, title, project facts, then cover and story */
     .page {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
     }
-    .bar {
-      position: static;
-      height: auto;
-      overflow: visible;
-      padding: 20px 20px 8px;
-    }
+    .bar,
     .bar__inner {
-      max-width: none;
+      display: contents;
     }
-    .bar__head {
+    .bar__inner > * {
+      order: 4;
+      margin-inline: 20px;
+    }
+    .bar__inner > .bar__top {
+      order: 1;
+      padding-top: 20px;
+    }
+    .cs-head {
+      order: 3;
+      padding: 20px 20px 0;
+    }
+    .cs-head::before {
+      display: none;
+    }
+    .main {
+      order: 5;
+    }
+    .pin {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      max-width: none;
+      margin: -22px 12px 0;
+    }
+    .bar__inner > .bar__head {
+      order: 2;
       margin-top: 36px;
     }
-    .bar__quote {
-    margin-bottom: 28px;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--grey-warm);
-  }
-  .bar__credit {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 1.3;
-    color: var(--grey);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: color 0.2s;
-  }
-  .bar__credit:hover,
-  .bar__credit:focus-visible {
-    color: var(--blue);
-  }
-  .bar__notice {
-    margin-top: 24px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #fff;
-    font-size: 13px;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: var(--ink-soft);
-  }
-  .bar__logo {
+    .bar__logo {
       height: 24px;
-    }
-    .bar__title {
-      margin-top: 24px;
-      font-size: 30px;
     }
     .tags {
       margin-top: 24px;
