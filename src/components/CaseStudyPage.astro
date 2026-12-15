@@ -349,7 +349,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     padding: 60px 48px 0;
     animation: rise 0.8s var(--ease-out) both;
   }
-  /* Info banner above the title (e.g. Metrom), same colours as the live site */
+  /* Info banner above the title (e.g. Metrom): brand blue on a solid light blue */
   .cs-notice {
     display: flex;
     align-items: center;
@@ -357,12 +357,12 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: 28px;
     padding: 12px;
     border-radius: 12px;
-    background: rgba(0, 153, 255, 0.08);
+    background: #e8f5ff;
     font-size: 14px;
     line-height: 1.15;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: rgba(0, 153, 255, 0.8);
+    color: var(--blue);
   }
   .cs-notice :global(svg) {
     flex: none;
