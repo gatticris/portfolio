@@ -679,11 +679,16 @@ let accordionId = 0;
     letter-spacing: -0.01em;
     color: #121212;
     transform: rotate(var(--tilt));
-    transition: transform 0.35s var(--ease-out);
+    transition:
+      transform 0.35s var(--ease-out),
+      opacity 0.35s var(--ease-out);
   }
   .b-note:hover {
     z-index: 1;
     transform: rotate(0deg) scale(1.15);
+  }
+  .b-board__notes:has(.b-note:hover) .b-note:not(:hover) {
+    opacity: 0.8;
   }
   .b-note :global(mark) {
     background: rgba(0, 153, 255, 0.12);
