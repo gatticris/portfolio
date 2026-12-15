@@ -130,7 +130,7 @@ const work = defineCollection({
       // and it is left out of the real (published) site until this is set to false.
       draft: z.boolean().default(false),
       quote: z.string().optional(),
-      /** Background of the quote's comment pin, matched to the cover behind it (e.g. "#5bf676"). White if left out. */
+      /** Main colour of the cover where the quote's comment pin sits (e.g. "#5bf676"); the pin uses a light tint of it. White if left out. */
       pinColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
       logo: image().optional(),
       title: z.string().optional(),

@@ -32,10 +32,9 @@ const subtitle = d.subtitle ?? project.summary;
 const cover = d.cover ?? coverFor(id, lang);
 // Cristina's thought, shown as a design-comment pin on the cover (without the quote marks).
 const quote = d.quote?.trim().replace(/^["“”]+|["“”]+$/g, '');
-// Its background matches the cover behind it; the text turns white on dark colours.
-const pinBg = d.pinColor ?? '#ffffff';
-const [r, g, b] = [1, 3, 5].map((i) => parseInt(pinBg.slice(i, i + 2), 16) / 255);
-const pinDark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5;
+// Its background is a light tint of the cover's colour behind it, so it belongs to the
+// picture but stands out from it, with dark text that stays easy to read.
+const pinColor = d.pinColor ?? '#ffffff';
 const coverAlt = d.coverAlt ?? project.imageAlt;
 const home = localPath('/', lang);
 
@@ -127,7 +126,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           </CoverTag>
           {
             quote && (
-              <figure class:list={['pin', { 'pin--dark': pinDark }]} style={`--pin-bg:${pinBg}`}>
+              <figure class="pin" style={`--pin-color:${pinColor}`}>
                 <span class="pin__avatar">
                   <Image src={avatar} alt="" width={64} height={64} />
                 </span>
@@ -397,6 +396,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     position: relative;
   }
   .pin {
+    --pin-bg: color-mix(in srgb, var(--pin-color, #fff) 16%, #fff);
     position: absolute;
     top: 24px;
     right: 24px;
@@ -450,16 +450,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     line-height: 1.3;
     letter-spacing: -0.02em;
     color: var(--ink-soft);
-  }
-  .pin--dark .pin__avatar,
-  .pin--dark .pin__bubble {
-    outline-color: rgba(255, 255, 255, 0.16);
-  }
-  .pin--dark .pin__name {
-    color: #fff;
-  }
-  .pin--dark .pin__text {
-    color: rgba(255, 255, 255, 0.86);
   }
   @keyframes pin-pop {
     from {
