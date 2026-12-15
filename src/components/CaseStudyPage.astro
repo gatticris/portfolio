@@ -451,6 +451,12 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     letter-spacing: -0.02em;
     color: var(--ink-soft);
   }
+  /* Where supported: every pin at the same light level, keeping its colour's hue */
+  @supports (color: oklch(from red l c h)) {
+    .pin {
+      --pin-bg: oklch(from var(--pin-color, #fff) 0.95 calc(c * 0.45) h);
+    }
+  }
   @keyframes pin-pop {
     from {
       opacity: 0;
