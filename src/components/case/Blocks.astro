@@ -99,7 +99,7 @@ let accordionId = 0;
 
         case 'cards':
           return (
-            <div class="b-cards" style={`--cols:${b.cols}`}>
+            <div class:list={['b-cards', { 'b-cards--three': b.cols === 3 }]} style={`--cols:${b.cols}`}>
               {b.items.map((c) => (
                 <article class:list={['b-card', `b-card--img-${c.imagePosition}`]}>
                   {c.image && (
@@ -394,7 +394,7 @@ let accordionId = 0;
 
 <style>
   .blocks {
-    --text: 18px;
+    --text: 18px; /* body text everywhere in the story, on every screen */
     font-size: var(--text);
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -649,7 +649,7 @@ let accordionId = 0;
   /* Cards */
   .b-cards {
     display: grid;
-    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 20px;
   }
   .b-card {
@@ -807,8 +807,8 @@ let accordionId = 0;
   }
   .b-card__body {
     margin-top: 8px;
-    font-size: 15px;
-    line-height: 1.3;
+    font-size: var(--text);
+    line-height: 1.25;
     font-weight: 500;
     color: #7d7878;
   }
@@ -846,8 +846,8 @@ let accordionId = 0;
   }
   .b-column__text {
     margin-top: 10px;
-    font-size: 16px;
-    line-height: 1.3;
+    font-size: var(--text);
+    line-height: 1.25;
     font-weight: 500;
   }
 
@@ -902,8 +902,8 @@ let accordionId = 0;
   }
   .b-accordion details p {
     padding: 0 28px 28px;
-    font-size: 16px;
-    line-height: 1.3;
+    font-size: var(--text);
+    line-height: 1.25;
     font-weight: 500;
   }
 
@@ -954,11 +954,26 @@ let accordionId = 0;
     }
   }
 
+  /* Tablet only: three cards would be too narrow, so each one is a row, picture beside text */
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .b-cards--three {
+      grid-template-columns: 1fr;
+    }
+    .b-cards--three .b-card {
+      flex-direction: row;
+      align-items: center;
+    }
+    .b-cards--three .b-card__img {
+      flex: 0 0 44%;
+    }
+    .b-cards--three .b-card__text {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
   /* Phone */
   @media (max-width: 809.98px) {
-    .blocks {
-      --text: 16px;
-    }
     .blocks > * + * {
       margin-top: 28px;
     }
