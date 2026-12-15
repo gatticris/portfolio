@@ -70,6 +70,8 @@ const work = defineCollection({
             imageAlt: z.string().default(''),
             imagePosition: z.enum(['top', 'bottom']).default('top'),
             imageHeight: z.number().optional(),
+            /** false: the picture does not open bigger on click. */
+            zoom: z.boolean().default(true),
             label: z.string().optional(),
             title: z.string().optional(),
             text: z.string().optional(),

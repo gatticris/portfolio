@@ -73,14 +73,17 @@ blocks:
   - type: cards
     items:
       - image: ../images/homeserve/principle-1.png
+        zoom: false
         imageAlt: "HomeServe banner: “Enjoy your home. We'll handle the unexpected.” with a Join today button"
         title: Lead with peace of mind, not insurance
         text: Shift the conversation from policies and coverage to the real-life value the service provides
       - image: ../images/homeserve/principle-2.png
+        zoom: false
         imageAlt: A local partner from Schneider & Steffens, a traditional German craft company
         title: Build trust from the very first interaction
         text: Built credibility through local partners, transparent messaging, and social proof across the journey
       - image: ../images/homeserve/principle-3.png
+        zoom: false
         imageAlt: An interactive breakdown of what the heating cover includes and doesn't include
         title: Educate progressively
         text: Replace overwhelming insurance information with simple, interactive explanations that users could explore at their own pace

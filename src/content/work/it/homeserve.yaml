@@ -73,14 +73,17 @@ blocks:
   - type: cards
     items:
       - image: ../images/homeserve/principle-1.png
+        zoom: false
         imageAlt: "Banner di HomeServe in tedesco: “Goditi la tua casa. Agli imprevisti pensiamo noi.” con il pulsante Iscriviti oggi"
         title: Partire dalla tranquillità, non dall’assicurazione
         text: Spostare il discorso da polizze e coperture al valore concreto che il servizio offre nella vita di tutti i giorni
       - image: ../images/homeserve/principle-2.png
+        zoom: false
         imageAlt: Un partner locale di Schneider & Steffens, un’azienda artigiana tedesca tradizionale
         title: Creare fiducia fin dal primo contatto
         text: Rafforzare la credibilità con partner locali, messaggi trasparenti e testimonianze lungo tutto il percorso
       - image: ../images/homeserve/principle-3.png
+        zoom: false
         imageAlt: Una spiegazione interattiva di cosa include e cosa non include la copertura per il riscaldamento
         title: Spiegare un passo alla volta
         text: Sostituire informazioni assicurative opprimenti con spiegazioni semplici e interattive, da esplorare con i propri tempi

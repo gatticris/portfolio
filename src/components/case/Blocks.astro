@@ -103,7 +103,7 @@ let accordionId = 0;
               {b.items.map((c) => (
                 <article class:list={['b-card', `b-card--img-${c.imagePosition}`]}>
                   {c.image && (
-                    <div class="b-card__img" style={c.imageHeight ? `height:${c.imageHeight}px` : undefined}>
+                    <div class="b-card__img" style={c.imageHeight ? `height:${c.imageHeight}px` : undefined} data-no-zoom={c.zoom ? undefined : ''}>
                       <Media src={c.image} alt={c.imageAlt} sizes="(min-width: 810px) 450px, 100vw" />
                     </div>
                   )}
@@ -326,6 +326,35 @@ let accordionId = 0;
     };
     ticker.addEventListener('pointerup', release);
     ticker.addEventListener('pointercancel', release);
+  });
+
+  // Scroll boxes: with a mouse you can also grab the picture and move it around.
+  document.querySelectorAll<HTMLElement>('.b-scrollbox').forEach((box) => {
+    box.classList.add('is-js');
+    let x = 0, y = 0, left = 0, top = 0, id = -1;
+    box.addEventListener('dragstart', (e) => e.preventDefault());
+    box.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      id = e.pointerId;
+      x = e.clientX;
+      y = e.clientY;
+      left = box.scrollLeft;
+      top = box.scrollTop;
+      box.setPointerCapture(id);
+      box.classList.add('is-dragging');
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      box.scrollLeft = left - (e.clientX - x);
+      box.scrollTop = top - (e.clientY - y);
+    });
+    const release = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      box.classList.remove('is-dragging');
+    };
+    box.addEventListener('pointerup', release);
+    box.addEventListener('pointercancel', release);
   });
 
   // Caption pill that follows the mouse.
@@ -592,11 +621,24 @@ let accordionId = 0;
     display: block;
     height: 100%;
   }
+  /* The picture shows at twice the box height, so it scrolls both ways */
+  .b-scrollbox :global(picture) {
+    height: 200%;
+    width: max-content;
+  }
   .b-scrollbox :global(img) {
     display: block;
     max-width: none;
     width: auto;
     height: 100%;
+  }
+  .b-scrollbox.is-js {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .b-scrollbox.is-dragging {
+    cursor: grabbing;
   }
 
   /* Cards */

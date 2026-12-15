@@ -1,6 +1,6 @@
 ---
 // Click a picture that has no link of its own to see it bigger, on top of the page.
-// Pictures inside the sliding strips (they are dragged) and the scroll boxes are left out.
+// Left out: the sliding strips and scroll boxes (they are dragged), and cards marked `zoom: false`.
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -26,7 +26,7 @@ const { enlarge, close, label } = Astro.props;
   if (box && stage) {
     const enlarge = box.dataset.enlarge ?? '';
     const pictures = [...document.querySelectorAll<HTMLImageElement>('.cs__cover img, .blocks img')].filter(
-      (img) => !img.closest('a, .b-ticker, .b-scrollbox'),
+      (img) => !img.closest('a, .b-ticker, .b-scrollbox, [data-no-zoom]'),
     );
 
     const open = (img: HTMLImageElement) => {
