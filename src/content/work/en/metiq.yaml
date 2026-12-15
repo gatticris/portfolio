@@ -1,5 +1,6 @@
 # Metiq case study (English). Text and pictures from the gattic.work overlay.
 quote: '“The idea was simple: good sounds, useful controls, nothing getting in the way.”'
+pinColor: "#252324"
 logo: ../images/metiq/logo.png
 title: A sound app, built around simplicity and focus.
 subtitle: Designing a distraction-free sound experience with no ads, no tracking, and offline listening.

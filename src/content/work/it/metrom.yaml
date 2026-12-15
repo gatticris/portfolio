@@ -1,5 +1,6 @@
 # Case study Metrom (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“Metrom era cresciuto, ma l’esperienza doveva stare al passo.”'
+pinColor: "#5bf676"
 logo: ../images/metrom/logo.svg
 title: "Dal design system al campaign builder: creare campagne web3 in modo più semplice."
 subtitle: Ripensare l’esperienza principale di Metrom mentre il prodotto continuava a crescere.
