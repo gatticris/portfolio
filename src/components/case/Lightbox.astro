@@ -45,8 +45,16 @@ const { enlarge, close, label } = Astro.props;
       if (big) {
         big.loading = 'eager';
         big.alt = img.alt;
+        // Size it from the picture's own proportions, not from whichever file has loaded so far
+        // (the first time, the browser may still be showing the small copy from the page).
+        const w = Number(img.getAttribute('width')) || img.naturalWidth || 1;
+        const h = Number(img.getAttribute('height')) || img.naturalHeight || 1;
+        big.style.setProperty('--ratio', String(w / h));
+        // Very tall pictures (a whole long page) show at a readable width and scroll instead.
+        stage.classList.toggle('is-tall', w / h < 0.4);
       }
       stage.replaceChildren(copy);
+      stage.scrollTop = 0;
       box.showModal();
     };
 
@@ -66,7 +74,8 @@ const { enlarge, close, label } = Astro.props;
 
     // A click anywhere closes it (Esc too, built in).
     box.addEventListener('click', () => box.close());
-    box.addEventListener('close', () => stage.replaceChildren());
+    // Empty it once closed (skipped if it was opened again in the meantime).
+    box.addEventListener('close', () => !box.open && stage.replaceChildren());
   }
 </script>
 
@@ -123,14 +132,25 @@ const { enlarge, close, label } = Astro.props;
   }
   .lightbox__stage :global(img) {
     display: block;
-    width: auto;
+    /* As wide as the screen allows, unless the height runs out first */
+    width: min(92vw, calc((100vh - 112px) * var(--ratio, 1)));
+    width: min(92vw, calc((100dvh - 112px) * var(--ratio, 1)));
     height: auto;
-    max-width: 100%;
-    max-height: calc(100vh - 112px);
-    max-height: calc(100dvh - 112px);
+    aspect-ratio: var(--ratio, auto);
+    max-width: none;
+    max-height: none;
     border-radius: 12px;
     transform: scale(1);
     transition: transform 0.3s var(--ease-out);
+  }
+  .lightbox__stage.is-tall {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .lightbox__stage.is-tall :global(img) {
+    width: min(92vw, 960px);
+    margin: 0 auto;
   }
   @starting-style {
     .lightbox[open] .lightbox__stage :global(img) {
