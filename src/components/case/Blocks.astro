@@ -8,8 +8,11 @@ import type { CaseStudy } from '../../lib/work';
 
 interface Props {
   blocks: CaseStudy['data']['blocks'];
+  /** Spoken names of the play button on a video with sound. */
+  playLabel: string;
+  pauseLabel: string;
 }
-const { blocks } = Astro.props;
+const { blocks, playLabel, pauseLabel } = Astro.props;
 const full = '(min-width: 1200px) 900px, (min-width: 810px) 62vw, 100vw';
 let accordionId = 0;
 ---
@@ -84,7 +87,20 @@ let accordionId = 0;
                 const item = (
                   <Media src={m.src} video={m.video} alt={m.alt} controls={m.controls} sound={m.sound} sizes={`(min-width: 810px) ${Math.round((b.width ?? 900) / b.cols)}px, 50vw`} />
                 );
-                return m.phone ? <div class="b-device">{item}</div> : item;
+                return m.phone ? (
+                  <div class="b-device">
+                    {item}
+                    {m.sound && (
+                      <button class="b-device__play" type="button" aria-label={playLabel} data-play={playLabel} data-pause={pauseLabel}>
+                        <span>
+                          <Icon name="play" size={16} />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  item
+                );
               })}
             </div>
           );
@@ -376,6 +392,22 @@ let accordionId = 0;
     box.addEventListener('pointercancel', release);
   });
 
+  // Video in a small phone frame: on phones our own button replaces the browser's buttons.
+  const small = window.matchMedia('(max-width: 809.98px)');
+  document.querySelectorAll<HTMLButtonElement>('.b-device__play').forEach((btn) => {
+    const video = btn.parentElement!.querySelector('video')!;
+    const setControls = () => (video.controls = !small.matches);
+    setControls();
+    small.addEventListener('change', setControls);
+    btn.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+    const show = () => {
+      btn.classList.toggle('is-playing', !video.paused);
+      btn.setAttribute('aria-label', (video.paused ? btn.dataset.play : btn.dataset.pause) ?? '');
+    };
+    video.addEventListener('play', show);
+    video.addEventListener('pause', show);
+  });
+
   // Big numbers count up from 0 the first time they come into view, as on the Framer site.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const DURATION = 1500;
@@ -650,6 +682,37 @@ let accordionId = 0;
     width: 2px;
     height: 17%;
     background: linear-gradient(#555 0 45%, transparent 45% 72%, #555 72%);
+  }
+  /* Only on phones, where the video is too small for the browser's own buttons: tap to play or pause */
+  .b-device__play {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+    place-items: center;
+  }
+  .b-device__play span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #121212;
+    transition: opacity 0.2s;
+  }
+  .b-device__play.is-playing span {
+    opacity: 0;
+  }
+  @media (max-width: 809.98px) {
+    .b-device__play {
+      display: grid;
+    }
   }
   .b-device :global(video.media) {
     height: 100%;
