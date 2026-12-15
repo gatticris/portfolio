@@ -394,13 +394,13 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   }
   .pin {
     position: absolute;
-    left: 24px;
-    bottom: 24px;
+    top: 24px;
+    right: 24px;
     z-index: 1;
     display: flex;
     align-items: flex-end;
     gap: 8px;
-    max-width: min(360px, calc(100% - 48px));
+    max-width: min(300px, calc(100% - 48px));
     margin: 0;
   }
   .pin__avatar {
@@ -621,9 +621,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     }
     .pin {
       position: relative;
-      left: auto;
-      bottom: auto;
-      max-width: none;
+      top: auto;
+      right: auto;
+      max-width: min(320px, calc(100% - 24px));
       margin: -22px 12px 0;
     }
     .bar__inner > .bar__head {
