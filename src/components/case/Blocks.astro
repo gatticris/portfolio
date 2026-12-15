@@ -465,7 +465,8 @@ let accordionId = 0;
 
 <style>
   .blocks {
-    --text: 18px; /* body text everywhere in the story, on every screen */
+    --text: 20px; /* the story's paragraphs (18px on phones) */
+    --text-small: 18px; /* text inside cards, columns and the open/close list */
     font-size: var(--text);
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -495,7 +496,7 @@ let accordionId = 0;
 
   /* Text */
   .b-text {
-    max-width: 760px;
+    max-width: 826px;
   }
   .b-label {
     font-family: var(--font-mono);
@@ -973,7 +974,7 @@ let accordionId = 0;
   }
   .b-card__body {
     margin-top: 8px;
-    font-size: var(--text);
+    font-size: var(--text-small);
     line-height: 1.25;
     font-weight: 500;
     color: #7d7878;
@@ -1014,7 +1015,7 @@ let accordionId = 0;
   }
   .b-column__text {
     margin-top: 10px;
-    font-size: var(--text);
+    font-size: var(--text-small);
     line-height: 1.25;
     font-weight: 500;
   }
@@ -1070,7 +1071,7 @@ let accordionId = 0;
   }
   .b-accordion details p {
     padding: 0 28px 28px;
-    font-size: var(--text);
+    font-size: var(--text-small);
     line-height: 1.25;
     font-weight: 500;
   }
@@ -1142,6 +1143,9 @@ let accordionId = 0;
 
   /* Phone */
   @media (max-width: 809.98px) {
+    .blocks {
+      --text: 18px;
+    }
     .blocks > * + * {
       margin-top: 28px;
     }
