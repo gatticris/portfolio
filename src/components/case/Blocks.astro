@@ -618,7 +618,7 @@ let accordionId = 0;
     flex-direction: column-reverse;
     justify-content: flex-end;
   }
-  .b-card:not(:has(.b-card__text)) {
+  .b-card:not(:has(.b-card__text)):not(.b-board) {
     padding: 0;
     overflow: hidden;
   }
@@ -683,7 +683,7 @@ let accordionId = 0;
   }
   .b-note:hover {
     z-index: 1;
-    transform: rotate(0deg) scale(1.05);
+    transform: rotate(0deg) scale(1.15);
   }
   .b-note :global(mark) {
     background: rgba(0, 153, 255, 0.12);
