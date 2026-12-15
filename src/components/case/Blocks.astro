@@ -373,6 +373,31 @@ let accordionId = 0;
     box.addEventListener('pointercancel', release);
   });
 
+  // Big numbers count up from 0 the first time they come into view, as on the Framer site.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const DURATION = 1500;
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          seen.unobserve(target);
+          const final = target.textContent ?? '';
+          const [, before, digits, after] = final.match(/^(\D*)(\d+)(.*)$/) ?? [];
+          if (!digits) return;
+          const t0 = performance.now();
+          const step = (t: number) => {
+            const p = Math.min(Math.max((t - t0) / DURATION, 0), 1);
+            // the last frame puts back the exact text from the case study file
+            target.textContent = p < 1 ? `${before}${Math.round(+digits * (1 - Math.pow(1 - p, 3)))}${after}` : final;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }),
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll('.b-column__big').forEach((el) => seen.observe(el));
+  }
+
   // Caption pill that follows the mouse.
   const pill = document.querySelector<HTMLElement>('.cursor-pill');
   const label = pill?.querySelector<HTMLElement>('.cursor-pill__label');
@@ -871,6 +896,7 @@ let accordionId = 0;
   }
   .b-column__big {
     font-family: var(--font-pixel);
+    font-weight: 400;
     -webkit-text-stroke: var(--pixel-stroke) currentColor;
     font-size: 68px;
     line-height: 1.2;
@@ -881,6 +907,7 @@ let accordionId = 0;
     border-bottom: 1px solid #d6d6d6;
   }
   .b-column__title {
+    margin: 0;
     font-family: var(--font-pixel);
     font-weight: 400;
     -webkit-text-stroke: var(--pixel-stroke) currentColor;
