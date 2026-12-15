@@ -76,6 +76,7 @@ blocks:
       - ==Live preview==: users can now see how their campaign is taking shape ad they built it
   - type: media
     video: /work/metrom/08.mp4
+    controls: true
     alt: Creating a campaign with the redesigned campaign builder
   - { type: media, src: ../images/metrom/09.png, alt: The redesigned campaign builder }
   - { type: media, src: ../images/metrom/10.png, alt: Another step of the redesigned campaign builder }

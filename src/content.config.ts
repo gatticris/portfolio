@@ -21,6 +21,12 @@ const work = defineCollection({
       src: image().optional(),
       video: z.string().optional(),
       alt: z.string().default(''),
+      /** Videos only: true shows the player's buttons (pause, full screen...). */
+      controls: z.boolean().default(false),
+      /** Videos only: true for a video with sound. It waits for a click on play. */
+      sound: z.boolean().default(false),
+      /** Videos in a grid only: true draws a phone around the video. */
+      phone: z.boolean().default(false),
     });
     const block = z.discriminatedUnion('type', [
       // Small [LABEL], big title, paragraphs. "button" sits next to the title.

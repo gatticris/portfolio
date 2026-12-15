@@ -40,7 +40,7 @@ blocks:
     cols: 3
     width: 740
     items:
-      - { video: /work/metiq/06.mp4, alt: Mixare i suoni in Metiq }
+      - { video: /work/metiq/06.mp4, sound: true, phone: true, alt: Mixare i suoni in Metiq }
       - { src: ../images/metiq/07.png, alt: La schermata dei rumori di Metiq }
       - { src: ../images/metiq/08.png, alt: Il pannello dei battiti binaurali di Metiq con delta, theta, alfa, beta e gamma }
       - { src: ../images/metiq/09.png, alt: Salvare il mix attuale come preset in Metiq }

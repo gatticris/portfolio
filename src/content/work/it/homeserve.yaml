@@ -115,6 +115,7 @@ blocks:
       Lo abbiamo trasformato in ==un’esperienza guidata in più passaggi, che bilanciava i bisogni degli utenti con i requisiti legali e di business.== Suddividendo il processo in passaggi più brevi e mirati, lo abbiamo reso più semplice da completare, assicurandoci al tempo stesso di raccogliere tutte le informazioni necessarie prima dell’acquisto.
   - type: media
     video: /work/homeserve/13.mp4
+    controls: true
     alt: Il nuovo checkout in più passaggi
   - { type: media, src: ../images/homeserve/14.png, alt: Un telefono con il nuovo checkout di HomeServe, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }
   - { type: media, src: ../images/homeserve/15.png, alt: Il pagamento nel nuovo checkout di HomeServe su un telefono, url: "https://www.homeserve.de/", caption: Visita il sito di HomeServe }

@@ -72,7 +72,7 @@ let accordionId = 0;
               data-caption-link={b.url ? '' : undefined}
               {...(b.url ? { href: b.url, target: '_blank', rel: 'noopener' } : {})}
             >
-              <Media src={b.src} video={b.video} alt={b.alt} sizes={full} />
+              <Media src={b.src} video={b.video} alt={b.alt} controls={b.controls} sound={b.sound} sizes={full} />
             </Tag>
           );
         }
@@ -80,9 +80,12 @@ let accordionId = 0;
         case 'grid':
           return (
             <div class="b-grid" style={`--cols:${b.cols};${b.width ? `max-width:${b.width}px` : ''}`}>
-              {b.items.map((m) => (
-                <Media src={m.src} video={m.video} alt={m.alt} sizes={`(min-width: 810px) ${Math.round((b.width ?? 900) / b.cols)}px, 50vw`} />
-              ))}
+              {b.items.map((m) => {
+                const item = (
+                  <Media src={m.src} video={m.video} alt={m.alt} controls={m.controls} sound={m.sound} sizes={`(min-width: 810px) ${Math.round((b.width ?? 900) / b.cols)}px, 50vw`} />
+                );
+                return m.phone ? <div class="b-device">{item}</div> : item;
+              })}
             </div>
           );
 
@@ -627,6 +630,31 @@ let accordionId = 0;
     height: 0;
     min-height: 100%;
     object-fit: cover;
+  }
+
+  /* A phone drawn around a video, same shape as the phone pictures next to it */
+  .b-device {
+    position: relative;
+    aspect-ratio: 1200 / 2526;
+    padding: 2.6%;
+    border-radius: 15.5% / 7.4%;
+    background: #050505;
+    box-shadow: inset 0 0 0 1.5px #7d7d7d;
+  }
+  .b-device::after {
+    /* side buttons */
+    content: '';
+    position: absolute;
+    top: 28%;
+    right: -2px;
+    width: 2px;
+    height: 17%;
+    background: linear-gradient(#555 0 45%, transparent 45% 72%, #555 72%);
+  }
+  .b-device :global(video.media) {
+    height: 100%;
+    min-height: 0;
+    border-radius: 13.5% / 6.3%;
   }
 
   /* Sliding strip */

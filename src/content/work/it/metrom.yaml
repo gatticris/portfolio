@@ -76,6 +76,7 @@ blocks:
       - ==Anteprima dal vivo==: ora gli utenti vedono la campagna prendere forma mentre la costruiscono.
   - type: media
     video: /work/metrom/08.mp4
+    controls: true
     alt: Creazione di una campagna con il nuovo campaign builder
   - { type: media, src: ../images/metrom/09.png, alt: Il campaign builder riprogettato }
   - { type: media, src: ../images/metrom/10.png, alt: Un altro passaggio del campaign builder riprogettato }

@@ -115,6 +115,7 @@ blocks:
       We redesigned it into a ==guided multi-step experience that balanced user needs with legal and business requirements.== By breaking the process into smaller, focused steps, we made it easier to complete while ensuring every required piece of information was collected before purchase.
   - type: media
     video: /work/homeserve/13.mp4
+    controls: true
     alt: Going through the new multi-step checkout
   - { type: media, src: ../images/homeserve/14.png, alt: A phone showing the new HomeServe checkout, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
   - { type: media, src: ../images/homeserve/15.png, alt: Paying in the new HomeServe checkout on a phone, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
