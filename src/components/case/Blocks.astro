@@ -711,7 +711,7 @@ let accordionId = 0;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
-    width: 130px;
+    width: min(160px, calc(50% - 5px)); /* two per row still fit on a phone */
     padding: 16px;
     border-radius: 4px;
     background: rgba(0, 153, 255, 0.12);
