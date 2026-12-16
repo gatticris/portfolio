@@ -23,7 +23,7 @@ blocks:
   - type: chips
     items: [{ text: Design system }, { text: UX/UI design }, { text: Prototipazione }, { text: Test interni }]
   - type: media
-    src: ../../../../case-studies/metrom/02-who-it-is-for.png
+    src: ../../../../case-studies/metrom/02-who-it-is-for-it.png
     alt: "A chi si rivolge Metrom: chi crea campagne e chi fornisce liquidità"
   - type: text
     label: Il mio ruolo
