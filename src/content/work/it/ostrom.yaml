@@ -55,6 +55,7 @@ blocks:
       Abbiamo valutato anche come ==riprendere schemi e componenti già familiari agli utenti dell’app di Ostrom.== Attraverso alcuni workshop abbiamo individuato una struttura che si integrasse con il resto dell’app, senza interrompere la continuità dell’esperienza.
   - type: media
     src: ../../../../case-studies/ostrom/03-user-flow.png
+    outline: true
     alt: Il flusso utente di NeoGrid, passo dopo passo
   - type: text
     text: Ho poi tradotto il lavoro in Figma, utilizzando il design system esistente di Ostrom. Il risultato è stato un primo prototipo ad alta fedeltà, che ci ha permesso di valutare concretamente le soluzioni e continuare a migliorarle.

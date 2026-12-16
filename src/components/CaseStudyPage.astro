@@ -77,7 +77,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           {
             d.credit && (
               <a class="bar__credit" href={d.credit.url} target="_blank" rel="noopener">
-                {d.credit.label}
+                {keepShortWords(d.credit.label)}
               </a>
             )
           }

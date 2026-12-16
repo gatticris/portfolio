@@ -53,6 +53,7 @@ blocks:
       We also looked at ==how the flow could build on existing patterns and structures within the Ostrom app,== using workshops to keep the experience smooth and consistent across the product.
   - type: media
     src: ../../../../case-studies/ostrom/03-user-flow.png
+    outline: true
     alt: The NeoGrid user flow mapped out step by step
   - type: text
     text: From there, I mapped out the experience in Figma using Ostrom’s existing design system, creating a ==high-fidelity draft that gave us something concrete to review== and iterate on.
