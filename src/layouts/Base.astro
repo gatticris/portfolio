@@ -19,7 +19,7 @@ const description = Astro.props.description ?? t.meta.description;
 const here = Astro.url.pathname;
 const alternates = langCodes.map((code) => ({ code, href: new URL(localPath(here, code), Astro.site).href }));
 const canonical = new URL(localPath(here, lang), Astro.site).href;
-// Only the English homepage may send a visitor to the Italian one (see MIGRATION_PLAN.md, "Language rules").
+// Only the English homepage may send a visitor to the Italian one.
 const isEnglishHome = lang === defaultLang && localPath(here, defaultLang) === '/';
 ---
 

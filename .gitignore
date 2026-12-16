@@ -13,3 +13,8 @@ npm-debug.log*
 .DS_Store
 .env
 .env.*
+
+# working notes, kept only on Cristina's computer
+MIGRATION_PLAN.md
+case-studies/README.md
+.claude/
