@@ -97,15 +97,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
 
         {
-          d.notice && (
-            <p class="cs-notice">
-              <Icon name="info" size={20} />
-              <span set:html={rich(d.notice)} />
-            </p>
-          )
-        }
-
-        {
           d.about && (
             <section class="about">
               <h2 class="label">{c.about.replace('{client}', project.client)}</h2>
@@ -115,6 +106,8 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
             </section>
           )
         }
+
+        {d.notice && <p class="cs-notice" set:html={rich(d.notice)} />}
       </div>
     </aside>
 
@@ -355,12 +348,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: -2px;
     animation: rise 0.8s var(--ease-out) both;
   }
-  /* Info banner in the left bar, under the tags (e.g. Metrom): brand blue on a solid light blue */
+  /* Info banner at the end of the left bar (e.g. Metrom): brand blue on a solid light blue */
   .cs-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 24px;
+    margin-top: 28px;
     padding: 12px;
     border-radius: 12px;
     background: #e8f5ff;
@@ -369,10 +359,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--blue);
-    animation: rise 0.8s 0.12s var(--ease-out) both;
-  }
-  .cs-notice :global(svg) {
-    flex: none;
+    animation: rise 0.8s 0.24s var(--ease-out) both;
   }
   .cs-head__title {
     max-width: 18em;
