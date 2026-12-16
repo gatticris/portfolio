@@ -3,6 +3,7 @@
 // On a picture's element, use one of:
 //   data-cursor="case"                    shows the label given here ("View case study") and the + icon
 //   data-caption="Text" data-caption-link shows that text and the external arrow (links to another website)
+//   data-cursor="enlarge" data-caption    set by Lightbox.astro on pictures you can enlarge: text and the + icon
 //   data-caption="Text"                   shows that text alone (pictures that are not links)
 import Icon from './Icon.astro';
 interface Props {
@@ -35,24 +36,39 @@ const { label } = Astro.props;
       pill.style.transform = `translate3d(${left}px, ${py - 24}px, 0)`;
       raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
-    document.querySelectorAll<HTMLElement>('[data-cursor="case"], [data-caption]').forEach((el) => {
-      el.addEventListener('pointerenter', (e) => {
-        text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
-        const external = el.hasAttribute('data-caption-link');
-        pill.classList.toggle('is-external', external);
-        pill.classList.toggle('is-plain', !el.dataset.cursor && !external);
-        x = px = e.clientX;
-        y = py = e.clientY;
-        tick();
-        pill.classList.add('is-on');
-      });
-      el.addEventListener('pointermove', (e) => {
-        x = e.clientX;
-        y = e.clientY;
-        if (!raf) raf = requestAnimationFrame(tick);
-      });
-      el.addEventListener('pointerleave', () => pill.classList.remove('is-on'));
+    // Listens on the whole page, so it also works on pictures marked later by a script (Lightbox.astro).
+    let current: HTMLElement | null = null;
+    const hide = () => {
+      current = null;
+      pill.classList.remove('is-on');
+    };
+    document.addEventListener('pointerover', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('[data-cursor], [data-caption]');
+      if (!el) return hide();
+      if (el === current) return;
+      const wasOn = current !== null;
+      current = el;
+      // A picture without its own text uses the caption around it, then the default label.
+      text.textContent = el.closest<HTMLElement>('[data-caption]')?.dataset.caption ?? pill.dataset.label ?? '';
+      const external = el.hasAttribute('data-caption-link');
+      pill.classList.toggle('is-external', external);
+      pill.classList.toggle('is-plain', !el.dataset.cursor && !external);
+      x = e.clientX;
+      y = e.clientY;
+      if (!wasOn) {
+        px = x;
+        py = y;
+      }
+      if (!raf) tick();
+      pill.classList.add('is-on');
     });
+    document.addEventListener('pointermove', (e) => {
+      if (!current) return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    document.documentElement.addEventListener('pointerleave', hide);
   }
 </script>
 
@@ -69,6 +85,7 @@ const { label } = Astro.props;
     padding: 4px 4px 4px 12px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1); /* an edge on white pictures */
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     pointer-events: none;
