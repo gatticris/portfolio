@@ -837,6 +837,12 @@ let accordionId = 0;
     border-radius: 20px;
     background: #fff;
     overscroll-behavior: contain;
+    /* same thin light line as .b-media--outline; it stays put while the picture scrolls */
+    outline: 1px solid #dcdcdc;
+    outline-offset: -1px;
+  }
+  .b-scrollbox:focus-visible {
+    outline: 2px solid var(--blue);
   }
   .b-scrollbox :global(picture),
   .b-card__img :global(picture) {

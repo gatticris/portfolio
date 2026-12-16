@@ -12,7 +12,7 @@ import CursorPill from './CursorPill.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
-import { useText, localPath, rich, richParagraphs, keepShortWords, type Lang } from '../i18n';
+import { useText, localPath, defaultLang, rich, richParagraphs, keepShortWords, type Lang } from '../i18n';
 import avatar from '../assets/people/cristina.jpg';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
@@ -45,7 +45,14 @@ const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pag
 const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 128px), calc(100vw - 40px)';
 // Chips that open the story (e.g. Metiq) are shown under the subtitle instead.
 const headChips = d.blocks[0]?.type === 'chips' ? d.blocks.slice(0, 1) : [];
-const storyBlocks = d.blocks.slice(headChips.length);
+// A picture or video outlined in the English file is outlined in every language.
+type Block = CaseStudy['data']['blocks'][number];
+const mediaFile = (b: Block) => (b.type === 'media' ? (b.video ?? b.src?.src) : undefined);
+const english = (await caseStudies(defaultLang)).get(id)?.data.blocks ?? [];
+const outlined = new Set(english.filter((b) => b.type === 'media' && b.outline).map(mediaFile));
+const storyBlocks = d.blocks
+  .slice(headChips.length)
+  .map((b) => (b.type === 'media' && outlined.has(mediaFile(b)) ? { ...b, outline: true } : b));
 const blockLabels = {
   playLabel: t.sidebar.videoPlay,
   pauseLabel: t.sidebar.videoPause,

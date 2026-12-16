@@ -34,7 +34,7 @@ blocks:
       Abbiamo usato le ricerche online, il posizionamento dei concorrenti e il feedback degli utenti per mettere in discussione le nostre ipotesi e definire la direzione dell’esperienza.
   - type: text
     label: Il mio ruolo
-    text: Ho lavorato tra ricerca, test, design e marketing, dal condurre workshop e trasformare insights in ipotesi da testare, fino a progettare e sviluppare l’esperienza finale.
+    text: Ho lavorato tra ==ricerca, test, design e marketing,== dal condurre workshop e trasformare insights in ipotesi da testare, fino a progettare e sviluppare l’esperienza finale.
   - type: columns
     items:
       - { title: Ricerca e strategia, text: "Ho contribuito alla ricerca su pubblico, SEO e mercato per individuare bisogni degli utenti, intenti di ricerca e opportunità" }
@@ -76,7 +76,7 @@ blocks:
         zoom: false
         imageAlt: "Banner di HomeServe in tedesco: “Goditi la tua casa. Agli imprevisti pensiamo noi.” con il pulsante Iscriviti oggi"
         title: Partire dalla tranquillità, non dall’assicurazione
-        text: Spostare il discorso da polizze e coperture, al valore concreto che il servizio offre nella vita di tutti i giorni
+        text: Spostare il discorso da polizze e coperture alla tranquillità di sapere di poter contare su qualcuno quando serve
       - image: ../../../../case-studies/homeserve/07-principle-trust.png
         zoom: false
         imageAlt: Un partner locale di Schneider & Steffens, un’azienda artigiana tedesca tradizionale
@@ -122,7 +122,7 @@ blocks:
   - type: text
     label: Campagne di lancio
     title: Portare la nuova esperienza sul mercato
-    text: Il nuovo sito e il nuovo checkout sono stati lanciati insieme a ==una nuova serie di campagne Meta,== che abbiamo ==costruito attorno agli stessi messaggi e alle stesse value proposition== testati durante il progetto.
+    text: Il nuovo sito e il nuovo checkout sono stati lanciati insieme a ==una nuova serie di campagne Meta,== che abbiamo costruito attorno agli stessi messaggi e alle stesse value proposition testati durante il progetto.
   - type: ticker
     height: 460
     caption: Gli annunci che abbiamo davvero pubblicato

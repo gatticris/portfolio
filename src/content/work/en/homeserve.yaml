@@ -49,6 +49,7 @@ blocks:
       Rather than relying on assumptions, ==we turned every touchpoint into an experiment.== We tested different value propositions, landing pages, CTAs, Meta campaigns, and checkout flows to understand what resonated with German homeowners, and what it would take to earn their trust.
   - type: media
     video: homeserve/03-sprint-board.mp4
+    outline: true
     alt: Moving across the team's sprint board of experiments, results and learnings
     caption: Ideas we explored, tested & learned from
   - type: text
