@@ -1,7 +1,8 @@
 ---
 // The story of a case study: draws each block from the YAML file, in order.
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Media from './Media.astro';
+import Prototype, { type PrototypeLabels } from './Prototype.astro';
 import Icon from '../Icon.astro';
 import { rich, richBlocks, richParagraphs } from '../../i18n';
 import type { CaseStudy } from '../../lib/work';
@@ -12,8 +13,10 @@ interface Props {
   /** Spoken names of the play button on a video with sound. */
   playLabel: string;
   pauseLabel: string;
+  /** Texts of the live prototype's buttons. */
+  prototypeLabels: PrototypeLabels;
 }
-const { blocks, playLabel, pauseLabel } = Astro.props;
+const { blocks, playLabel, pauseLabel, prototypeLabels } = Astro.props;
 const full = '(min-width: 1200px) 952px, (min-width: 810px) 75vw, 100vw';
 let accordionId = 0;
 ---
@@ -242,6 +245,28 @@ let accordionId = 0;
             </div>
           );
         }
+
+        case 'donate':
+          return (
+            <ul class="b-donate">
+              {b.items.map((d) => (
+                <li>
+                  <a class="b-donate__box" href={d.url} target="_blank" rel="noopener">
+                    <Image class="b-donate__icon" src={d.icon} alt="" height={88} data-no-zoom />
+                    <span>{d.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          );
+
+        case 'prototype':
+          // The outer box gives it the same space above and below as the other blocks.
+          return (
+            <div>
+              <Prototype url={b.url} title={b.title} still={b.still} alt={b.alt} width={b.width} sizes={full} labels={prototypeLabels} />
+            </div>
+          );
 
         case 'phone': {
           const Tag = b.url ? 'a' : 'div';
@@ -893,6 +918,46 @@ let accordionId = 0;
     background: linear-gradient(rgba(255, 255, 255, 0), #fff 90%);
     pointer-events: none;
   }
+  /* Donation boxes: logo and name, the whole box is a link */
+  .b-donate {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .b-donate__box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 20px;
+    background: #fff;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .b-donate__box:hover,
+  .b-donate__box:focus-visible {
+    color: var(--blue);
+  }
+  .b-donate__icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  @media (max-width: 809.98px) {
+    .b-donate {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
   /* Boards of sticky notes */
   .b-board {
     gap: 0;
@@ -1149,9 +1214,9 @@ let accordionId = 0;
   .b-phone-scene .b-phone {
     position: absolute;
     left: 50%;
-    top: 6.5%;
+    top: 50%;
     width: 27.8%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
   }
 
   /* Tablet */

@@ -9,10 +9,7 @@ tags:
   - { label: Duration, value: 3 months }
 link: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
 about: |
-  Yeelds is an early-stage DeFi platform designed to help users discover, compare and better understand yield opportunities across decentralized finance protocols.
-  The project aims to bring clarity to a complex ecosystem, making it easier to explore potential returns while understanding the risks behind them.
-cover: ../../../../case-studies/yeelds/01-cover.jpg
-coverAlt: The Yeelds web app in a browser window, showing a Morpho yield with its risk signals and opportunity review
+  Yeelds is an early-stage DeFi platform designed to help users discover, compare and better understand yield opportunities across decentralized finance protocols. The project aims to bring clarity to a complex ecosystem, making it easier to explore potential returns while understanding the risks behind them.
 coverUrl: https://yeelds-monorepo.vercel.app/en/opportunities
 
 blocks:
@@ -119,6 +116,11 @@ blocks:
     button: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
     text: |
       Once the main structure was clear, ==I designed the screens and put together an interactive prototype.== We tested it internally with the team, going through a few rounds of feedback and making adjustments before moving forward with the MVP.
+  - type: prototype
+    url: https://yeelds-monorepo.vercel.app/en/opportunities
+    title: Yeelds prototype
+    still: ../../../../case-studies/yeelds/prototype-still.png
+    alt: "The Yeelds web app: the Opportunities page with the weekly hot picks and the table of yields"
   - { type: media, src: ../../../../case-studies/yeelds/13-dashboard.jpg, alt: Yeelds yield discovery dashboard on desktop and phone }
   - { type: media, src: ../../../../case-studies/yeelds/14-opportunities-table.jpg, alt: "Yeelds “Opportunities” table with protocols, APY and risk grades" }
   - { type: media, src: ../../../../case-studies/yeelds/15-yields-as-cards.jpg, alt: All yields shown as cards }

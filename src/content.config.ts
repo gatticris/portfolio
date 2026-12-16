@@ -126,6 +126,22 @@ const work = defineCollection({
         frame: image(),
         items: z.array(z.object({ title: z.string(), text: z.string(), video: z.string() })),
       }),
+      // Boxes with a logo and a name, each a link to a donation page.
+      z.object({
+        type: z.literal('donate'),
+        items: z.array(z.object({ label: z.string(), url: z.string().url(), icon: image() })),
+      }),
+      // A live web app visitors can try inside the page. It loads only after a click on the picture.
+      // The app's website must allow gattic.work to show it.
+      z.object({
+        type: z.literal('prototype'),
+        url: z.string().url(),
+        title: z.string(),
+        still: image(),
+        alt: z.string(),
+        /** The laptop screen width the app is drawn at before it is shrunk to fit the story. */
+        width: z.number().default(1280),
+      }),
       // A picture with a phone in the middle playing a video.
       z.object({
         type: z.literal('phone'),
@@ -150,6 +166,8 @@ const work = defineCollection({
       credit: link.optional(),
       tags: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       link: link.optional(),
+      // A second, white button next to it, e.g. "Support Metiq".
+      secondLink: link.optional(),
       // A short highlighted notice, e.g. that the product is no longer live.
       notice: z.string().optional(),
       about: z.string().optional(),

@@ -1,0 +1,365 @@
+---
+// The small chat in the bottom right corner of the homepage. All its words are in src/i18n (under "chat").
+// Each topic goes through its answers in order, then starts again.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import avatar from '../assets/people/cristina-chat.png';
+import { useText, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const c = useText(Astro.props.lang).chat;
+const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((topic) => topic.answers) };
+---
+
+<section class="chat" id="chat" aria-label={c.label} data-script={JSON.stringify(script)}>
+  <button class="chat__open" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M21.8 2.2L10.3 13.7M21.8 2.2L14.4 21.3c-.2.5-.9.5-1.1 0l-3.1-6.3c-.1-.3-.3-.5-.6-.6L3.3 11.3c-.5-.2-.5-.9 0-1.1L21.8 2.2Z"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+    <span>{c.open}</span>
+  </button>
+
+  <div class="chat__panel" id="chat-panel" inert>
+    <div class="chat__head">
+      <Image class="chat__photo" src={avatar} alt="" width={68} height={68} />
+      <div class="chat__who">
+        <p class="chat__name">{c.name}</p>
+        <p class="chat__status">{c.status}</p>
+      </div>
+      <button class="chat__close" type="button" aria-label={c.close}><Icon name="close" size={20} /></button>
+    </div>
+    <div class="chat__log" role="log" aria-live="polite" tabindex="0" aria-label={c.label}></div>
+    <div class="chat__topics">
+      {c.topics.map((topic, i) => <button type="button" data-topic={i}>{topic.label}</button>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  const TYPING_DELAY = 200; // pause before the answer comes, plus a little randomness
+  const TYPING_TIME = 600; // how long the dots stay
+
+  const chat = document.getElementById('chat');
+  if (chat) {
+    const { greeting, again, answers } = JSON.parse(chat.dataset.script!) as {
+      greeting: string;
+      again: string[];
+      answers: string[][];
+    };
+    const openButton = chat.querySelector<HTMLButtonElement>('.chat__open')!;
+    const closeButton = chat.querySelector<HTMLButtonElement>('.chat__close')!;
+    const panel = chat.querySelector<HTMLElement>('.chat__panel')!;
+    const log = chat.querySelector<HTMLElement>('.chat__log')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const asked = answers.map(() => 0); // times each topic was picked
+    let greeted = false;
+    let timers: number[] = [];
+    const after = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
+
+    const dots = document.createElement('div');
+    dots.className = 'chat__msg chat__msg--dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(...[0, 1, 2].map(() => document.createElement('span')));
+
+    const add = (el: HTMLElement) => {
+      log.append(el);
+      log.scrollTo({ top: log.scrollHeight, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    const say = (text: string, from: 'me' | 'visitor') => {
+      dots.remove();
+      const bubble = document.createElement('p');
+      bubble.className = `chat__msg chat__msg--${from}`;
+      bubble.textContent = text;
+      add(bubble);
+    };
+    /** Types and sends the messages one after the other. */
+    const reply = (texts: string[]) => {
+      add(dots);
+      const next = (i: number) => {
+        say(texts[i], 'me');
+        if (i + 1 < texts.length) {
+          add(dots);
+          after(TYPING_TIME, () => next(i + 1));
+        }
+      };
+      after(TYPING_DELAY * (1 + Math.random() * 0.35) + TYPING_TIME, () => next(0));
+    };
+
+    const setOpen = (open: boolean) => {
+      chat.classList.toggle('is-open', open);
+      openButton.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      openButton.inert = open;
+      (open ? closeButton : openButton).focus({ preventScroll: true });
+      if (open && !greeted) {
+        greeted = true;
+        reply([greeting]);
+      }
+    };
+    openButton.addEventListener('click', () => setOpen(true));
+    closeButton.addEventListener('click', () => setOpen(false));
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    chat.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((button) => {
+      button.addEventListener('click', () => {
+        // A new question replaces the answer still being typed
+        timers.forEach((id) => window.clearTimeout(id));
+        timers = [];
+        const topic = Number(button.dataset.topic);
+        const round = asked[topic]++;
+        const answer = answers[topic][round % answers[topic].length];
+        say(button.textContent!.trim(), 'visitor');
+        reply(round ? [again[(round - 1) % again.length], answer] : [answer]);
+      });
+    });
+  }
+</script>
+
+<style>
+  .chat {
+    --chat-ink: #25292e;
+    --chat-grey: #62666b;
+    --chat-line: rgba(219, 219, 219, 0.54);
+    --chat-soft: rgba(227, 227, 227, 0.4);
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 10;
+    color: var(--chat-ink);
+    letter-spacing: -0.01em;
+    pointer-events: none;
+  }
+  .chat button {
+    letter-spacing: inherit;
+  }
+
+  /* Closed: the "Chat with me" button */
+  .chat__open {
+    position: absolute;
+    right: 14px;
+    bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 192px;
+    padding: 18px 20px;
+    border: 1px solid var(--chat-line);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    pointer-events: auto;
+    transition:
+      opacity 0.22s,
+      transform 0.22s,
+      color 0.14s,
+      box-shadow 0.18s;
+  }
+  .chat__open:hover {
+    color: #0073ff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+  .is-open .chat__open {
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+  }
+
+  /* Open: the conversation */
+  .chat__panel {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    height: min(560px, calc(100vh - 40px));
+    height: min(560px, calc(100dvh - 40px));
+    border: 1px solid var(--chat-line);
+    border-radius: 18px;
+    background: #fff;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      width 0.36s var(--ease-out),
+      opacity 0.24s,
+      visibility 0.24s;
+  }
+  .is-open .chat__panel {
+    width: min(340px, calc(100vw - 32px));
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .chat__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    height: 64px;
+    padding: 14px;
+    border-bottom: 1px solid rgba(224, 224, 224, 0.7);
+  }
+  .chat__photo {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .chat__who {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .chat__name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .chat__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--chat-grey);
+  }
+  .chat__status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-left: 2px;
+    border-radius: 50%;
+    background: #2eea8b;
+    box-shadow: 0 0 0 2px rgba(46, 234, 139, 0.15);
+  }
+  .chat__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--chat-line);
+    border-radius: 10px;
+    color: var(--chat-grey);
+    transition:
+      transform 0.16s,
+      color 0.16s;
+  }
+  .chat__close:hover {
+    color: var(--chat-ink);
+    transform: translateY(-1px);
+  }
+
+  .chat__log {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d5d5d5 transparent;
+  }
+  /* The messages are added by the script, so they need :global */
+  .chat__log :global(.chat__msg) {
+    flex: none;
+    align-self: flex-start;
+    max-width: 78%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px 18px 18px 18px;
+    background: var(--chat-soft);
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    animation: chat-in 0.24s var(--ease-out);
+  }
+  .chat__log :global(.chat__msg--visitor) {
+    align-self: flex-end;
+    min-width: 120px;
+    border-radius: 18px 8px 18px 18px;
+    background: var(--blue-tint);
+    color: var(--blue);
+  }
+  .chat__log :global(.chat__msg--dots) {
+    display: flex;
+    gap: 4px;
+    padding: 12px 10px;
+  }
+  .chat__log :global(.chat__msg--dots span) {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--chat-grey);
+    opacity: 0.35;
+    animation: chat-dot 0.9s ease-in-out infinite;
+  }
+  .chat__log :global(.chat__msg--dots span:nth-child(2)) {
+    animation-delay: 0.12s;
+  }
+  .chat__log :global(.chat__msg--dots span:nth-child(3)) {
+    animation-delay: 0.24s;
+  }
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes chat-dot {
+    50% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+
+  .chat__topics {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid rgba(224, 224, 224, 0.7);
+  }
+  .chat__topics button {
+    padding: 11px;
+    border-radius: 14px;
+    background: var(--chat-soft);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background 0.12s,
+      color 0.12s,
+      transform 0.12s;
+  }
+  .chat__topics button:hover {
+    background: var(--blue-tint);
+    color: var(--blue);
+    transform: translateY(-1px);
+  }
+
+  /* On phones and tablets, room under the email in the Contact section, so the button never covers it */
+  @media (max-width: 1199.98px) {
+    :global(.main .contact.contact) {
+      padding-bottom: 84px;
+    }
+  }
+</style>

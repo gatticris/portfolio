@@ -1,9 +1,9 @@
 # Case study HomeServe (italiano). Traduzione del testo dell'overlay su gattic.work.
-quote: '“La parte difficile non era il design, ma mettere tutti d’accordo su ciò di cui gli utenti avevano davvero bisogno.”'
+quote: '“La parte difficile non è stato il design, ma mettere tutti d’accordo su ciò di cui gli utenti avevano davvero bisogno.”'
 logo: ../../../../case-studies/homeserve/logo.svg
-title: Un servizio collaudato. Un mercato diverso.
+title: Un servizio collaudato, ma un mercato diverso.
 subtitle: Aiutare HomeServe Germania a trasformare un servizio assicurativo poco conosciuto in un’esperienza facile da capire e di cui fidarsi.
-credit: { label: Progetto in agenzia con Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
+credit: { label: Progetto realizzato in collaborazione con Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
 tags:
   - { label: Il mio ruolo, value: Product Designer }
   - { label: Settore, value: B2C · Assicurazioni }
@@ -19,10 +19,10 @@ blocks:
   - type: text
     label: Panoramica del progetto
     text: |
-      Nonostante il successo di HomeServe sui mercati internazionali, l’espansione in Germania presentava una sfida particolare. ==L’assicurazione per le emergenze domestiche era ancora poco conosciuta da molti proprietari,== e questo rendeva difficile comunicarne il valore e distinguersi in un panorama digitale molto competitivo.
-      Di conseguenza, il prodotto faticava a decollare. Troppi ==potenziali clienti abbandonavano lungo il percorso di acquisizione, dal primo contatto con le campagne Meta fino all’acquisto finale.==
+      Nonostante il successo di HomeServe su altri mercati internazionali (Spagna, Giappone, UK), l’espansione in Germania ha presentato una sfida particolare. ==L’assicurazione per le emergenze domestiche era ancora poco conosciuta da molti proprietari,== e questo rendeva difficile comunicarne il valore e distinguersi in un panorama digitale molto competitivo.
+      Di conseguenza, il prodotto ha faticato a prendere piede. Troppi ==potenziali clienti abbandonavano lungo il percorso di acquisizione, dal primo contatto con le campagne Meta fino all’acquisto finale.==
   - type: chips
-    items: [{ text: Ricerca di mercato }, { text: Design sprint }, { text: Test della value proposition }, { text: Strategia di acquisizione }, { text: Web design e UX }]
+    items: [{ text: Ricerca di mercato }, { text: Design sprints }, { text: Test della value proposition }, { text: Strategia di acquisizione }, { text: Web design e UX }]
   - type: media
     src: ../../../../case-studies/homeserve/02-business-cards.jpg
     alt: Biglietti da visita di HomeServe Germania
@@ -30,16 +30,16 @@ blocks:
   - type: text
     label: Approccio al progetto
     text: |
-      Insieme a una UX Researcher, ==ci siamo concentrati su cosa avrebbe reso HomeServe rilevante per i proprietari di casa tedeschi==, da come veniva presentato il servizio a come le persone lo scoprivano, lo capivano e lo valutavano.
+      Insieme a una UX Researcher, ==ci siamo concentrati su cosa avrebbe reso HomeServe rilevante per i proprietari di casa tedeschi==, da come veniva presentato il servizio a come le persone lo scoprivano, capivano e valutavano.
       Abbiamo usato le ricerche online, il posizionamento dei concorrenti e il feedback degli utenti per mettere in discussione le nostre ipotesi e definire la direzione dell’esperienza.
   - type: text
     label: Il mio ruolo
-    text: Ho lavorato tra ricerca, test, design e marketing, dal condurre workshop e trasformare gli insight in ipotesi da testare, fino a progettare e realizzare l’esperienza finale.
+    text: Ho lavorato tra ricerca, test, design e marketing, dal condurre workshop e trasformare insights in ipotesi da testare, fino a progettare e sviluppare l’esperienza finale.
   - type: columns
     items:
       - { title: Ricerca e strategia, text: "Ho contribuito alla ricerca su pubblico, SEO e mercato per individuare bisogni degli utenti, intenti di ricerca e opportunità" }
-      - { title: Esperimenti di crescita, text: "Ho usato gli insight della ricerca per definire messaggi, landing page e concept pubblicitari, poi abbiamo testato direzioni diverse" }
-      - { title: Web e marketing, text: "Ho progettato e realizzato un sito Webflow conforme alle norme europee sull’accessibilità, oltre ad annunci social e volantini" }
+      - { title: Esperimenti di crescita, text: "Ho usato gli insight della ricerca per definire messaggi, tono di voce, landing pages e concept pubblicitari, poi abbiamo testato direzioni diverse" }
+      - { title: Web e marketing, text: "Ho progettato e realizzato il sito su Webflow, conforme alle norme europee sull’accessibilità, oltre ad annunci social e volantini" }
 
   - type: text
     label: Scoperta e validazione
@@ -76,7 +76,7 @@ blocks:
         zoom: false
         imageAlt: "Banner di HomeServe in tedesco: “Goditi la tua casa. Agli imprevisti pensiamo noi.” con il pulsante Iscriviti oggi"
         title: Partire dalla tranquillità, non dall’assicurazione
-        text: Spostare il discorso da polizze e coperture al valore concreto che il servizio offre nella vita di tutti i giorni
+        text: Spostare il discorso da polizze e coperture, al valore concreto che il servizio offre nella vita di tutti i giorni
       - image: ../../../../case-studies/homeserve/07-principle-trust.png
         zoom: false
         imageAlt: Un partner locale di Schneider & Steffens, un’azienda artigiana tedesca tradizionale

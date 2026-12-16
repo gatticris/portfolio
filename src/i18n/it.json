@@ -14,7 +14,7 @@
 
   "sidebar": {
     "status": "Disponibile",
-    "location": "Con base in Italia, Sondrio",
+    "location": "Italia, Sondrio",
     "locationNote": "Aperta a opportunità in modalità ibrida nell’area di Milano",
     "videoCaption": "Conosciamoci :)",
     "videoPlay": "Riproduci il video con l’audio",
@@ -106,6 +106,7 @@
     "enlarge": "Vedi più grande",
     "close": "Chiudi",
     "lightbox": "Immagine ingrandita",
+    "prototype": { "try": "Prova il prototipo", "loading": "Caricamento…", "fullScreen": "Schermo intero" },
     "draftNotice": "Bozza: testi e immagini di questa pagina sono provvisori, e la pagina non è ancora pubblicata."
   },
 
@@ -153,6 +154,62 @@
         "date": "19 luglio 2022",
         "writtenIn": "en",
         "quote": "\"Cristina realizza ottimi design, in modo rapido e senza intoppi. ==Ha un talento naturale per il design e una grande etica del lavoro.==\nHa ridisegnato l’aspetto della nostra app mobile, del sito web e dell’estensione in tempi record, ==mantenendo sempre una comunicazione eccellente.\"=="
+      }
+    ]
+  },
+
+  "chat": {
+    "label": "Chat con Cristina",
+    "open": "Scrivimi qui",
+    "close": "Chiudi la chat",
+    "name": "Cristina",
+    "status": "Online",
+    "greeting": "Ehi! Scegli un argomento, al resto ci penso io :)",
+    "again": [
+      "Va bene, riproviamo :)",
+      "Ok, eccone un’altra!",
+      "Ok ok, sei ancora in cerca della risposta migliore. Ci penso io."
+    ],
+    "topics": [
+      {
+        "label": "Chi sono",
+        "answers": [
+          "Sono Cristina 👋 Mi piacciono il buon cibo, i posti nuovi e fare le cose con le mie mani: cucinare, fare il pane e cercare di tenere in vita un orto.",
+          "Sono un mix tra il pensare decisamente troppo alle cose e il decidere, ogni tanto, di lasciarmi trasportare.",
+          "Sono curiosa di natura e difficile da scoraggiare. Una combinazione utile.",
+          "C’è chi ha un piano di carriera quinquennale. Io, a quanto pare, ho deciso di collezionare lavori come i Pokémon: receptionist, controllo qualità dei biscotti, assistenza clienti e produzione di stampa. Provali tutti!",
+          "Adoro scoprire cose che non sapevo mi interessassero finché non ci sono inciampata."
+        ]
+      },
+      {
+        "label": "Sorprendimi",
+        "answers": [
+          "Faccio il pane (e pizza e focaccia) per divertimento. Il che dice tutto del mio rapporto con il tempo.",
+          "Posso passare da una conversazione serissima a una battuta completamente ridicola in circa cinque secondi.",
+          "Cucino come se stessi per ricevere una stella Michelin. Anche lì, iterare aiuta.",
+          "Finisco sempre a esplorare qualche argomento a caso. Un attimo prima sto cercando una cosa, tre ore dopo sono esperta di qualcosa che nessuno mi ha chiesto.",
+          "Sto diventando pian piano una di quelle persone che si entusiasmano per i sentieri, le viste in montagna e le sveglie a orari assurdi per fare attività fisica. Non me l’aspettavo."
+        ]
+      },
+      {
+        "label": "Perché io?",
+        "answers": [
+          "Mi prendo le mie responsabilità, ragiono in autonomia e non aspetto che qualcuno mi dica cosa c’è da fare.",
+          "Non mi interessa granché fare le cose in un certo modo solo perché si è sempre fatto così.",
+          "Mi dicono che è divertente lavorare con me. Comunico apertamente, mi piace collaborare e credo che le idee migliori nascano quasi sempre ragionando insieme.",
+          "Probabilmente riorganizzerò anche i cassetti della tua cucina. A quanto pare non riesco a smettere di ottimizzare le cose.",
+          "Mi interessa più risolvere il problema giusto che disegnare il pulsante perfetto."
+        ]
+      },
+      {
+        "label": "A caso",
+        "answers": [
+          "Pensavo di riuscire a fare un maglione all’uncinetto al primo tentativo. A quanto pare anche la lana ha la sua curva di apprendimento, LOL.",
+          "Curiosità: da piccola ho fatto tre anni di corsi di nuoto e ancora non so nuotare. Certe abilità, a quanto pare, non erano fatte per essere sbloccate.",
+          "Sono ossessionata dai Pink Floyd e mi sto avvicinando piano piano al black metal. Il mio Spotify avrà probabilmente una crisi d’identità.",
+          "Riesco a romanticizzare un caffè, una via di città o un pulsante ben progettato.",
+          "Ho corso la mia prima mezza maratona in meno di 2 ore. Non so come, ma ho deciso che 42 km fossero il passo successivo più logico."
+        ]
       }
     ]
   },

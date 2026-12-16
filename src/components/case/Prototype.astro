@@ -1,0 +1,327 @@
+---
+// A live web app inside the story. First only a still picture with a button: the app itself
+// loads when the visitor clicks, so it never slows the page down.
+// Computer: it runs in place, like a small laptop screen, and can be opened full screen.
+// Phone: it opens full screen straight away.
+// The app's own website has to allow being shown inside gattic.work (its "frame-ancestors" setting).
+// Without JavaScript the button is a plain link to the app.
+import Icon from '../Icon.astro';
+import Media from './Media.astro';
+import type { ImageMetadata } from 'astro';
+
+export interface PrototypeLabels {
+  try: string;
+  loading: string;
+  fullScreen: string;
+  close: string;
+}
+interface Props {
+  url: string;
+  title: string;
+  still: ImageMetadata;
+  alt: string;
+  /** Width (px) of the laptop screen the app believes it is on; it is then shrunk to fit the story. */
+  width: number;
+  sizes: string;
+  labels: PrototypeLabels;
+}
+const { url, title, still, alt, width, sizes, labels } = Astro.props;
+---
+
+<div class="proto" style={`--ratio:${still.width} / ${still.height}`} data-proto data-url={url} data-width={width} data-no-zoom>
+  <dialog class="proto__stage" aria-label={title}>
+    <div class="proto__bar">
+      <span class="proto__name">{title}</span>
+      <button class="proto__close" type="button" aria-label={labels.close}><Icon name="close" size={18} /></button>
+    </div>
+    <div class="proto__screen">
+      <div class="proto__still">
+        <Media src={still} alt={alt} sizes={sizes} />
+      </div>
+      <a class="proto__try" href={url} target="_blank" rel="noopener">
+        <span class="proto__pill" data-loading={labels.loading}>
+          <Icon name="play" size={16} />
+          <span class="proto__pill-text" role="status">{labels.try}</span>
+        </span>
+      </a>
+    </div>
+  </dialog>
+  <button class="proto__full" type="button" hidden>
+    {labels.fullScreen}
+    <Icon name="expand" size={14} />
+  </button>
+</div>
+
+<script>
+  const small = window.matchMedia('(max-width: 809.98px)');
+
+  document.querySelectorAll<HTMLElement>('[data-proto]').forEach((proto) => {
+    const stage = proto.querySelector<HTMLDialogElement>('.proto__stage')!;
+    const screen = proto.querySelector<HTMLElement>('.proto__screen')!;
+    const tryLink = proto.querySelector<HTMLAnchorElement>('.proto__try')!;
+    const label = proto.querySelector<HTMLElement>('.proto__pill-text')!;
+    const full = proto.querySelector<HTMLButtonElement>('.proto__full')!;
+    const tryText = label.textContent;
+    const laptop = Number(proto.dataset.width);
+    let frame: HTMLIFrameElement | undefined;
+
+    // In the story the app is drawn at laptop size and shrunk; full screen it has its real size.
+    const fit = () => {
+      if (!frame) return;
+      const w = screen.clientWidth;
+      const h = screen.clientHeight;
+      if (!w || !h) return;
+      const scale = stage.open || small.matches ? 1 : w / laptop;
+      frame.style.width = `${w / scale}px`;
+      frame.style.height = `${h / scale}px`;
+      frame.style.transform = `scale(${scale})`;
+    };
+    new ResizeObserver(fit).observe(screen);
+
+    const load = () => {
+      if (frame) return;
+      frame = document.createElement('iframe');
+      frame.className = 'proto__frame';
+      frame.title = stage.getAttribute('aria-label') ?? '';
+      // The app can run and open links in new tabs, but can't take the visitor away from this page.
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+      proto.classList.add('is-loading');
+      label.textContent = label.parentElement!.dataset.loading ?? '';
+      frame.addEventListener(
+        'load',
+        () => {
+          proto.classList.remove('is-loading');
+          proto.classList.add('is-live');
+          label.textContent = tryText; // seen again on phones, after closing
+          full.hidden = false;
+          if (stage.open || !small.matches) frame?.focus({ preventScroll: true });
+        },
+        { once: true },
+      );
+      frame.src = proto.dataset.url!;
+      screen.append(frame);
+      fit();
+    };
+
+    // The same element moves to the top of the page, so the app keeps its place and doesn't reload.
+    const openFull = () => {
+      if (stage.open) return;
+      stage.showModal();
+      fit();
+    };
+
+    tryLink.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // they want a new tab
+      e.preventDefault();
+      load();
+      if (small.matches) openFull();
+    });
+    full.addEventListener('click', openFull);
+    proto.querySelector('.proto__close')!.addEventListener('click', () => stage.close());
+    stage.addEventListener('close', () => {
+      fit();
+      (small.matches ? tryLink : full).focus({ preventScroll: true });
+    });
+    small.addEventListener('change', fit);
+  });
+</script>
+
+<style>
+  .proto {
+    position: relative;
+  }
+  /* Always on the page, also while it is not "open" (open = full screen) */
+  .proto__stage {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: #262024;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .proto__bar {
+    display: none;
+  }
+  .proto__screen {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+  }
+  .proto__still,
+  .proto__try {
+    position: absolute;
+    inset: 0;
+  }
+  .proto__still {
+    transition: transform 0.9s var(--ease-out);
+  }
+  .proto__try {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: rgba(18, 12, 16, 0.35);
+    transition: background 0.3s;
+  }
+  .proto__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 12px 16px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .proto__try:hover .proto__pill,
+  .proto__try:focus-visible .proto__pill {
+    background: #fff;
+    color: var(--ink);
+  }
+  .proto__screen:has(.proto__try:hover) .proto__still {
+    transform: scale(1.02);
+  }
+  .is-loading .proto__try {
+    pointer-events: none;
+  }
+  .is-loading .proto__pill :global(svg) {
+    animation: proto-pulse 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes proto-pulse {
+    to {
+      opacity: 0.25;
+    }
+  }
+  .proto :global(.proto__frame) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2; /* fades in on top of the still picture */
+    border: 0;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .is-live :global(.proto__frame) {
+    opacity: 1;
+  }
+  .is-live .proto__try,
+  .is-live .proto__still {
+    visibility: hidden;
+    transition: visibility 0s 0.4s; /* once the app has faded in */
+  }
+
+  .proto__full {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .proto__full[hidden] {
+    display: none;
+  }
+  .proto__full:hover,
+  .proto__full:focus-visible {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Full screen */
+  .proto:has(.proto__stage:modal) {
+    aspect-ratio: var(--ratio); /* keeps its place in the story */
+  }
+  .proto__stage:modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .proto__stage:modal .proto__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 8px 0 20px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .proto__stage:modal .proto__screen {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+  .proto__stage:modal .proto__still {
+    visibility: hidden;
+  }
+  .proto__stage:modal .proto__try {
+    background: none;
+  }
+  .proto__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .proto__close:hover,
+  .proto__close:focus-visible {
+    background: var(--ink);
+    color: #fff;
+  }
+  :global(html:has(.proto__stage:modal)) {
+    overflow: hidden;
+  }
+
+  /* Phone: in the story there is only the picture and the button; the app lives full screen */
+  @media (max-width: 809.98px) {
+    .proto__stage:not(:modal) {
+      border-radius: 14px;
+    }
+    .proto__stage:not(:modal) :global(.proto__frame),
+    .proto__full {
+      display: none;
+    }
+    .is-live .proto__stage:not(:modal) .proto__try,
+    .is-live .proto__stage:not(:modal) .proto__still {
+      visibility: visible;
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proto__still,
+    .proto :global(.proto__frame) {
+      transition: none;
+    }
+    .is-loading .proto__pill :global(svg) {
+      animation: none;
+    }
+  }
+</style>

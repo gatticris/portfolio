@@ -106,6 +106,7 @@
     "enlarge": "View larger",
     "close": "Close",
     "lightbox": "Enlarged image",
+    "prototype": { "try": "Try the prototype", "loading": "Loading…", "fullScreen": "Full screen" },
     "draftNotice": "Draft: the text and images on this page are placeholders, and the page is not published yet."
   },
 
@@ -153,6 +154,62 @@
         "date": "July 19, 2022",
         "writtenIn": "en",
         "quote": "\"Cristina delivers great design, fast and smoothly. ==She has a natural design sense and a great work ethic.==\nShe was able to redesign our mobile, web, and the extension looks in record time, all while ==maintaining an execellent communication line.\"=="
+      }
+    ]
+  },
+
+  "chat": {
+    "label": "Chat with Cristina",
+    "open": "Chat with me",
+    "close": "Close chat",
+    "name": "Cristina",
+    "status": "Active now",
+    "greeting": "Hey! Pick a topic, I’ll take it from there :)",
+    "again": [
+      "Alright, let’s try again :)",
+      "Okay, another one!",
+      "Ok ok, still shopping for the best answer. I got you."
+    ],
+    "topics": [
+      {
+        "label": "About",
+        "answers": [
+          "I’m Cristina 👋 I like good food, new places, and making things with my hands: cooking, baking bread, and attempting to keep a garden alive.",
+          "I’m a mix of overthinking things way too much and occasionally deciding to just go with the flow.",
+          "I’m curious by default and a bit hard to discourage. Useful combination.",
+          "Some people have a five-year career plan. I apparently decided to collect job experiences like Pokémon: receptionist, cookie quality inspector, customer service and print production. Gotta try them all!",
+          "I love discovering things I didn’t know I was interested in until I stumbled across them."
+        ]
+      },
+      {
+        "label": "Surprise me",
+        "answers": [
+          "I bake bread (pizza and focaccia) for fun. Which tells you everything about my relationship with time.",
+          "I can go from having a very serious conversation to making a completely ridiculous joke in about five seconds.",
+          "I cook like I’m about to earn a Michelin star. Iteration helps there too.",
+          "I’m always going down some random rabbit hole. One minute I’m looking something up, three hours later I’m an expert on something nobody asked about.",
+          "I’m slowly becoming one of those people who gets excited about hiking trails, mountain views and waking up ridiculously early for physical activities. I didn’t see that coming."
+        ]
+      },
+      {
+        "label": "Why hire me?",
+        "answers": [
+          "I take ownership, think independently, and don’t wait around for someone to tell me what needs to be done.",
+          "I’m not particularly interested in doing things just because that’s how they’ve always been done.",
+          "I’m told I’m pretty fun to work with. I communicate openly, enjoy collaborating, and believe the best ideas usually come from figuring things out together.",
+          "I’ll probably reorganize your kitchen drawers too. Turns out I can’t stop optimizing things.",
+          "I care more about solving the right problem than designing the perfect button."
+        ]
+      },
+      {
+        "label": "Random",
+        "answers": [
+          "Thought I could crochet a sweater on my first try. Turns out yarn has its own learning curve LOL.",
+          "Fun fact: I spent three years taking swimming lessons as a kid and still can’t swim. Some skills just weren’t meant to be unlocked, apparently.",
+          "I’m obsessed with Pink Floyd and I’m slowly getting into black metal. My Spotify probably has an identity crisis.",
+          "I can romanticize a coffee, a city street, or a well-designed button.",
+          "Ran my first half marathon in under 2 hours. Somehow I decided 42 km sounded like the logical next step."
+        ]
       }
     ]
   },

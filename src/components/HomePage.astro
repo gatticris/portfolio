@@ -7,6 +7,7 @@ import Hero from './Hero.astro';
 import WorkList from './WorkList.astro';
 import Testimonials from './Testimonials.astro';
 import Contact from './Contact.astro';
+import Chat from './Chat.astro';
 import { useText, type Lang } from '../i18n';
 
 interface Props {
@@ -30,6 +31,7 @@ const publishedCount = t.work.items.filter((i) => !('comingSoon' in i && i.comin
       <Contact lang={lang} />
     </main>
   </div>
+  <Chat lang={lang} />
 </Base>
 
 <style>

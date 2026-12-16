@@ -9,8 +9,7 @@ tags:
   - { label: Durata, value: 2 mesi }
 notice: "Aggiornamento: questo prodotto non è più online dopo la chiusura dell’azienda a fine 2026. Il case study resta qui come parte del portfolio."
 about: |
-  Metrom è una piattaforma Web3 che aiuta i protocolli a creare e gestire campagne di incentivi su più ecosistemi blockchain.
-  Gli utenti possono guadagnare ricompense fornendo liquidità, mettendo in staking i propri asset o interagendo con applicazioni decentralizzate.
+  Metrom è una piattaforma Web3 che aiuta i protocolli a creare e gestire campagne di incentivi su più ecosistemi blockchain. Gli utenti possono guadagnare ricompense fornendo liquidità, mettendo in staking i propri asset o interagendo con applicazioni decentralizzate.
 cover: ../../../../case-studies/metrom/homepage-cover-it.png
 coverAlt: "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
 coverUrl: https://app.metrom.xyz/en?type=rewards

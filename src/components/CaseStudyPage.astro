@@ -89,7 +89,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
         }
 
         {
-          (d.tags.length > 0 || d.link) && (
+          (d.tags.length > 0 || d.link || d.secondLink) && (
             <ul class="tags">
               {d.tags.map((tag) => (
                 <li class="tag">
@@ -100,6 +100,14 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
                 <li>
                   <a class="tag tag--link" href={d.link.url} target="_blank" rel="noopener">
                     {d.link.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                </li>
+              )}
+              {d.secondLink && (
+                <li>
+                  <a class="tag tag--link tag--light" href={d.secondLink.url} target="_blank" rel="noopener">
+                    {d.secondLink.label}
                     <Icon name="arrow-up-right" size={14} />
                   </a>
                 </li>
@@ -138,7 +146,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
         </CoverTag>
 
         <div class="story">
-          <Blocks blocks={d.blocks} playLabel={t.sidebar.videoPlay} pauseLabel={t.sidebar.videoPause} />
+          <Blocks blocks={d.blocks} playLabel={t.sidebar.videoPlay} pauseLabel={t.sidebar.videoPause} prototypeLabels={{ ...c.prototype, close: c.close }} />
         </div>
 
         <nav class="cs-nav" aria-label={c.nextProject}>
@@ -294,9 +302,14 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   .tag--link :global(svg) {
     transition: transform 0.25s var(--ease-out);
   }
+  .tag--light {
+    background: #fff;
+    color: var(--ink);
+  }
   .tag--link:hover,
   .tag--link:focus-visible {
     background: var(--blue);
+    color: #fff;
   }
   .tag--link:hover :global(svg),
   .tag--link:focus-visible :global(svg) {
