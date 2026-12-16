@@ -48,6 +48,8 @@ const work = defineCollection({
       z.object({
         type: z.literal('media'),
         ...media.shape,
+        /** true: a thin light grey line around the picture. */
+        outline: z.boolean().default(false),
         caption: z.string().optional(),
         url: z.string().url().optional(),
       }),

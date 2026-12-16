@@ -71,7 +71,7 @@ let accordionId = 0;
           const Tag = b.url ? 'a' : 'div';
           return (
             <Tag
-              class="b-media"
+              class:list={['b-media', b.outline && 'b-media--outline']}
               data-caption={b.caption}
               data-caption-link={b.url ? '' : undefined}
               {...(b.url ? { href: b.url, target: '_blank', rel: 'noopener' } : {})}
@@ -658,6 +658,15 @@ let accordionId = 0;
     border-radius: 20px;
     overflow: hidden;
     background: #e6e6e6;
+  }
+  /* A thin light line around a picture whose background blends into the page */
+  .b-media--outline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #dcdcdc;
+    border-radius: inherit;
+    pointer-events: none;
   }
   .b-media[href] :global(.media),
   .b-phone-scene[href] > :global(.media) {

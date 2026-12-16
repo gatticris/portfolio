@@ -78,8 +78,8 @@ blocks:
     video: metrom/07-creating-a-campaign.mp4
     controls: true
     alt: Creating a campaign with the redesigned campaign builder
-  - { type: media, src: ../../../../case-studies/metrom/08-new-campaign-builder.png, alt: The redesigned campaign builder }
-  - { type: media, src: ../../../../case-studies/metrom/09-campaign-builder-step.png, alt: Another step of the redesigned campaign builder }
-  - { type: media, src: ../../../../case-studies/metrom/10-setting-rewards.png, alt: Setting the rewards in the campaign builder, with a live preview }
-  - { type: media, src: ../../../../case-studies/metrom/11-price-range.png, alt: Choosing the price range in the campaign builder }
-  - { type: media, src: ../../../../case-studies/metrom/12-connect-wallet.png, alt: Connecting a wallet to launch the campaign }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/08-new-campaign-builder.png, alt: The redesigned campaign builder }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/09-campaign-builder-step.png, alt: Another step of the redesigned campaign builder }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/10-setting-rewards.png, alt: Setting the rewards in the campaign builder, with a live preview }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/11-price-range.png, alt: Choosing the price range in the campaign builder }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/12-connect-wallet.png, alt: Connecting a wallet to launch the campaign }

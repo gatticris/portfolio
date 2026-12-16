@@ -78,8 +78,8 @@ blocks:
     video: metrom/07-creating-a-campaign.mp4
     controls: true
     alt: Creazione di una campagna con il nuovo campaign builder
-  - { type: media, src: ../../../../case-studies/metrom/08-new-campaign-builder.png, alt: Il campaign builder riprogettato }
-  - { type: media, src: ../../../../case-studies/metrom/09-campaign-builder-step.png, alt: Un altro passaggio del campaign builder riprogettato }
-  - { type: media, src: ../../../../case-studies/metrom/10-setting-rewards.png, alt: Impostare le ricompense nel campaign builder, con l’anteprima dal vivo }
-  - { type: media, src: ../../../../case-studies/metrom/11-price-range.png, alt: Scegliere l’intervallo di prezzo nel campaign builder }
-  - { type: media, src: ../../../../case-studies/metrom/12-connect-wallet.png, alt: Collegare un wallet per lanciare la campagna }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/08-new-campaign-builder.png, alt: Il campaign builder riprogettato }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/09-campaign-builder-step.png, alt: Un altro passaggio del campaign builder riprogettato }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/10-setting-rewards.png, alt: Impostare le ricompense nel campaign builder, con l’anteprima dal vivo }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/11-price-range.png, alt: Scegliere l’intervallo di prezzo nel campaign builder }
+  - { type: media, outline: true, src: ../../../../case-studies/metrom/12-connect-wallet.png, alt: Collegare un wallet per lanciare la campagna }
