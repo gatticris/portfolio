@@ -1,5 +1,6 @@
 ---
 // Click a picture that has no link of its own to see it bigger, on top of the page.
+// A phone with a video on a background (.b-phone-scene) opens as a whole, with the video playing.
 // Left out: the sliding strips and scroll boxes (they are dragged), and cards marked `zoom: false`.
 import Icon from '../Icon.astro';
 
@@ -26,10 +27,44 @@ const { enlarge, close, label } = Astro.props;
   if (box && stage) {
     const enlarge = box.dataset.enlarge ?? '';
     const pictures = [...document.querySelectorAll<HTMLImageElement>('.cs__cover img, .blocks img')].filter(
-      (img) => !img.closest('a, .b-ticker, .b-scrollbox, [data-no-zoom]'),
+      (img) => !img.closest('a, .b-ticker, .b-scrollbox, .b-phone, [data-no-zoom]'),
     );
 
+    const ratioOf = (img: HTMLImageElement) =>
+      (Number(img.getAttribute('width')) || img.naturalWidth || 1) / (Number(img.getAttribute('height')) || img.naturalHeight || 1);
+
+    // Background, phone and video together, keeping the page's own styling.
+    const openScene = (scene: HTMLElement, img: HTMLImageElement) => {
+      const copy = scene.cloneNode(true) as HTMLElement;
+      copy.style.setProperty('--ratio', String(ratioOf(img)));
+      // The background already on the page shows while the bigger file loads.
+      if (img.currentSrc) copy.style.background = `center / cover url("${img.currentSrc}")`;
+      copy.querySelectorAll('.is-zoomable').forEach((el) => {
+        el.classList.remove('is-zoomable');
+        ['tabindex', 'role', 'aria-label'].forEach((a) => el.removeAttribute(a));
+      });
+      copy.querySelectorAll('source, img').forEach((el) => {
+        el.setAttribute('sizes', el.closest('.b-phone') ? '30vw' : '92vw');
+        if (el instanceof HTMLImageElement) el.loading = 'eager';
+      });
+      const from = scene.querySelector('video');
+      const video = copy.querySelector('video');
+      if (from && video) {
+        video.muted = true;
+        // Carry on from the same moment as the one on the page.
+        video.addEventListener('loadedmetadata', () => (video.currentTime = from.currentTime), { once: true });
+      }
+      stage.classList.remove('is-tall');
+      stage.classList.add('is-scene');
+      stage.replaceChildren(copy);
+      box.showModal();
+      video?.play().catch(() => {});
+    };
+
     const open = (img: HTMLImageElement) => {
+      const scene = img.closest<HTMLElement>('.b-phone-scene');
+      if (scene) return openScene(scene, img);
+      stage.classList.remove('is-scene');
       const original = img.closest('picture') ?? img;
       const copy = original.cloneNode(true) as HTMLElement;
       // Ask the browser for a file big enough for the whole screen, and drop the page's own styling.
@@ -47,11 +82,10 @@ const { enlarge, close, label } = Astro.props;
         big.alt = img.alt;
         // Size it from the picture's own proportions, not from whichever file has loaded so far
         // (the first time, the browser may still be showing the small copy from the page).
-        const w = Number(img.getAttribute('width')) || img.naturalWidth || 1;
-        const h = Number(img.getAttribute('height')) || img.naturalHeight || 1;
-        big.style.setProperty('--ratio', String(w / h));
+        const ratio = ratioOf(img);
+        big.style.setProperty('--ratio', String(ratio));
         // Very tall pictures (a whole long page) show at a readable width and scroll instead.
-        stage.classList.toggle('is-tall', w / h < 0.4);
+        stage.classList.toggle('is-tall', ratio < 0.4);
       }
       stage.replaceChildren(copy);
       stage.scrollTop = 0;
@@ -63,7 +97,10 @@ const { enlarge, close, label } = Astro.props;
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-label', img.alt ? `${enlarge}: ${img.alt}` : enlarge);
-      img.addEventListener('click', () => open(img));
+      // In a phone scene the whole box is clickable, the phone included.
+      const scene = img.closest<HTMLElement>('.b-phone-scene');
+      scene?.classList.add('is-zoomable-scene');
+      (scene ?? img).addEventListener('click', () => open(img));
       img.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -80,6 +117,9 @@ const { enlarge, close, label } = Astro.props;
 </script>
 
 <style>
+  :global(.is-zoomable-scene) {
+    cursor: zoom-in;
+  }
   :global(.is-zoomable) {
     cursor: zoom-in;
     transition: transform 0.9s var(--ease-out);
@@ -143,7 +183,7 @@ const { enlarge, close, label } = Astro.props;
   .lightbox__stage :global(picture) {
     display: contents;
   }
-  .lightbox__stage :global(img) {
+  .lightbox__stage:not(.is-scene) :global(img) {
     display: block;
     /* As wide as the screen allows, unless the height runs out first */
     width: min(92vw, calc((100vh - 112px) * var(--ratio, 1)));
@@ -156,6 +196,19 @@ const { enlarge, close, label } = Astro.props;
     transform: scale(1);
     transition: transform 0.3s var(--ease-out);
   }
+  .lightbox__stage :global(.b-phone-scene) {
+    width: min(92vw, calc((100vh - 112px) * var(--ratio, 1)));
+    width: min(92vw, calc((100dvh - 112px) * var(--ratio, 1)));
+    border-radius: 12px;
+    cursor: zoom-out;
+    transform: scale(1);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .lightbox__stage :global(.b-phone-scene .media) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .lightbox__stage.is-tall {
     display: block;
     overflow-y: auto;
@@ -166,7 +219,8 @@ const { enlarge, close, label } = Astro.props;
     margin: 0 auto;
   }
   @starting-style {
-    .lightbox[open] .lightbox__stage :global(img) {
+    .lightbox[open] .lightbox__stage:not(.is-scene) :global(img),
+    .lightbox[open] .lightbox__stage :global(.b-phone-scene) {
       transform: scale(0.96);
     }
   }
@@ -192,7 +246,8 @@ const { enlarge, close, label } = Astro.props;
   }
   @media (prefers-reduced-motion: reduce) {
     .lightbox,
-    .lightbox__stage :global(img) {
+    .lightbox__stage :global(.b-phone-scene),
+    .lightbox__stage:not(.is-scene) :global(img) {
       transition: none;
     }
   }
