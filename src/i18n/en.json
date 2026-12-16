@@ -3,8 +3,10 @@
 
   "meta": {
     "lang": "en",
+    "locale": "en_US",
     "title": "Cristina Gatti — Product Designer",
-    "description": "Product Designer working across UX, product, and visual design. Explore selected projects and case studies."
+    "description": "Product Designer working across UX, product, and visual design. Explore selected projects and case studies.",
+    "shareImageAlt": "Cristina Gatti’s portfolio: a photo of Cristina next to the line “Product Designer with 4+ years of experience”"
   },
 
   "intro": {
@@ -108,6 +110,14 @@
     "lightbox": "Enlarged image",
     "prototype": { "try": "Try the prototype", "loading": "Loading…", "fullScreen": "Full screen" },
     "draftNotice": "Draft: the text and images on this page are placeholders, and the page is not published yet."
+  },
+
+  "notFound": {
+    "pageTitle": "Page not found — Cristina Gatti",
+    "title": "Page not found. ==Not even an ex-cookie quality inspector could track it down.==",
+    "text": "The link may be old, or there may be a typo in the address.",
+    "home": "Back to the homepage",
+    "work": "See selected work"
   },
 
   "testimonials": {

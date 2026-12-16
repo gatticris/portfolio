@@ -3,8 +3,10 @@
 
   "meta": {
     "lang": "it",
+    "locale": "it_IT",
     "title": "Cristina Gatti — Product Designer",
-    "description": "Product Designer tra UX, prodotto e visual design. Scopri una selezione di progetti e case study."
+    "description": "Product Designer tra UX, prodotto e visual design. Scopri una selezione di progetti e case study.",
+    "shareImageAlt": "Il portfolio di Cristina Gatti: una foto di Cristina accanto alla presentazione come Product Designer"
   },
 
   "intro": {
@@ -108,6 +110,14 @@
     "lightbox": "Immagine ingrandita",
     "prototype": { "try": "Prova il prototipo", "loading": "Caricamento…", "fullScreen": "Schermo intero" },
     "draftNotice": "Bozza: testi e immagini di questa pagina sono provvisori, e la pagina non è ancora pubblicata."
+  },
+
+  "notFound": {
+    "pageTitle": "Pagina non trovata — Cristina Gatti",
+    "title": "Pagina non trovata. ==Nemmeno un’ex addetta al controllo qualità di biscotti è riuscita a rintracciarla.==",
+    "text": "Il link potrebbe essere vecchio, oppure c’è un errore nell’indirizzo.",
+    "home": "Torna alla homepage",
+    "work": "Vedi i progetti"
   },
 
   "testimonials": {

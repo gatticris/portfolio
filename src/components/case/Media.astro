@@ -1,5 +1,6 @@
 ---
 // One picture (optimised by Astro) or one looping video (from case-studies/<id>/), silent unless sound is on.
+// Silent videos carry data-autoplay: they download and play only when they come near the screen (see the script).
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { videoFor } from '../../lib/video';
@@ -23,16 +24,51 @@ const clip = video ? videoFor(video) : undefined;
 
 {
   clip ? (
-    <video class:list={['media', cls]} src={clip.src} poster={clip.poster} autoplay={!sound} muted={!sound} controls={controls || sound} loop playsinline preload="metadata" aria-label={alt || undefined} />
+    <video class:list={['media', cls]} src={clip.src} poster={clip.poster} data-autoplay={sound ? undefined : ''} muted={!sound} controls={controls || sound} loop playsinline preload="none" aria-label={alt || undefined} />
   ) : src ? (
     <Picture
       class:list={['media', cls]}
       src={src}
       alt={alt}
-      formats={['avif', 'webp']}
+      formats={['avif']}
+      fallbackFormat="webp"
       widths={[...[480, 720, 960, 1440, 1920].filter((w) => w < src.width), Math.min(src.width, 2400)]}
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
     />
   ) : null
 }
+
+<script>
+  // Silent videos: start when they are about to scroll into view and pause once they are gone, so a
+  // page with many videos stays light. Until then the still picture shows. Visitors who ask for
+  // reduced motion get the still picture and the player's buttons instead.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    videos.forEach((v) => (v.controls = true));
+  } else {
+    const pausedByUs = new WeakSet<HTMLVideoElement>();
+    const pausedByVisitor = new WeakSet<HTMLVideoElement>();
+    const near = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) => {
+          const v = target as HTMLVideoElement;
+          if (isIntersecting) {
+            if (!pausedByVisitor.has(v)) v.play().catch(() => {});
+          } else if (!v.paused) {
+            pausedByUs.add(v);
+            v.pause();
+          }
+        }),
+      { rootMargin: '300px 0px' },
+    );
+    videos.forEach((v) => {
+      near.observe(v);
+      // Someone who pauses a video with its own buttons finds it still paused when scrolling back.
+      v.addEventListener('pause', () => {
+        if (!pausedByUs.delete(v) && v.controls) pausedByVisitor.add(v);
+      });
+      v.addEventListener('play', () => pausedByVisitor.delete(v));
+    });
+  }
+</script>

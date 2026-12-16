@@ -25,7 +25,7 @@ const switchLinks = langCodes.map((code) => ({
           hreflang={l.code}
           lang={l.code}
           data-lang-choice={l.code}
-          aria-label={l.name}
+          aria-label={`${l.code.toUpperCase()}, ${l.name}`}
           aria-current={l.current ? 'page' : undefined}
         >
           {l.code.toUpperCase()}

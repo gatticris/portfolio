@@ -52,6 +52,13 @@ const { caption, playLabel, pauseLabel } = Astro.props;
     const bar = root.querySelector<SVGPathElement>('.meet__progress path')!;
     const time = root.querySelector<HTMLElement>('.meet__time')!;
     const { playLabel = '', pauseLabel = '' } = root.dataset;
+    // Visitors who ask for reduced motion see the still picture instead of the moving loop.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) {
+      preview.autoplay = false;
+      preview.pause();
+      preview.load();
+    }
 
     const setPlaying = (on: boolean) => {
       root.classList.toggle('is-playing', on);
@@ -90,7 +97,7 @@ const { caption, playLabel, pauseLabel } = Astro.props;
       full.currentTime = 0;
       bar.style.strokeDashoffset = '1';
       time.textContent = fmt(full.duration);
-      preview.play();
+      if (!still) preview.play();
     });
   });
 </script>
@@ -213,7 +220,7 @@ const { caption, playLabel, pauseLabel } = Astro.props;
     font-size: 12px;
     line-height: 16px;
     font-weight: 400;
-    color: #777;
+    color: var(--grey);
   }
   .meet__time {
     font-variant-numeric: tabular-nums;

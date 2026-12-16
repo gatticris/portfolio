@@ -36,8 +36,8 @@ const summaryWords = keepShortWords(summary).split(' ');
     <Picture
       src={image}
       alt={imageAlt}
-      formats={['avif', 'webp']}
-      fallbackFormat="jpg"
+      formats={['avif']}
+      fallbackFormat="webp"
       widths={[480, 720, 960, 1440, 1904]}
       sizes="(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)"
       loading={eager ? 'eager' : 'lazy'}

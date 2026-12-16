@@ -61,7 +61,7 @@ const blockLabels = {
 const CoverTag = d.coverUrl ? 'a' : 'div';
 ---
 
-<Base lang={lang} title={c.pageTitle.replace('{client}', project.client)} description={subtitle} noindex={d.draft}>
+<Base lang={lang} title={c.pageTitle.replace('{client}', project.client)} description={subtitle} image={coverFor(id, lang)} imageAlt={project.imageAlt} noindex={d.draft}>
   <div class="page">
     <aside class="bar">
       <div class="bar__inner">

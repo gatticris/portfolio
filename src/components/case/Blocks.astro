@@ -19,6 +19,9 @@ interface Props {
 const { blocks, playLabel, pauseLabel, prototypeLabels } = Astro.props;
 const full = '(min-width: 1200px) 952px, (min-width: 810px) 75vw, 100vw';
 let accordionId = 0;
+// Titles inside cards and columns are one level below the title above them (h3), or one below
+// the small [LABEL] (h2) when that part has no title, so screen readers get a tidy outline.
+let inner: 'h3' | 'h4' = 'h3';
 ---
 
 <div class="blocks">
@@ -26,6 +29,8 @@ let accordionId = 0;
     blocks.map((b) => {
       switch (b.type) {
         case 'text':
+          if (b.title) inner = 'h4';
+          else if (b.label) inner = 'h3';
           return (
             <section class:list={['b-text', { 'b-text--small': b.small }]}>
               {b.label && <h2 class="b-label">{b.label}</h2>}
@@ -127,11 +132,12 @@ let accordionId = 0;
         case 'scrollbox':
           return (
             <div class="b-scrollbox" data-caption={b.caption} tabindex="0" aria-label={b.alt}>
-              <Picture src={b.src} alt={b.alt} formats={['avif', 'webp']} widths={[b.src.width]} sizes={`${b.src.width}px`} loading="lazy" />
+              <Picture src={b.src} alt={b.alt} formats={['avif']} fallbackFormat="webp" widths={[b.src.width]} sizes={`${b.src.width}px`} loading="lazy" />
             </div>
           );
 
-        case 'cards':
+        case 'cards': {
+          const Title = inner;
           return (
             <div class:list={['b-cards', { 'b-cards--three': b.cols === 3 }]} style={`--cols:${b.cols}`}>
               {b.items.map((c) => (
@@ -149,7 +155,7 @@ let accordionId = 0;
                   {(c.label || c.title || c.text) && (
                     <div class="b-card__text">
                       {c.label && <p class="b-label">{c.label}</p>}
-                      {c.title && <h4 class="b-card__title" set:html={rich(c.title)} />}
+                      {c.title && <Title class="b-card__title" set:html={rich(c.title)} />}
                       {c.text && richParagraphs(c.text).map((p) => <p class="b-card__body" set:html={p} />)}
                     </div>
                   )}
@@ -157,13 +163,15 @@ let accordionId = 0;
               ))}
             </div>
           );
+        }
 
-        case 'boards':
+        case 'boards': {
+          const Title = inner;
           return (
             <div class="b-cards" style="--cols:2">
               {b.items.map((board) => (
                 <article class:list={['b-card', 'b-board', `b-board--${board.tone}`]}>
-                  <h4 class="b-board__title">{board.title}</h4>
+                  <Title class="b-board__title">{board.title}</Title>
                   <div class="b-board__notes">
                     {board.notes.map((n) => (
                       <div class="b-note" style={`--tilt:${n.tilt}deg`}>
@@ -205,19 +213,22 @@ let accordionId = 0;
               ))}
             </div>
           );
+        }
 
-        case 'columns':
+        case 'columns': {
+          const Title = inner;
           return (
             <div class="b-columns">
               {b.items.map((c) => (
                 <div class="b-column">
                   {c.big && <p class="b-column__big">{c.big}</p>}
-                  <h4 class="b-column__title">{c.title}</h4>
+                  <Title class="b-column__title">{c.title}</Title>
                   <p class="b-column__text" set:html={rich(c.text)} />
                 </div>
               ))}
             </div>
           );
+        }
 
         case 'accordion': {
           const name = `acc-${++accordionId}`;
@@ -239,8 +250,8 @@ let accordionId = 0;
                 ))}
               </div>
               <div class="b-phone b-phone--solo">
-                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
-                <video class="b-phone__screen" src={videoFor(b.items[0].video).src} autoplay muted loop playsinline preload="metadata" />
+                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif']} fallbackFormat="webp" widths={[600]} sizes="260px" />
+                <video class="b-phone__screen" {...videoFor(b.items[0].video)} data-autoplay muted loop playsinline preload="none" />
               </div>
             </div>
           );
@@ -279,8 +290,8 @@ let accordionId = 0;
             >
               <Media src={b.src} alt={b.alt} sizes={full} />
               <div class="b-phone">
-                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
-                <video class="b-phone__screen" {...videoFor(b.video)} autoplay muted loop playsinline preload="metadata" />
+                <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif']} fallbackFormat="webp" widths={[600]} sizes="260px" />
+                <video class="b-phone__screen" {...videoFor(b.video)} data-autoplay muted loop playsinline preload="none" />
               </div>
             </Tag>
           );
@@ -338,6 +349,8 @@ let accordionId = 0;
           const show = () => (video.style.opacity = '1');
           video.addEventListener('loadedmetadata', show, { once: true });
           video.addEventListener('error', show, { once: true });
+          video.removeAttribute('poster'); // the still belongs to the first row
+          video.preload = 'metadata';
           video.src = src;
           video.play().catch(() => {});
         },
@@ -538,6 +551,9 @@ let accordionId = 0;
   .blocks :global(a:not([class])) {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .b-text :global(a:not([class])) {
+    padding-block: 4px; /* easier to tap; does not move the text */
   }
 
   /* Text */
@@ -1029,7 +1045,7 @@ let accordionId = 0;
   .b-note__author {
     font-size: 10px;
     line-height: 1.2;
-    color: #706e6e;
+    color: #6b6969;
   }
   .b-board--yellow .b-note {
     width: auto;
@@ -1084,7 +1100,7 @@ let accordionId = 0;
     font-size: var(--text-small);
     line-height: 1.25;
     font-weight: 500;
-    color: #7d7878;
+    color: #757070;
   }
 
   /* Columns (with optional big numbers) */

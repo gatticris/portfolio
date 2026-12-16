@@ -1,0 +1,142 @@
+---
+// The "page not found" page, in one language. pages/404.astro and pages/it/404.astro pick the language:
+// Cloudflare shows the Italian one for wrong addresses under /it/, and the English one everywhere else.
+import Base from '../layouts/Base.astro';
+import LangSwitch from './LangSwitch.astro';
+import Icon from './Icon.astro';
+import { useText, localPath, rich, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useText(lang);
+const n = t.notFound;
+const home = localPath('/', lang);
+---
+
+<Base lang={lang} title={n.pageTitle} description={n.text} noindex>
+  <div class="lost">
+    <header class="lost__top">
+      <a class="lost__name" href={home}>{t.sidebar.name}</a>
+      <LangSwitch lang={lang} />
+    </header>
+    <main class="lost__main">
+      <h1 class="lost__title" set:html={rich(n.title)} />
+      <p class="lost__text">{n.text}</p>
+      <div class="lost__links">
+        <a class="lost__link" href={home}>
+          <Icon name="arrow-left" size={16} />
+          {n.home}
+        </a>
+        <a class="lost__link lost__link--light" href={`${home}#work`}>{n.work}</a>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px var(--side) 60px;
+  }
+  .lost__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lost__name {
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    transition: color 0.2s;
+  }
+  .lost__name:hover,
+  .lost__name:focus-visible {
+    color: var(--blue);
+  }
+  .lost__main {
+    margin: auto 0;
+    padding: 60px 0;
+  }
+  .lost__title {
+    max-width: 753px;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 44px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .lost__title :global(mark) {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .lost__text {
+    max-width: 560px;
+    text-wrap: balance;
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--ink-soft);
+  }
+  .lost__links {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lost__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.03em;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .lost__link--light {
+    background: #fff;
+    color: var(--ink);
+  }
+  .lost__link :global(svg) {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .lost__link:hover,
+  .lost__link:focus-visible {
+    background: var(--blue);
+    color: #fff;
+  }
+  .lost__link:hover :global(svg),
+  .lost__link:focus-visible :global(svg) {
+    transform: translateX(-3px);
+  }
+
+  @media (max-width: 1199.98px) {
+    .lost__title {
+      font-size: 32px;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .lost {
+      padding-top: 20px;
+    }
+    .lost__title {
+      font-size: 27px;
+    }
+    .lost__text {
+      font-size: 18px;
+    }
+  }
+</style>

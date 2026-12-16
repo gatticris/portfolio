@@ -13,7 +13,8 @@ export function useText(lang: Lang = defaultLang) {
 
 /** '/it/work/metrom' -> '/work/metrom': the page's address without the language part. */
 export function pagePath(pathname: string): string {
-  const parts = pathname.split('/');
+  // While the site is being built a page's own address ends in .html; visitors never see that part.
+  const parts = pathname.replace(/\.html$/, '').split('/');
   if (langCodes.includes(parts[1] as Lang) && parts[1] !== defaultLang) parts.splice(1, 1);
   return parts.join('/') || '/';
 }
