@@ -31,7 +31,7 @@ if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with 
 const title = d.title ?? project.title;
 const subtitle = d.subtitle ?? project.summary;
 const cover = d.cover ?? coverFor(id, lang);
-// Cristina's thought, under the subtitle: photo, name and the text in italics (written without the quote marks).
+// Cristina's thought, at the top of the right side: photo, name and the text in italics (written without the quote marks).
 const quote = d.quote?.trim().replace(/^["“”]+|["“”]+$/g, '');
 // Label that follows the mouse over the cover; a linked cover always has one.
 const coverCaption = d.coverCaption ?? (d.coverUrl ? (d.link?.label ?? c.openLink) : undefined);
@@ -111,6 +111,17 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
     <header class="cs-head">
       {
+        quote && (
+          <div class="thought">
+            <Image class="thought__photo" src={avatar} alt="" width={96} height={96} />
+            <div>
+              <p class="thought__name">{t.sidebar.name}</p>
+              <blockquote class="thought__text">{quote}</blockquote>
+            </div>
+          </div>
+        )
+      }
+      {
         d.notice && (
           <p class="cs-notice">
             <Icon name="info" size={20} />
@@ -121,17 +132,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       <p class="label">{c.label}</p>
       <h1 class="cs-head__title">{title}</h1>
       <p class="cs-head__subtitle">{subtitle}</p>
-      {
-        quote && (
-          <div class="thought">
-            <Image class="thought__photo" src={avatar} alt="" width={144} height={144} />
-            <div>
-              <p class="thought__name">{t.sidebar.name}</p>
-              <blockquote class="thought__text">{quote}</blockquote>
-            </div>
-          </div>
-        )
-      }
     </header>
 
     <main class="main">
@@ -419,34 +419,31 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   .cs-head .label {
     margin-bottom: 14px;
   }
-  /* Cristina's thought: round photo, name, and the text in italics */
+  /* Cristina's thought, at the very top: round photo, name, and the text in italics,
+     in the same colour as the story's text */
   .thought {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-top: 28px;
+    gap: 10px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--grey-warm);
   }
   .thought__photo {
     flex: none;
-    width: 56px;
-    height: 56px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
   }
   .thought__name {
-    font-size: 17px;
-    line-height: 1.2;
     font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
   }
   .thought__text {
-    margin: 4px 0 0;
-    font-size: 18px;
-    line-height: 1.3;
+    margin: 1px 0 0;
     font-style: italic;
-    letter-spacing: -0.02em;
-    color: var(--ink-soft);
   }
   .cs__cover {
     display: block;
