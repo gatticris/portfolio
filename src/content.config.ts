@@ -1,7 +1,7 @@
 // Case studies: one YAML file per project and language,
 // src/content/work/en/<id>.yaml and src/content/work/it/<id>.yaml.
 // <id> is the project's "id" in src/i18n/<lang>.json (yeelds, homeserve, ...).
-// The top part fills the page header: the quote as a design comment, title and subtitle above the cover, and the fixed left bar (logo, tags, about);
+// The top part fills the page header: title (with the quote as a comment pin that opens on click) and subtitle above the cover, and the fixed left bar (logo, tags, about);
 // "blocks" is the story on the right, one block after another, top to bottom.
 //
 // Text in blocks: a new line starts a new paragraph, "- " at the start of a line makes a
@@ -139,8 +139,6 @@ const work = defineCollection({
       // and it is left out of the real (published) site until this is set to false.
       draft: z.boolean().default(false),
       quote: z.string().optional(),
-      /** Colour for the quote's comment: the cover's main colour, or the brand colour (e.g. "#5bf676"). The comment shows a light tint of it. White if left out. */
-      pinColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
       logo: image().optional(),
       title: z.string().optional(),
       subtitle: z.string().optional(),
