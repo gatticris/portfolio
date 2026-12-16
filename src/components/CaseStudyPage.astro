@@ -420,7 +420,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: 14px;
   }
   /* Cristina's thought, at the very top: round photo, name, and the text in italics,
-     in the same colour as the story's text */
+     in the same colour as the story's text (the name is black) */
   .thought {
     display: flex;
     align-items: center;
@@ -440,6 +440,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   }
   .thought__name {
     font-weight: 600;
+    color: var(--ink);
   }
   .thought__text {
     margin: 1px 0 0;
