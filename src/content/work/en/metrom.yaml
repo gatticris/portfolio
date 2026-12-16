@@ -15,6 +15,7 @@ about: |
 cover: ../images/metrom/02.png
 coverAlt: "Metrom interface pieces: date picker, token selector and a “Campaign published” message"
 coverUrl: https://app.metrom.xyz/en?type=rewards
+coverCaption: Visit Metrom website
 
 blocks:
   - type: text

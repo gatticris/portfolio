@@ -1,0 +1,106 @@
+---
+// The label that follows the mouse over pictures, the same on every page.
+// On a picture's element, use one of:
+//   data-cursor="case"                    shows the label given here ("View case study") and the + icon
+//   data-caption="Text" data-caption-link shows that text and the + icon (pictures that are links)
+//   data-caption="Text"                   shows that text alone (pictures that are not links)
+import Icon from './Icon.astro';
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="cursor-pill" data-label={label} aria-hidden="true">
+  <span class="cursor-pill__label">{label}</span>
+  <span class="cursor-pill__icon"><Icon name="plus" size={18} /></span>
+</div>
+
+<script>
+  const pill = document.querySelector<HTMLElement>('.cursor-pill');
+  const text = pill?.querySelector<HTMLElement>('.cursor-pill__label');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (pill && text && finePointer) {
+    let x = 0,
+      y = 0,
+      px = 0,
+      py = 0,
+      raf = 0;
+    const tick = () => {
+      px += (x - px) * 0.25;
+      py += (y - py) * 0.25;
+      // Long labels stop at the right edge of the window instead of running off it.
+      const left = Math.min(px + 20, document.documentElement.clientWidth - pill.offsetWidth - 8);
+      pill.style.transform = `translate3d(${left}px, ${py - 24}px, 0)`;
+      raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    document.querySelectorAll<HTMLElement>('[data-cursor="case"], [data-caption]').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
+        pill.classList.toggle('is-plain', !el.dataset.cursor && !el.hasAttribute('data-caption-link'));
+        x = px = e.clientX;
+        y = py = e.clientY;
+        tick();
+        pill.classList.add('is-on');
+      });
+      el.addEventListener('pointermove', (e) => {
+        x = e.clientX;
+        y = e.clientY;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      el.addEventListener('pointerleave', () => pill.classList.remove('is-on'));
+    });
+  }
+</script>
+
+<style>
+  .cursor-pill {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 4px 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s,
+      scale 0.3s var(--ease-out);
+  }
+  .cursor-pill.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  .cursor-pill__label {
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 19px;
+    line-height: 1;
+    color: #000;
+    white-space: nowrap;
+  }
+  .cursor-pill__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #000;
+    color: #fff;
+  }
+  /* Pictures that are not links: text only */
+  .cursor-pill.is-plain {
+    padding-right: 12px;
+  }
+  .cursor-pill.is-plain .cursor-pill__icon {
+    display: none;
+  }
+</style>

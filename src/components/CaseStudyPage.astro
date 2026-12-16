@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import LangSwitch from './LangSwitch.astro';
 import Contact from './Contact.astro';
 import Icon from './Icon.astro';
+import CursorPill from './CursorPill.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
@@ -30,11 +31,12 @@ if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with 
 const title = d.title ?? project.title;
 const subtitle = d.subtitle ?? project.summary;
 const cover = d.cover ?? coverFor(id, lang);
-// Cristina's thought, shown as a design-comment pin on the cover (without the quote marks).
+// Cristina's thought, shown as a design comment above the title (without the quote marks).
 const quote = d.quote?.trim().replace(/^["“”]+|["“”]+$/g, '');
-// Its background is a light tint of the cover's colour behind it, so it belongs to the
-// picture but stands out from it, with dark text that stays easy to read.
+// Its background is a light tint of the cover's colour, with dark text that stays easy to read.
 const pinColor = d.pinColor ?? '#ffffff';
+// Label that follows the mouse over the cover; a linked cover always has one.
+const coverCaption = d.coverCaption ?? (d.coverUrl ? (d.link?.label ?? c.openLink) : undefined);
 const coverAlt = d.coverAlt ?? project.imageAlt;
 const home = localPath('/', lang);
 
@@ -118,37 +120,35 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           </p>
         )
       }
+      {
+        quote && (
+          <figure class="pin" style={`--pin-color:${pinColor}`}>
+            <span class="pin__avatar">
+              <Image src={avatar} alt="" width={64} height={64} />
+            </span>
+            <figcaption class="pin__bubble">
+              <span class="pin__name">{t.sidebar.name}</span>
+              <blockquote class="pin__text">
+                <p>{quote}</p>
+              </blockquote>
+            </figcaption>
+          </figure>
+        )
+      }
       <h1 class="cs-head__title">{title}</h1>
       <p class="cs-head__subtitle">{subtitle}</p>
     </header>
 
     <main class="main">
       <div class="main__stack">
-        <div class="hero">
-          <CoverTag
-            class="cs__cover"
-            data-caption={d.coverCaption}
-            data-caption-link={d.coverUrl ? '' : undefined}
-            {...(d.coverUrl ? { href: d.coverUrl, target: '_blank', rel: 'noopener' } : {})}
-          >
-            <Media src={cover} alt={coverAlt} sizes={imgSizes} eager />
-          </CoverTag>
-          {
-            quote && (
-              <figure class="pin" style={`--pin-color:${pinColor}`}>
-                <span class="pin__avatar">
-                  <Image src={avatar} alt="" width={64} height={64} />
-                </span>
-                <figcaption class="pin__bubble">
-                  <span class="pin__name">{t.sidebar.name}</span>
-                  <blockquote class="pin__text">
-                    <p>{quote}</p>
-                  </blockquote>
-                </figcaption>
-              </figure>
-            )
-          }
-        </div>
+        <CoverTag
+          class="cs__cover"
+          data-caption={coverCaption}
+          data-caption-link={d.coverUrl ? '' : undefined}
+          {...(d.coverUrl ? { href: d.coverUrl, target: '_blank', rel: 'noopener' } : {})}
+        >
+          <Media src={cover} alt={coverAlt} sizes={imgSizes} eager />
+        </CoverTag>
 
         <div class="story">
           <Blocks blocks={d.blocks} playLabel={t.sidebar.videoPlay} pauseLabel={t.sidebar.videoPause} />
@@ -162,7 +162,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
                   <h2>{c.nextProject}</h2>
                   <span class="section-head__count">{next.client}</span>
                 </div>
-                <div class="next__media">
+                <div class="next__media" data-cursor="case">
                   <Media src={coverFor(next.id, lang)} sizes={imgSizes} />
                 </div>
                 <p class="next__title">{next.title}</p>
@@ -178,6 +178,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       </div>
       <Contact lang={lang} />
     </main>
+    <CursorPill label={t.work.viewCaseStudy} />
     <Lightbox enlarge={c.enlarge} close={c.close} label={c.lightbox} />
   </div>
 
@@ -399,6 +400,8 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     position: relative;
     z-index: 1;
     background: var(--bg);
+    /* hides a hairline of the blue contact section, which sits behind */
+    box-shadow: 0 0 0 1px var(--bg);
     padding: 32px var(--side) 96px;
   }
   .cs-head::before,
@@ -412,21 +415,17 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     background: #e5e5e5;
     pointer-events: none;
   }
-  /* Cover with Cristina's thought pinned on it, like a design comment */
-  .hero {
-    position: relative;
+  .main__stack::before {
+    top: -1px;
   }
+  /* Cristina's thought above the title, like a design comment */
   .pin {
     --pin-bg: color-mix(in srgb, var(--pin-color, #fff) 8%, #fff);
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    z-index: 1;
     display: flex;
     align-items: flex-end;
     gap: 8px;
-    max-width: min(300px, calc(100% - 48px));
-    margin: 0;
+    max-width: 520px;
+    margin: 0 0 28px;
   }
   .pin__avatar {
     flex: none;
@@ -436,9 +435,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     border-radius: 50% 50% 50% 0;
     background: var(--pin-bg);
     outline: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transform-origin: bottom left;
-    animation: pin-pop 0.5s 0.7s var(--ease-out) both;
+    animation: pin-pop 0.5s 0.15s var(--ease-out) both;
   }
   .pin__avatar :global(img) {
     display: block;
@@ -453,9 +452,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     border-radius: 16px 16px 16px 4px;
     background: var(--pin-bg);
     outline: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     transform-origin: bottom left;
-    animation: pin-open 0.5s 0.95s var(--ease-out) both;
+    animation: pin-open 0.5s 0.3s var(--ease-out) both;
   }
   .pin__name {
     display: block;
@@ -655,11 +654,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       padding: 0 var(--side) 20px;
     }
     .pin {
-      position: relative;
-      top: auto;
-      right: auto;
-      max-width: min(320px, calc(100% - 24px));
-      margin: -22px 12px 0;
+      margin-bottom: 24px;
     }
     .bar__inner > .bar__head {
       order: 2;

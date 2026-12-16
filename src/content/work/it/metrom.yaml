@@ -15,6 +15,7 @@ about: |
 cover: ../../../assets/work/it/metrom.png
 coverAlt: "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
 coverUrl: https://app.metrom.xyz/en?type=rewards
+coverCaption: Visita il sito di Metrom
 
 blocks:
   - type: text
