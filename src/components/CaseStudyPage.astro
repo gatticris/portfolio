@@ -1,6 +1,6 @@
 ---
 // The shared layout of every case study page, in any language.
-// Left: a fixed bar with Back, the EN / IT switch, logo, title, tags and the "About" text.
+// Left: a fixed bar with Back, the EN / IT switch, logo, the "About" text and tags.
 // Right: cover image and the story. Everything comes from src/content/work/<lang>/<id>.md
 // (and, when left out there, from the homepage card in src/i18n/<lang>.json).
 import { Image } from 'astro:assets';
@@ -75,6 +75,19 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           }
         </div>
 
+        {d.notice && <p class="cs-notice"><mark set:html={rich(d.notice)} /></p>}
+
+        {
+          d.about && (
+            <section class="about">
+              <h2 class="label">{c.about.replace('{client}', project.client)}</h2>
+              {richParagraphs(d.about.trim()).map((p) => (
+                <p class="about__text" set:html={p} />
+              ))}
+            </section>
+          )
+        }
+
         {
           (d.tags.length > 0 || d.link) && (
             <ul class="tags">
@@ -94,20 +107,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
             </ul>
           )
         }
-
-
-        {
-          d.about && (
-            <section class="about">
-              <h2 class="label">{c.about.replace('{client}', project.client)}</h2>
-              {richParagraphs(d.about.trim()).map((p) => (
-                <p class="about__text" set:html={p} />
-              ))}
-            </section>
-          )
-        }
-
-        {d.notice && <p class="cs-notice"><mark set:html={rich(d.notice)} /></p>}
       </div>
     </aside>
 
@@ -267,7 +266,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    animation: rise 0.8s 0.08s var(--ease-out) both;
+    animation: rise 0.8s 0.16s var(--ease-out) both;
   }
   .tag {
     display: inline-flex;
@@ -307,7 +306,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   .about {
     margin-top: 36px;
-    animation: rise 0.8s 0.16s var(--ease-out) both;
+    animation: rise 0.8s 0.08s var(--ease-out) both;
   }
   /* Small [BRACKETED] label, same as the ones in the story */
   .label {
@@ -348,14 +347,14 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: -2px;
     animation: rise 0.8s var(--ease-out) both;
   }
-  /* Notice at the end of the left bar (e.g. Metrom): the same blue highlight as "Available for work" */
+  /* Notice under the logo (e.g. Metrom): the same blue highlight as "Available for work" */
   .cs-notice {
     margin-top: 28px;
     font-size: 14px;
     line-height: 18px; /* the highlight's own height, so the lines join up */
     letter-spacing: -0.02em;
     text-wrap: balance; /* no single word left alone on the last line */
-    animation: rise 0.8s 0.24s var(--ease-out) both;
+    animation: rise 0.8s 0.04s var(--ease-out) both;
   }
   .cs-head__title {
     max-width: 18em;
@@ -562,7 +561,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   /* Phone: the bar becomes the top of the page, followed by the story */
   @media (max-width: 809.98px) {
-    /* Order on a phone: Back + language, logo, title, project facts, then cover and story */
+    /* Order on a phone: Back + language, logo, notice, title, About, project facts, then cover and story */
     .page {
       display: flex;
       flex-direction: column;
@@ -600,6 +599,10 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     .bar__inner > .bar__head {
       order: 2;
       margin-top: 36px;
+    }
+    .bar__inner > .cs-notice {
+      order: 2;
+      margin-top: 20px;
     }
     .bar__logo {
       height: 24px;
