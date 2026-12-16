@@ -11,11 +11,8 @@ interface Props {
   /** Spoken names of the play button on a video with sound. */
   playLabel: string;
   pauseLabel: string;
-  /** Hover labels of sliding strips and scrolling pictures without a caption of their own. */
-  dragLabel: string;
-  scrollLabel: string;
 }
-const { blocks, playLabel, pauseLabel, dragLabel, scrollLabel } = Astro.props;
+const { blocks, playLabel, pauseLabel } = Astro.props;
 const full = '(min-width: 1200px) 952px, (min-width: 810px) 75vw, 100vw';
 let accordionId = 0;
 ---
@@ -110,7 +107,7 @@ let accordionId = 0;
 
         case 'ticker':
           return (
-            <div class="b-ticker" style={`--h:${b.height}px`} data-caption={b.caption ?? dragLabel}>
+            <div class="b-ticker" style={`--h:${b.height}px`} data-caption={b.caption}>
               <div class="b-ticker__track">
                 {[0, 1].map((copy) => (
                   <div class="b-ticker__set" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -125,7 +122,7 @@ let accordionId = 0;
 
         case 'scrollbox':
           return (
-            <div class="b-scrollbox" data-caption={b.caption ?? scrollLabel} tabindex="0" aria-label={b.alt}>
+            <div class="b-scrollbox" data-caption={b.caption} tabindex="0" aria-label={b.alt}>
               <Picture src={b.src} alt={b.alt} formats={['avif', 'webp']} widths={[b.src.width]} sizes={`${b.src.width}px`} loading="lazy" />
             </div>
           );
@@ -141,7 +138,6 @@ let accordionId = 0;
                       style={c.imageHeight ? `height:${c.imageHeight}px` : undefined}
                       data-no-zoom={c.zoom && !c.imageScroll ? undefined : ''}
                       tabindex={c.imageScroll ? '0' : undefined}
-                      data-caption={c.imageScroll ? scrollLabel : undefined}
                     >
                       <Media src={c.image} alt={c.imageAlt} sizes="(min-width: 810px) 450px, 100vw" />
                     </div>

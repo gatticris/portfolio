@@ -39,8 +39,6 @@ const { enlarge, close, label } = Astro.props;
         el.removeAttribute('style');
         el.removeAttribute('tabindex');
         el.removeAttribute('role');
-        el.removeAttribute('data-cursor');
-        el.removeAttribute('data-caption');
         [...el.attributes].forEach((a) => a.name.startsWith('data-astro') && el.removeAttribute(a.name));
       });
       const big = copy.matches('img') ? (copy as HTMLImageElement) : copy.querySelector('img');
@@ -62,9 +60,6 @@ const { enlarge, close, label } = Astro.props;
 
     pictures.forEach((img) => {
       img.classList.add('is-zoomable');
-      // Same hover label as the linked pictures; a picture with a caption keeps its own text.
-      img.dataset.cursor = 'enlarge';
-      if (!img.closest('[data-caption]')) img.dataset.caption = enlarge;
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-label', img.alt ? `${enlarge}: ${img.alt}` : enlarge);
@@ -86,7 +81,7 @@ const { enlarge, close, label } = Astro.props;
 
 <style>
   :global(.is-zoomable) {
-    cursor: pointer;
+    cursor: zoom-in;
     transition: transform 0.9s var(--ease-out);
   }
   /* Grows a little under the mouse, like the linked pictures */

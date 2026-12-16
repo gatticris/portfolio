@@ -3,7 +3,6 @@
 // On a picture's element, use one of:
 //   data-cursor="case"                    shows the label given here ("View case study") and the + icon
 //   data-caption="Text" data-caption-link shows that text and the external arrow (links to another website)
-//   data-cursor="enlarge" data-caption    set by Lightbox.astro on pictures you can enlarge: text and the + icon
 //   data-caption="Text"                   shows that text alone (pictures that are not links)
 import Icon from './Icon.astro';
 interface Props {
@@ -36,7 +35,6 @@ const { label } = Astro.props;
       pill.style.transform = `translate3d(${left}px, ${py - 24}px, 0)`;
       raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
-    // Listens on the whole page, so it also works on pictures marked later by a script (Lightbox.astro).
     let current: HTMLElement | null = null;
     const hide = () => {
       current = null;
@@ -48,8 +46,7 @@ const { label } = Astro.props;
       if (el === current) return;
       const wasOn = current !== null;
       current = el;
-      // A picture without its own text uses the caption around it, then the default label.
-      text.textContent = el.closest<HTMLElement>('[data-caption]')?.dataset.caption ?? pill.dataset.label ?? '';
+      text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
       const external = el.hasAttribute('data-caption-link');
       pill.classList.toggle('is-external', external);
       pill.classList.toggle('is-plain', !el.dataset.cursor && !external);
