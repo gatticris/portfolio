@@ -108,7 +108,7 @@ let accordionId = 0;
 
         case 'ticker':
           return (
-            <div class="b-ticker" style={`--h:${b.height}px`} data-caption={b.caption}>
+            <div class:list={['b-ticker', b.outline && 'b-ticker--outline']} style={`--h:${b.height}px`} data-caption={b.caption}>
               <div class="b-ticker__track">
                 {[0, 1].map((copy) => (
                   <div class="b-ticker__set" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -784,6 +784,12 @@ let accordionId = 0;
     width: auto;
     height: var(--h);
     border-radius: 16px;
+  }
+  /* A thin light line around each picture, a touch darker than .b-media--outline:
+     the wireframes have grey areas close to the page's own grey */
+  .b-ticker--outline :global(.media) {
+    outline: 1px solid #cdcdcd;
+    outline-offset: -1px;
   }
   @keyframes ticker {
     to {

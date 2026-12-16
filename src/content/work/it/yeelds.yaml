@@ -107,6 +107,7 @@ blocks:
       I wireframe ==ci hanno dato un’idea generale della struttura della piattaforma e delle schermate principali.== Dato che lavoravamo con tempi di lancio stretti, non abbiamo dettagliato ogni schermata e ==siamo passati piuttosto rapidamente alla UI in alta fedeltà.==
   - type: ticker
     height: 340
+    outline: true
     items:
       - { src: ../../../../case-studies/yeelds/10-wireframe-single-yield.png, alt: Wireframe di Yeelds della pagina di un singolo rendimento }
       - { src: ../../../../case-studies/yeelds/11-wireframe-all-yields.png, alt: Wireframe di Yeelds dell’elenco di tutti i rendimenti }

@@ -107,6 +107,7 @@ blocks:
       The wireframes ==gave us a general idea of the platform's structure and main screens.== Since we were working towards a tight launch timeline, we didn't spend time detailing every screen and ==moved fairly quickly into high-fidelity UI design.==
   - type: ticker
     height: 340
+    outline: true
     items:
       - { src: ../../../../case-studies/yeelds/10-wireframe-single-yield.png, alt: Yeelds wireframe of a single yield page }
       - { src: ../../../../case-studies/yeelds/11-wireframe-all-yields.png, alt: Yeelds wireframe of the list of all yields }

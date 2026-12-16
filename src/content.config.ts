@@ -63,6 +63,8 @@ const work = defineCollection({
       // A strip of pictures that slowly slides sideways.
       z.object({
         type: z.literal('ticker'),
+        /** true: a thin light grey line around each picture. */
+        outline: z.boolean().default(false),
         height: z.number().default(420),
         caption: z.string().optional(),
         items: z.array(media),
