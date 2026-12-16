@@ -29,6 +29,7 @@ const summaryWords = summary.split(' ');
   <Media
     class="card__media"
     data-cursor={comingSoon ? undefined : 'case'}
+    data-caption={comingSoon ? comingSoonLabel : undefined}
     {...(href ? { href, tabindex: -1, 'aria-hidden': 'true' } : {})}
   >
     <Picture
