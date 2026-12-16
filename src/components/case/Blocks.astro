@@ -5,6 +5,7 @@ import Media from './Media.astro';
 import Icon from '../Icon.astro';
 import { rich, richBlocks, richParagraphs } from '../../i18n';
 import type { CaseStudy } from '../../lib/work';
+import { videoFor } from '../../lib/video';
 
 interface Props {
   blocks: CaseStudy['data']['blocks'];
@@ -221,7 +222,7 @@ let accordionId = 0;
             <div class="b-accordion" data-accordion>
               <div class="b-accordion__list">
                 {b.items.map((it, i) => (
-                  <details name={name} open={i === 0} data-video={it.video}>
+                  <details name={name} open={i === 0} data-video={videoFor(it.video).src}>
                     <summary>
                       <span>{it.title}</span>
                       <span class="b-accordion__icon" aria-hidden="true">
@@ -236,7 +237,7 @@ let accordionId = 0;
               </div>
               <div class="b-phone b-phone--solo">
                 <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
-                <video class="b-phone__screen" src={b.items[0].video} autoplay muted loop playsinline preload="metadata" />
+                <video class="b-phone__screen" src={videoFor(b.items[0].video).src} autoplay muted loop playsinline preload="metadata" />
               </div>
             </div>
           );
@@ -254,7 +255,7 @@ let accordionId = 0;
               <Media src={b.src} alt={b.alt} sizes={full} />
               <div class="b-phone">
                 <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif', 'webp']} widths={[600]} sizes="260px" />
-                <video class="b-phone__screen" src={b.video} poster={b.video.replace(/\.mp4$/, '.jpg')} autoplay muted loop playsinline preload="metadata" />
+                <video class="b-phone__screen" {...videoFor(b.video)} autoplay muted loop playsinline preload="metadata" />
               </div>
             </Tag>
           );

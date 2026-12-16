@@ -1,6 +1,6 @@
 # Yeelds case study (English). Text and pictures from the gattic.work overlay.
 quote: '"Good opportunities should be easier to find."'
-logo: ../images/yeelds/logo.svg
+logo: ../../../../case-studies/yeelds/logo.svg
 title: Discover better yields. Understand the risks.
 subtitle: Turning a DeFi concept into a brand and product experience, from the ground up.
 tags:
@@ -11,7 +11,7 @@ link: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportuniti
 about: |
   Yeelds is an early-stage DeFi platform designed to help users discover, compare and better understand yield opportunities across decentralized finance protocols.
   The project aims to bring clarity to a complex ecosystem, making it easier to explore potential returns while understanding the risks behind them.
-cover: ../images/yeelds/02.jpg
+cover: ../../../../case-studies/yeelds/01-cover.jpg
 coverAlt: The Yeelds web app in a browser window, showing a Morpho yield with its risk signals and opportunity review
 coverUrl: https://yeelds-monorepo.vercel.app/en/opportunities
 
@@ -24,7 +24,7 @@ blocks:
   - type: chips
     items: [{ text: Brand Identity }, { text: MVP Design }, { text: UX/UI Design }, { text: Prototype }]
   - type: media
-    src: ../images/yeelds/03.jpg
+    src: ../../../../case-studies/yeelds/02-brand-board.jpg
     alt: Yeelds brand identity board with the rabbit logo, pink and orange colours, merchandise and the Clash Display and Satoshi typefaces
 
   - type: text
@@ -39,7 +39,7 @@ blocks:
         text: |
           A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
           The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
-        image: ../images/yeelds/04.png
+        image: ../../../../case-studies/yeelds/03-sketches-rabbit.png
         imageAlt: Pencil sketches of the rabbit scout logo
         imagePosition: bottom
       - label: Concept n.2
@@ -47,7 +47,7 @@ blocks:
         text: |
           A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
           The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
-        image: ../images/yeelds/05.png
+        image: ../../../../case-studies/yeelds/04-sketches-planet.png
         imageAlt: Pencil sketches of the planet explorer logo
         imagePosition: bottom
   - type: text
@@ -62,11 +62,11 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../images/yeelds/06.png, alt: "Yeelds T-shirt with the rabbit logo and the line “Rabbit scout. Scout the best.”" }
-      - { src: ../images/yeelds/07.png, alt: A Yeelds social media post designed with the rabbit }
-      - { src: ../images/yeelds/08.png, alt: "Yeelds social graphic with the rabbit mascot: “Curious like the Yeelds rabbit?”" }
-      - { src: ../images/yeelds/09.png, alt: "The rejected planet idea on a T-shirt: “Good things orbit here.”" }
-      - { src: ../images/yeelds/10.png, alt: The rejected planet idea as stickers and type }
+      - { src: ../../../../case-studies/yeelds/05-rabbit-tshirt.png, alt: "Yeelds T-shirt with the rabbit logo and the line “Rabbit scout. Scout the best.”" }
+      - { src: ../../../../case-studies/yeelds/06-rabbit-social-post.png, alt: A Yeelds social media post designed with the rabbit }
+      - { src: ../../../../case-studies/yeelds/07-rabbit-curious.png, alt: "Yeelds social graphic with the rabbit mascot: “Curious like the Yeelds rabbit?”" }
+      - { src: ../../../../case-studies/yeelds/08-planet-tshirt.png, alt: "The rejected planet idea on a T-shirt: “Good things orbit here.”" }
+      - { src: ../../../../case-studies/yeelds/09-planet-stickers.png, alt: The rejected planet idea as stickers and type }
 
   - type: text
     label: UX & wireframes
@@ -108,9 +108,9 @@ blocks:
   - type: ticker
     height: 340
     items:
-      - { src: ../images/yeelds/11.png, alt: Yeelds wireframe of a single yield page }
-      - { src: ../images/yeelds/12.png, alt: Yeelds wireframe of the list of all yields }
-      - { src: ../images/yeelds/13.png, alt: Yeelds wireframe of a yield page with filters }
+      - { src: ../../../../case-studies/yeelds/10-wireframe-single-yield.png, alt: Yeelds wireframe of a single yield page }
+      - { src: ../../../../case-studies/yeelds/11-wireframe-all-yields.png, alt: Yeelds wireframe of the list of all yields }
+      - { src: ../../../../case-studies/yeelds/12-wireframe-filters.png, alt: Yeelds wireframe of a yield page with filters }
 
   - type: text
     label: UI design
@@ -118,9 +118,9 @@ blocks:
     button: { label: Check MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
     text: |
       Once the main structure was clear, ==I designed the screens and put together an interactive prototype.== We tested it internally with the team, going through a few rounds of feedback and making adjustments before moving forward with the MVP.
-  - { type: media, src: ../images/yeelds/14.jpg, alt: Yeelds yield discovery dashboard on desktop and phone }
-  - { type: media, src: ../images/yeelds/15.jpg, alt: "Yeelds “Opportunities” table with protocols, APY and risk grades" }
-  - { type: media, src: ../images/yeelds/16.jpg, alt: All yields shown as cards }
-  - { type: media, src: ../images/yeelds/17.jpg, alt: A Morpho yield page on desktop and on a phone }
-  - { type: media, src: ../images/yeelds/18.jpg, alt: Risk profile breakdown of a yield }
-  - { type: media, src: ../images/yeelds/19.jpg, alt: A private deal page with its terms }
+  - { type: media, src: ../../../../case-studies/yeelds/13-dashboard.jpg, alt: Yeelds yield discovery dashboard on desktop and phone }
+  - { type: media, src: ../../../../case-studies/yeelds/14-opportunities-table.jpg, alt: "Yeelds “Opportunities” table with protocols, APY and risk grades" }
+  - { type: media, src: ../../../../case-studies/yeelds/15-yields-as-cards.jpg, alt: All yields shown as cards }
+  - { type: media, src: ../../../../case-studies/yeelds/16-morpho-yield-page.jpg, alt: A Morpho yield page on desktop and on a phone }
+  - { type: media, src: ../../../../case-studies/yeelds/17-risk-profile.jpg, alt: Risk profile breakdown of a yield }
+  - { type: media, src: ../../../../case-studies/yeelds/18-private-deal.jpg, alt: A private deal page with its terms }

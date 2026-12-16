@@ -1,6 +1,6 @@
 # Case study Metrom (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“Metrom era cresciuto, ma l’esperienza doveva stare al passo.”'
-logo: ../images/metrom/logo.svg
+logo: ../../../../case-studies/metrom/logo.svg
 title: "Dal design system al campaign builder: creare campagne web3 in modo più semplice."
 subtitle: Ripensare l’esperienza principale di Metrom mentre il prodotto continuava a crescere.
 tags:
@@ -11,7 +11,7 @@ notice: "Aggiornamento: questo prodotto non è più online dopo la chiusura dell
 about: |
   Metrom è una piattaforma Web3 che aiuta i protocolli a creare e gestire campagne di incentivi su più ecosistemi blockchain.
   Gli utenti possono guadagnare ricompense fornendo liquidità, mettendo in staking i propri asset o interagendo con applicazioni decentralizzate.
-cover: ../../../assets/work/it/metrom.png
+cover: ../../../../case-studies/metrom/homepage-cover-it.png
 coverAlt: "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
 coverUrl: https://app.metrom.xyz/en?type=rewards
 coverCaption: Visita il sito di Metrom
@@ -23,7 +23,7 @@ blocks:
   - type: chips
     items: [{ text: Design system }, { text: UX/UI design }, { text: Prototipazione }, { text: Test interni }]
   - type: media
-    src: ../images/metrom/03.png
+    src: ../../../../case-studies/metrom/02-who-it-is-for.png
     alt: "A chi si rivolge Metrom: chi crea campagne e chi fornisce liquidità"
   - type: text
     label: Il mio ruolo
@@ -37,18 +37,18 @@ blocks:
       Con l’evoluzione del prodotto erano state aggiunte nuove funzionalità, ma l’esperienza non era mai stata riorganizzata di conseguenza. Ho ripercorso il flusso passo dopo passo per ==capire dove la struttura diventava un ostacolo.==
   - type: cards
     items:
-      - image: ../images/metrom/04.jpg
+      - image: ../../../../case-studies/metrom/03-old-campaign-form.jpg
         imageAlt: Il vecchio modulo della campagna, con i campi DEX, pool, data di inizio e data di fine
         imageHeight: 250
         imageScroll: true
         title: La struttura non aveva tenuto il passo
         text: Le nuove funzionalità erano state aggiunte nel tempo, ma il flusso complessivo non era mai stato riorganizzato
-      - image: ../images/metrom/05.png
+      - image: ../../../../case-studies/metrom/04-chain-selector.png
         imageAlt: Un selettore di blockchain impostato su Base, con i tipi di campagna elencati sotto
         imageHeight: 250
         title: Funzioni importanti facili da non vedere
         text: Alcune opzioni comparivano solo in determinate condizioni, ed erano quindi più difficili da scoprire
-      - image: ../images/metrom/06.png
+      - image: ../../../../case-studies/metrom/05-date-picker.png
         imageAlt: Un selettore di data e ora per la durata della campagna
         imageHeight: 250
         title: Gli stati non erano sempre chiari
@@ -61,7 +61,7 @@ blocks:
       Chiariti i problemi principali, ho iniziato a esplorare modi diversi di strutturare il Campaign Builder.
       ==Ho sviluppato le idee insieme al team, trasformandole in prototipi e perfezionando il flusso strada facendo.==
   - type: media
-    src: ../images/metrom/07.png
+    src: ../../../../case-studies/metrom/06-remote-workshop.png
     alt: Un workshop da remoto sul nuovo campaign builder, con note su una lavagna condivisa
   - type: text
     text: Mentre il nuovo flusso prendeva forma, ho trasformato gli elementi ricorrenti in componenti riutilizzabili e, in parallelo, ==ho creato il primo design system di Metrom.==
@@ -75,11 +75,11 @@ blocks:
       - ==Funzioni visibili quando servono==: le opzioni sono sempre disponibili senza appesantire il flusso;
       - ==Anteprima dal vivo==: ora gli utenti vedono la campagna prendere forma mentre la costruiscono.
   - type: media
-    video: /work/metrom/08.mp4
+    video: metrom/07-creating-a-campaign.mp4
     controls: true
     alt: Creazione di una campagna con il nuovo campaign builder
-  - { type: media, src: ../images/metrom/09.png, alt: Il campaign builder riprogettato }
-  - { type: media, src: ../images/metrom/10.png, alt: Un altro passaggio del campaign builder riprogettato }
-  - { type: media, src: ../images/metrom/11.png, alt: Impostare le ricompense nel campaign builder, con l’anteprima dal vivo }
-  - { type: media, src: ../images/metrom/12.png, alt: Scegliere l’intervallo di prezzo nel campaign builder }
-  - { type: media, src: ../images/metrom/13.png, alt: Collegare un wallet per lanciare la campagna }
+  - { type: media, src: ../../../../case-studies/metrom/08-new-campaign-builder.png, alt: Il campaign builder riprogettato }
+  - { type: media, src: ../../../../case-studies/metrom/09-campaign-builder-step.png, alt: Un altro passaggio del campaign builder riprogettato }
+  - { type: media, src: ../../../../case-studies/metrom/10-setting-rewards.png, alt: Impostare le ricompense nel campaign builder, con l’anteprima dal vivo }
+  - { type: media, src: ../../../../case-studies/metrom/11-price-range.png, alt: Scegliere l’intervallo di prezzo nel campaign builder }
+  - { type: media, src: ../../../../case-studies/metrom/12-connect-wallet.png, alt: Collegare un wallet per lanciare la campagna }

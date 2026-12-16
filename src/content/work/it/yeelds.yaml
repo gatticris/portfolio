@@ -1,6 +1,6 @@
 # Case study Yeelds (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“Le buone opportunità dovrebbero essere più facili da trovare.”'
-logo: ../images/yeelds/logo.svg
+logo: ../../../../case-studies/yeelds/logo.svg
 title: Scopri i rendimenti migliori. Valuta i rischi.
 subtitle: Trasformare un concept DeFi in un brand e in un’esperienza di prodotto, partendo da zero.
 tags:
@@ -11,7 +11,7 @@ link: { label: Vedi l’MVP, url: https://yeelds-monorepo.vercel.app/en/opportun
 about: |
   Yeelds è una piattaforma DeFi in fase iniziale, pensata per aiutare gli utenti a scoprire, confrontare e capire meglio le opportunità di rendimento offerte dai protocolli di finanza decentralizzata.
   L’obiettivo del progetto è portare chiarezza in un ecosistema complesso, rendendo più semplice esplorare i possibili guadagni senza perdere di vista i rischi che comportano.
-cover: ../images/yeelds/02.jpg
+cover: ../../../../case-studies/yeelds/01-cover.jpg
 coverAlt: L’app web di Yeelds in una finestra del browser, con un rendimento Morpho, i suoi segnali di rischio e la valutazione dell’opportunità
 coverUrl: https://yeelds-monorepo.vercel.app/en/opportunities
 
@@ -24,7 +24,7 @@ blocks:
   - type: chips
     items: [{ text: Brand identity }, { text: Design dell’MVP }, { text: UX/UI design }, { text: Prototipo }]
   - type: media
-    src: ../images/yeelds/03.jpg
+    src: ../../../../case-studies/yeelds/02-brand-board.jpg
     alt: Tavola dell’identità visiva di Yeelds con il logo del coniglio, i colori rosa e arancione, il merchandising e i caratteri Clash Display e Satoshi
 
   - type: text
@@ -39,7 +39,7 @@ blocks:
         text: |
           Un concept costruito attorno alla scoperta dell’universo DeFi e delle migliori opportunità di rendimento tra i diversi protocolli.
           Gli occhi in evidenza trasformavano il pianeta in un cercatore di opportunità, sempre a caccia di nuove scoperte.
-        image: ../images/yeelds/04.png
+        image: ../../../../case-studies/yeelds/03-sketches-rabbit.png
         imageAlt: Schizzi a matita del logo del coniglio esploratore
         imagePosition: bottom
       - label: Concept n.2
@@ -47,7 +47,7 @@ blocks:
         text: |
           Un concept costruito attorno alla scoperta dell’universo DeFi e delle migliori opportunità di rendimento tra i diversi protocolli.
           Gli occhi in evidenza trasformavano il pianeta in un cercatore di opportunità, sempre a caccia di nuove scoperte.
-        image: ../images/yeelds/05.png
+        image: ../../../../case-studies/yeelds/04-sketches-planet.png
         imageAlt: Schizzi a matita del logo del pianeta esploratore
         imagePosition: bottom
   - type: text
@@ -62,11 +62,11 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../images/yeelds/06.png, alt: "Maglietta di Yeelds con il logo del coniglio e la scritta “Rabbit scout. Scout the best.”" }
-      - { src: ../images/yeelds/07.png, alt: Un post social di Yeelds realizzato con il coniglio }
-      - { src: ../images/yeelds/08.png, alt: "Grafica social di Yeelds con la mascotte del coniglio: “Curious like the Yeelds rabbit?” (Curioso come il coniglio di Yeelds?)" }
-      - { src: ../images/yeelds/09.png, alt: "L’idea scartata del pianeta su una maglietta: “Good things orbit here.”" }
-      - { src: ../images/yeelds/10.png, alt: L’idea scartata del pianeta su adesivi e caratteri }
+      - { src: ../../../../case-studies/yeelds/05-rabbit-tshirt.png, alt: "Maglietta di Yeelds con il logo del coniglio e la scritta “Rabbit scout. Scout the best.”" }
+      - { src: ../../../../case-studies/yeelds/06-rabbit-social-post.png, alt: Un post social di Yeelds realizzato con il coniglio }
+      - { src: ../../../../case-studies/yeelds/07-rabbit-curious.png, alt: "Grafica social di Yeelds con la mascotte del coniglio: “Curious like the Yeelds rabbit?” (Curioso come il coniglio di Yeelds?)" }
+      - { src: ../../../../case-studies/yeelds/08-planet-tshirt.png, alt: "L’idea scartata del pianeta su una maglietta: “Good things orbit here.”" }
+      - { src: ../../../../case-studies/yeelds/09-planet-stickers.png, alt: L’idea scartata del pianeta su adesivi e caratteri }
 
   - type: text
     label: UX e wireframe
@@ -108,9 +108,9 @@ blocks:
   - type: ticker
     height: 340
     items:
-      - { src: ../images/yeelds/11.png, alt: Wireframe di Yeelds della pagina di un singolo rendimento }
-      - { src: ../images/yeelds/12.png, alt: Wireframe di Yeelds dell’elenco di tutti i rendimenti }
-      - { src: ../images/yeelds/13.png, alt: Wireframe di Yeelds di una pagina di rendimento con filtri }
+      - { src: ../../../../case-studies/yeelds/10-wireframe-single-yield.png, alt: Wireframe di Yeelds della pagina di un singolo rendimento }
+      - { src: ../../../../case-studies/yeelds/11-wireframe-all-yields.png, alt: Wireframe di Yeelds dell’elenco di tutti i rendimenti }
+      - { src: ../../../../case-studies/yeelds/12-wireframe-filters.png, alt: Wireframe di Yeelds di una pagina di rendimento con filtri }
 
   - type: text
     label: UI design
@@ -118,9 +118,9 @@ blocks:
     button: { label: Vedi l’MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
     text: |
       Una volta chiara la struttura principale, ==ho progettato le schermate e realizzato un prototipo interattivo.== Lo abbiamo testato internamente con il team, con alcuni giri di feedback e modifiche prima di passare all’MVP.
-  - { type: media, src: ../images/yeelds/14.jpg, alt: La dashboard di scoperta dei rendimenti di Yeelds su desktop e telefono }
-  - { type: media, src: ../images/yeelds/15.jpg, alt: "La tabella “Opportunities” di Yeelds con protocolli, APY e livelli di rischio" }
-  - { type: media, src: ../images/yeelds/16.jpg, alt: Tutti i rendimenti mostrati come schede }
-  - { type: media, src: ../images/yeelds/17.jpg, alt: La pagina di un rendimento Morpho su desktop e su telefono }
-  - { type: media, src: ../images/yeelds/18.jpg, alt: Analisi del profilo di rischio di un rendimento }
-  - { type: media, src: ../images/yeelds/19.jpg, alt: La pagina di un accordo privato con le sue condizioni }
+  - { type: media, src: ../../../../case-studies/yeelds/13-dashboard.jpg, alt: La dashboard di scoperta dei rendimenti di Yeelds su desktop e telefono }
+  - { type: media, src: ../../../../case-studies/yeelds/14-opportunities-table.jpg, alt: "La tabella “Opportunities” di Yeelds con protocolli, APY e livelli di rischio" }
+  - { type: media, src: ../../../../case-studies/yeelds/15-yields-as-cards.jpg, alt: Tutti i rendimenti mostrati come schede }
+  - { type: media, src: ../../../../case-studies/yeelds/16-morpho-yield-page.jpg, alt: La pagina di un rendimento Morpho su desktop e su telefono }
+  - { type: media, src: ../../../../case-studies/yeelds/17-risk-profile.jpg, alt: Analisi del profilo di rischio di un rendimento }
+  - { type: media, src: ../../../../case-studies/yeelds/18-private-deal.jpg, alt: La pagina di un accordo privato con le sue condizioni }

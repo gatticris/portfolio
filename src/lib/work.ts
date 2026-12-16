@@ -4,17 +4,17 @@ import type { ImageMetadata } from 'astro';
 import { langCodes, localPath, type Lang } from '../i18n';
 
 // Cover images, matched to projects by their "id" in the text file.
-// English covers are in src/assets/work/; other languages put their own in a subfolder
-// (src/assets/work/it/metiq.png). A language without its own cover uses the English one.
-const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/work/**/*.{png,jpg,jpeg,webp}', {
+// Each project's folder has the English cover, homepage-cover.png, and one per other language,
+// homepage-cover-it.png. A language without its own cover uses the English one.
+const covers = import.meta.glob<{ default: ImageMetadata }>('/case-studies/*/homepage-cover*.{png,jpg,jpeg,webp}', {
   eager: true,
 });
-const findCover = (folder: string, id: string) =>
-  Object.entries(covers).find(([path]) => new RegExp(`^${folder}/${id}\\.[a-z]+$`).test(path))?.[1].default;
+const findCover = (id: string, name: string) =>
+  Object.entries(covers).find(([path]) => new RegExp(`^/case-studies/${id}/${name}\\.[a-z]+$`).test(path))?.[1].default;
 
 export function coverFor(id: string, lang: Lang): ImageMetadata {
-  const cover = findCover(`../assets/work/${lang}`, id) ?? findCover('../assets/work', id);
-  if (!cover) throw new Error(`No cover image found for project "${id}" in src/assets/work/`);
+  const cover = findCover(id, `homepage-cover-${lang}`) ?? findCover(id, 'homepage-cover');
+  if (!cover) throw new Error(`No homepage-cover image found in case-studies/${id}/`);
   return cover;
 }
 

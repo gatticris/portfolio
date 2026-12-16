@@ -1,6 +1,6 @@
 # Case study Ostrom (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“La sfida era progettare una funzione completamente nuova che sembrasse nata insieme a un prodotto già molto consolidato.”'
-logo: ../images/ostrom/logo.svg
+logo: ../../../../case-studies/ostrom/logo.svg
 title: E se la tua auto elettrica potesse guadagnare mentre si ricarica?
 subtitle: Portare NeoGrid® nell’app di Ostrom, per ricaricare l’auto elettrica quando l’energia costa meno e guadagnare con lo scambio di energia.
 credit: { label: Progetto in agenzia con Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
@@ -10,7 +10,7 @@ tags:
   - { label: Durata, value: 2 mesi }
 link: { label: Vedi il progetto online, url: https://www.ostrom.de/en }
 about: Ostrom è un fornitore tedesco di energia verde che crea modi più intelligenti per usare, gestire e partecipare al sistema energetico.
-cover: ../../../assets/work/it/ostrom.png
+cover: ../../../../case-studies/ostrom/homepage-cover-it.png
 coverAlt: La schermata di blocco di un telefono con la notifica del riepilogo settimanale di Ostrom NeoGrid, accanto a un’auto elettrica
 coverUrl: https://www.ostrom.de/en/neogrid-ai
 coverCaption: Visita la pagina di Ostrom NeoGrid®
@@ -22,7 +22,7 @@ blocks:
       NeoGrid è la funzione di ricarica intelligente di Ostrom, pensata per rendere la ricarica delle auto elettriche più flessibile e più attenta alla rete elettrica. Spostando automaticamente la ricarica negli orari migliori, l’idea era ==aiutare a bilanciare la domanda di energia, offrendo ai proprietari di auto elettriche un incentivo economico a partecipare.==
       Ostrom aveva già definito il concept e la tecnologia. La sfida era trasformare quel sistema complesso in un’esperienza di prodotto chiara, che si inserisse in modo naturale nell’app esistente.
   - type: media
-    src: ../images/ostrom/03.png
+    src: ../../../../case-studies/ostrom/02-neogrid-web-page.png
     alt: "La pagina web di NeoGrid di Ostrom: “Lower your electricity costs – with NeoGrid® AI” (Riduci i costi dell’elettricità con NeoGrid® AI)"
   - type: text
     text: NeoGrid è stata pensata per rendere la ricarica intelligente più vantaggiosa per chi guida un’auto elettrica, sia con costi di ricarica più bassi sia con la possibilità di guadagnare partecipando.
@@ -52,7 +52,7 @@ blocks:
       Ho costruito il flusso insieme a prodotto e sviluppo, esplorando modi diversi di strutturare l’esperienza e rendere chiaro ogni passaggio.
       Abbiamo anche valutato ==come il flusso potesse basarsi su schemi e strutture già presenti nell’app di Ostrom,== con workshop per mantenere l’esperienza fluida e coerente in tutto il prodotto.
   - type: media
-    src: ../images/ostrom/04.png
+    src: ../../../../case-studies/ostrom/03-user-flow.png
     alt: Il flusso utente di NeoGrid, passo dopo passo
   - type: text
     text: Da lì ho definito l’esperienza in Figma usando il design system esistente di Ostrom, creando una ==bozza in alta fedeltà che ci desse qualcosa di concreto da valutare== e su cui iterare.
@@ -64,19 +64,19 @@ blocks:
       Mentre iteravamo sull’esperienza, il team ha segnalato diversi scenari in cui NeoGrid poteva comportarsi in modo diverso o ==in cui gli utenti potevano perdere il controllo.==
       Ho trasformato quei possibili problemi in interazioni chiare, così l’esperienza poteva guidare gli utenti invece di lasciarli a chiedersi cosa fosse successo.
   - type: accordion
-    frame: ../images/ostrom/05.png
+    frame: ../../../../case-studies/ostrom/phone-frame.png
     items:
       - title: Lasciare il controllo agli utenti
         text: NeoGrid gestisce la ricarica in automatico, ma gli utenti possono riprendere il controllo ogni volta che cambiano i loro piani. Un comando manuale permette di mettere in pausa o modificare la ricarica senza disattivare del tutto l’ottimizzazione.
-        video: /work/ostrom/06.mp4
+        video: ostrom/04-keeping-control.mp4
       - title: Rendere chiari i limiti
         text: Quando il livello di ricarica richiesto non si può raggiungere, l’app spiega il perché invece di lasciare gli utenti nel dubbio. Suggerisce anche un’alternativa possibile, così possono comunque decidere con cognizione di causa.
-        video: /work/ostrom/13.mp4
+        video: ostrom/05-limitations-clear.mp4
       - title: Quando NeoGrid non è disponibile
         text: NeoGrid funziona solo in determinate condizioni, quindi l’esperienza deve rendere chiari questi limiti. Invece di non funzionare senza dire nulla, l’app spiega perché l’ottimizzazione non è disponibile e cosa si può fare.
-        video: /work/ostrom/14.mp4
-  - { type: media, src: ../images/ostrom/07.png, alt: Una mano che tiene un telefono con la schermata dei dispositivi dell’app di Ostrom, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
-  - { type: media, src: ../images/ostrom/08.jpg, alt: Una mano che tiene un telefono con NeoGrid che ricarica una Tesla Model S, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
+        video: ostrom/06-neogrid-unavailable.mp4
+  - { type: media, src: ../../../../case-studies/ostrom/07-devices-screen.png, alt: Una mano che tiene un telefono con la schermata dei dispositivi dell’app di Ostrom, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
+  - { type: media, src: ../../../../case-studies/ostrom/08-charging-tesla.jpg, alt: Una mano che tiene un telefono con NeoGrid che ricarica una Tesla Model S, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
 
   - type: text
     label: Soluzione di design
@@ -85,9 +85,9 @@ blocks:
       Il flusso finale porta NeoGrid nell’app di Ostrom, accompagnando gli utenti ==nell’attivazione, nella ricarica intelligente e nelle ricompense che possono ottenere strada facendo.==
       L’esperienza è stata poi estesa agli annunci Meta, per presentare NeoGrid e sostenerne il lancio.
   - type: phone
-    src: ../images/ostrom/09.jpg
+    src: ../../../../case-studies/ostrom/09-neogrid-flow-background.jpg
     alt: Il flusso di NeoGrid nell’app di Ostrom su un telefono
-    frame: ../images/ostrom/05.png
-    video: /work/ostrom/10.mp4
-  - { type: media, src: ../images/ostrom/11.png, alt: Una mano che tiene un telefono con le statistiche di ricarica e i crediti NeoGrid, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
-  - { type: media, src: ../images/ostrom/12.jpg, alt: Una mano che tiene un telefono con un annuncio di NeoGrid su Facebook, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
+    frame: ../../../../case-studies/ostrom/phone-frame.png
+    video: ostrom/10-neogrid-flow.mp4
+  - { type: media, src: ../../../../case-studies/ostrom/11-charging-statistics.png, alt: Una mano che tiene un telefono con le statistiche di ricarica e i crediti NeoGrid, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }
+  - { type: media, src: ../../../../case-studies/ostrom/12-facebook-ad.jpg, alt: Una mano che tiene un telefono con un annuncio di NeoGrid su Facebook, url: "https://www.ostrom.de/en/neogrid-ai", caption: Visita la pagina di Ostrom NeoGrid® }

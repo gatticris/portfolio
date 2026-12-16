@@ -5,7 +5,7 @@ dist/
 # dependencies
 node_modules/
 
-# full-size source files from Cristina (web copies live in src/assets and public/video)
+# full-size source files from Cristina (web copies live in case-studies, src/assets and public/video)
 originals/
 
 # logs and system files

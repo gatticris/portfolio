@@ -99,6 +99,7 @@
   "caseStudy": {
     "pageTitle": "{client}: case study — Cristina Gatti",
     "back": "Indietro",
+    "label": "Case study",
     "backToWork": "Tutti i progetti",
     "about": "Cos’è {client}",
     "nextProject": "Progetto successivo",

@@ -1,7 +1,8 @@
 ---
-// One picture (optimised by Astro) or one looping video (from public/work/<id>/), silent unless sound is on.
+// One picture (optimised by Astro) or one looping video (from case-studies/<id>/), silent unless sound is on.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { videoFor } from '../../lib/video';
 
 interface Props {
   src?: ImageMetadata;
@@ -17,13 +18,12 @@ interface Props {
   sound?: boolean;
 }
 const { src, video, alt = '', sizes = '(min-width: 810px) 900px, 100vw', class: cls, eager = false, controls = false, sound = false } = Astro.props;
-// Every video has a still frame with the same name (.jpg), shown while it loads.
-const poster = video?.replace(/\.mp4$/, '.jpg');
+const clip = video ? videoFor(video) : undefined;
 ---
 
 {
-  video ? (
-    <video class:list={['media', cls]} src={video} poster={poster} autoplay={!sound} muted={!sound} controls={controls || sound} loop playsinline preload="metadata" aria-label={alt || undefined} />
+  clip ? (
+    <video class:list={['media', cls]} src={clip.src} poster={clip.poster} autoplay={!sound} muted={!sound} controls={controls || sound} loop playsinline preload="metadata" aria-label={alt || undefined} />
   ) : src ? (
     <Picture
       class:list={['media', cls]}

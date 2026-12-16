@@ -1,6 +1,6 @@
 # Case study Metiq (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“L’idea era semplice: bei suoni, controlli utili, niente che si metta in mezzo.”'
-logo: ../images/metiq/logo.png
+logo: ../../../../case-studies/metiq/logo.png
 title: Un’app di suoni, pensata per la semplicità e la concentrazione.
 subtitle: Progettare un’esperienza sonora senza distrazioni, senza pubblicità, senza tracciamento e con ascolto offline.
 tags:
@@ -11,7 +11,7 @@ link: { label: Scarica Metiq da Google Play, url: "https://play.google.com/store
 about: |
   Metiq è nata da una richiesta molto chiara: creare un’app semplice per rumori e suoni d’ambiente.
   L’obiettivo era ==mantenere l’esperienza essenziale e funzionale,== senza nulla che potesse disturbare l’ascolto.
-cover: ../../../assets/work/it/metiq.png
+cover: ../../../../case-studies/metiq/homepage-cover-it.png
 coverAlt: "Schermate dell’app Metiq su telefoni Android, con la scritta “Nessuna pubblicità. Completamente offline.”"
 coverUrl: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US"
 coverCaption: Scarica Metiq
@@ -28,9 +28,9 @@ blocks:
     cols: 3
     width: 740
     items:
-      - { src: ../images/metiq/03.png, alt: I quattro colori di rumore di Metiq con il timer }
-      - { src: ../images/metiq/04.png, alt: Il timer che scorre mentre suona il rumore bianco }
-      - { src: ../images/metiq/05.png, alt: "Le impostazioni di Metiq: suono, aspetto, lingua e timer predefiniti" }
+      - { src: ../../../../case-studies/metiq/02-noise-colours.png, alt: I quattro colori di rumore di Metiq con il timer }
+      - { src: ../../../../case-studies/metiq/03-timer-running.png, alt: Il timer che scorre mentre suona il rumore bianco }
+      - { src: ../../../../case-studies/metiq/04-settings.png, alt: "Le impostazioni di Metiq: suono, aspetto, lingua e timer predefiniti" }
   - type: text
     text: |
       Ma osservando come le persone usano le app di suoni, ho notato che i ==suoni d’ambiente== come pioggia, vento e temporali ==erano altrettanto popolari.==
@@ -39,12 +39,12 @@ blocks:
     cols: 3
     width: 740
     items:
-      - { video: /work/metiq/06.mp4, sound: true, phone: true, alt: Mixare i suoni in Metiq }
-      - { src: ../images/metiq/07.png, alt: La schermata dei rumori di Metiq }
-      - { src: ../images/metiq/08.png, alt: Il pannello dei battiti binaurali di Metiq con delta, theta, alfa, beta e gamma }
-      - { src: ../images/metiq/09.png, alt: Salvare il mix attuale come preset in Metiq }
-      - { src: ../images/metiq/10.png, alt: Impostare un timer nella schermata dei rumori }
-      - { src: ../images/metiq/11.png, alt: Preset d’ambiente di Metiq come Cozy cabin e Tropical beach }
+      - { video: metiq/05-mixing-sounds.mp4, sound: true, phone: true, alt: Mixare i suoni in Metiq }
+      - { src: ../../../../case-studies/metiq/06-noise-screen.png, alt: La schermata dei rumori di Metiq }
+      - { src: ../../../../case-studies/metiq/07-binaural-beats.png, alt: Il pannello dei battiti binaurali di Metiq con delta, theta, alfa, beta e gamma }
+      - { src: ../../../../case-studies/metiq/08-save-preset.png, alt: Salvare il mix attuale come preset in Metiq }
+      - { src: ../../../../case-studies/metiq/09-set-timer.png, alt: Impostare un timer nella schermata dei rumori }
+      - { src: ../../../../case-studies/metiq/10-ambient-presets.png, alt: Preset d’ambiente di Metiq come Cozy cabin e Tropical beach }
 
   - type: text
     label: Dopo il lancio
@@ -56,12 +56,12 @@ blocks:
     cols: 3
     width: 826
     items:
-      - { src: ../images/metiq/12.jpg, alt: Una recensione a cinque stelle di Metiq }
-      - { src: ../images/metiq/13.jpg, alt: "Una recensione a cinque stelle: un’app semplice e carina, senza pubblicità e con un design intuitivo" }
-      - { src: ../images/metiq/14.jpg, alt: "Una recensione a cinque stelle: la migliore app scaricata da tempo" }
-      - { src: ../images/metiq/15.jpg, alt: Una recensione a cinque stelle che chiede più suoni, con la risposta del team }
-      - { src: ../images/metiq/16.jpg, alt: "Una recensione a cinque stelle: applicazione superba, la sua semplicità è incredibile" }
-      - { src: ../images/metiq/17.jpg, alt: Una recensione a cinque stelle di un’utente che l’app ha aiutato a calmarsi }
+      - { src: ../../../../case-studies/metiq/11-review.jpg, alt: Una recensione a cinque stelle di Metiq }
+      - { src: ../../../../case-studies/metiq/12-review-simple-and-nice.jpg, alt: "Una recensione a cinque stelle: un’app semplice e carina, senza pubblicità e con un design intuitivo" }
+      - { src: ../../../../case-studies/metiq/13-review-best-app.jpg, alt: "Una recensione a cinque stelle: la migliore app scaricata da tempo" }
+      - { src: ../../../../case-studies/metiq/14-review-more-sounds.jpg, alt: Una recensione a cinque stelle che chiede più suoni, con la risposta del team }
+      - { src: ../../../../case-studies/metiq/15-review-superb.jpg, alt: "Una recensione a cinque stelle: applicazione superba, la sua semplicità è incredibile" }
+      - { src: ../../../../case-studies/metiq/16-review-calm-down.jpg, alt: Una recensione a cinque stelle di un’utente che l’app ha aiutato a calmarsi }
   - type: text
     text: |
       Fin dall’inizio volevamo anche ==mantenere Metiq libera da pubblicità e tracciamento, e il progetto open source.==
@@ -69,10 +69,10 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../images/metiq/18.jpg, alt: "Grafica social di Metiq: “No ads. No tracking. Fully offline.” (Niente pubblicità, niente tracciamento, tutto offline.)" }
-      - { src: ../images/metiq/19.jpg, alt: Grafica social di Metiq con un telefono che mostra i suoni d’ambiente }
-      - { src: ../images/metiq/20.jpg, alt: "Grafica social di Metiq: “Pick a noise. It starts instantly.” (Scegli un rumore. Parte subito.)" }
-      - { src: ../images/metiq/21.jpg, alt: "Grafica social di Metiq: “Choose how long you want to listen.” (Scegli quanto a lungo ascoltare.)" }
-      - { src: ../images/metiq/22.jpg, alt: "Grafica social di Metiq: “Noise or ambience. One tap away.” (Rumore o ambiente, a un tocco di distanza.)" }
-      - { src: ../images/metiq/23.jpg, alt: "Grafica social di Metiq: “Choose presets or create your own.” (Scegli un preset o creane uno tuo.)" }
-      - { src: ../images/metiq/24.jpg, alt: "Grafica social di Metiq: “Listen to binaural beats.” (Ascolta i battiti binaurali.)" }
+      - { src: ../../../../case-studies/metiq/17-social-no-ads.jpg, alt: "Grafica social di Metiq: “No ads. No tracking. Fully offline.” (Niente pubblicità, niente tracciamento, tutto offline.)" }
+      - { src: ../../../../case-studies/metiq/18-social-ambient-sounds.jpg, alt: Grafica social di Metiq con un telefono che mostra i suoni d’ambiente }
+      - { src: ../../../../case-studies/metiq/19-social-pick-a-noise.jpg, alt: "Grafica social di Metiq: “Pick a noise. It starts instantly.” (Scegli un rumore. Parte subito.)" }
+      - { src: ../../../../case-studies/metiq/20-social-choose-how-long.jpg, alt: "Grafica social di Metiq: “Choose how long you want to listen.” (Scegli quanto a lungo ascoltare.)" }
+      - { src: ../../../../case-studies/metiq/21-social-noise-or-ambience.jpg, alt: "Grafica social di Metiq: “Noise or ambience. One tap away.” (Rumore o ambiente, a un tocco di distanza.)" }
+      - { src: ../../../../case-studies/metiq/22-social-presets.jpg, alt: "Grafica social di Metiq: “Choose presets or create your own.” (Scegli un preset o creane uno tuo.)" }
+      - { src: ../../../../case-studies/metiq/23-social-binaural-beats.jpg, alt: "Grafica social di Metiq: “Listen to binaural beats.” (Ascolta i battiti binaurali.)" }

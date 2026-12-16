@@ -1,6 +1,6 @@
 # HomeServe case study (English). Text and pictures from the gattic.work overlay.
 quote: '"The design wasn''t the difficult part. Getting everyone aligned around what users actually needed was."'
-logo: ../images/homeserve/logo.svg
+logo: ../../../../case-studies/homeserve/logo.svg
 title: A proven service. A different market.
 subtitle: Helping HomeServe Germany turn an unfamiliar insurance service into an experience people could easily understand and trust.
 credit: { label: Agency work at Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
@@ -10,7 +10,7 @@ tags:
   - { label: Duration, value: 8 months }
 link: { label: View live project, url: https://www.homeserve.de/ }
 about: HomeServe is a global home insurance and home assistance provider, helping millions of homeowners protect and maintain their homes through subscription plans for essential household services.
-cover: ../images/homeserve/02.png
+cover: ../../../../case-studies/homeserve/01-cover.png
 coverAlt: A tradesperson arriving at a front door, with a HomeServe phone notification confirming the service request
 coverUrl: https://www.homeserve.de/
 coverCaption: Visit HomeServe website
@@ -24,7 +24,7 @@ blocks:
   - type: chips
     items: [{ text: Market research }, { text: Design sprints }, { text: Value proposition testing }, { text: Acquisition strategy }, { text: Web design & UX }]
   - type: media
-    src: ../images/homeserve/03.jpg
+    src: ../../../../case-studies/homeserve/02-business-cards.jpg
     alt: HomeServe Germany business cards
 
   - type: text
@@ -48,13 +48,13 @@ blocks:
       Because the product was unfamiliar to many German homeowners, ==there wasn't a single "right" solution waiting to be designed.== We needed to discover what people responded to first.
       Rather than relying on assumptions, ==we turned every touchpoint into an experiment.== We tested different value propositions, landing pages, CTAs, Meta campaigns, and checkout flows to understand what resonated with German homeowners, and what it would take to earn their trust.
   - type: media
-    video: /work/homeserve/04.mp4
+    video: homeserve/03-sprint-board.mp4
     alt: Moving across the team's sprint board of experiments, results and learnings
     caption: Ideas we explored, tested & learned from
   - type: text
     text: The biggest insight? Customers weren't looking for a list of what's included in the plan. ==They wanted to understand the value behind the product,== how it could help them in real-life situations and why it was worth paying for.
   - type: scrollbox
-    src: ../images/homeserve/05.png
+    src: ../../../../case-studies/homeserve/04-landing-page-tests.png
     alt: Board of the landing page tests, sprint by sprint
     caption: Scroll inside this box to see more of the work done
 
@@ -63,7 +63,7 @@ blocks:
     title: From research to product strategy
     text: One of the biggest challenges wasn't designing the solution, but was helping the team embrace a new direction. ==Our research challenged assumptions that had shaped the product and its messaging for years,== and the findings weren't always what stakeholders expected.
   - type: media
-    src: ../images/homeserve/06.png
+    src: ../../../../case-studies/homeserve/05-remote-workshop.png
     alt: A remote workshop on a shared whiteboard with the team's notes and findings
     caption: Working through the findings together
   - type: text
@@ -72,17 +72,17 @@ blocks:
       Together, we turned weeks of research into a shared product direction and ==aligned on three principles== that guided every design decision moving forward.
   - type: cards
     items:
-      - image: ../images/homeserve/principle-1.png
+      - image: ../../../../case-studies/homeserve/06-principle-peace-of-mind.png
         zoom: false
         imageAlt: "HomeServe banner: “Enjoy your home. We'll handle the unexpected.” with a Join today button"
         title: Lead with peace of mind, not insurance
         text: Shift the conversation from policies and coverage to the real-life value the service provides
-      - image: ../images/homeserve/principle-2.png
+      - image: ../../../../case-studies/homeserve/07-principle-trust.png
         zoom: false
         imageAlt: A local partner from Schneider & Steffens, a traditional German craft company
         title: Build trust from the very first interaction
         text: Built credibility through local partners, transparent messaging, and social proof across the journey
-      - image: ../images/homeserve/principle-3.png
+      - image: ../../../../case-studies/homeserve/08-principle-educate.png
         zoom: false
         imageAlt: An interactive breakdown of what the heating cover includes and doesn't include
         title: Educate progressively
@@ -95,7 +95,7 @@ blocks:
       Those principles became the foundation for everything that followed, and the final experience looked very different from where we started.
       ==We redesigned HomeServe's website from the ground up and completely reimagined the checkout experience,== creating a guided journey that made the service easier to understand, trust, and purchase.
   - type: media
-    src: ../images/homeserve/10.jpg
+    src: ../../../../case-studies/homeserve/09-new-website-and-checkout.jpg
     alt: The redesigned HomeServe Germany website and checkout
     url: https://www.homeserve.de/
     caption: Visit HomeServe website
@@ -104,8 +104,8 @@ blocks:
     text: |
       ==Every page was designed to answer a different question== users had before they were ready to buy. Some introduced the value of the service through everyday situations, others focused on building trust with local partners and customer reviews, while educational pages broke down complex insurance topics into simple, interactive explanations.
       Instead of asking users to understand the product on their own, we redesigned the experience to ==guide them step by step, helping them build confidence before reaching the checkout.==
-  - { type: media, src: ../images/homeserve/11.png, alt: Pages of the new HomeServe website, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
-  - { type: media, src: ../images/homeserve/12.png, alt: More pages of the new HomeServe website, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
+  - { type: media, src: ../../../../case-studies/homeserve/10-website-pages.png, alt: Pages of the new HomeServe website, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
+  - { type: media, src: ../../../../case-studies/homeserve/11-website-more-pages.png, alt: More pages of the new HomeServe website, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
 
   - type: text
     label: Checkout experience
@@ -113,11 +113,11 @@ blocks:
       The website wasn't the only thing that changed. The original purchase flow relied on a single form, followed by a phone call to collect the remaining information and finalize the contract.
       We redesigned it into a ==guided multi-step experience that balanced user needs with legal and business requirements.== By breaking the process into smaller, focused steps, we made it easier to complete while ensuring every required piece of information was collected before purchase.
   - type: media
-    video: /work/homeserve/13.mp4
+    video: homeserve/12-checkout-steps.mp4
     controls: true
     alt: Going through the new multi-step checkout
-  - { type: media, src: ../images/homeserve/14.png, alt: A phone showing the new HomeServe checkout, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
-  - { type: media, src: ../images/homeserve/15.png, alt: Paying in the new HomeServe checkout on a phone, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
+  - { type: media, src: ../../../../case-studies/homeserve/13-checkout-on-phone.png, alt: A phone showing the new HomeServe checkout, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
+  - { type: media, src: ../../../../case-studies/homeserve/14-checkout-payment.png, alt: Paying in the new HomeServe checkout on a phone, url: "https://www.homeserve.de/", caption: Visit HomeServe website }
 
   - type: text
     label: Launch campaigns
@@ -127,17 +127,17 @@ blocks:
     height: 460
     caption: Ads we actually launched
     items:
-      - { src: ../images/homeserve/16.jpg, alt: "HomeServe Facebook ad: “Toilette defekt!”" }
-      - { video: /work/homeserve/17.mp4, alt: HomeServe video ad }
-      - { src: ../images/homeserve/18.png, alt: HomeServe Facebook ad }
-      - { video: /work/homeserve/19.mp4, alt: HomeServe video ad }
-      - { src: ../images/homeserve/20.png, alt: HomeServe Facebook ad }
-      - { video: /work/homeserve/21.mp4, alt: HomeServe video ad }
-      - { src: ../images/homeserve/22.png, alt: HomeServe Facebook ad }
-      - { video: /work/homeserve/23.mp4, alt: HomeServe video ad }
-      - { src: ../images/homeserve/24.jpg, alt: HomeServe Facebook ad }
-      - { video: /work/homeserve/25.mp4, alt: HomeServe video ad }
-      - { src: ../images/homeserve/26.jpg, alt: HomeServe Facebook ad }
+      - { src: ../../../../case-studies/homeserve/15-ad-toilette-defekt.jpg, alt: "HomeServe Facebook ad: “Toilette defekt!”" }
+      - { video: homeserve/16-video-ad.mp4, alt: HomeServe video ad }
+      - { src: ../../../../case-studies/homeserve/17-ad.png, alt: HomeServe Facebook ad }
+      - { video: homeserve/18-video-ad.mp4, alt: HomeServe video ad }
+      - { src: ../../../../case-studies/homeserve/19-ad.png, alt: HomeServe Facebook ad }
+      - { video: homeserve/20-video-ad.mp4, alt: HomeServe video ad }
+      - { src: ../../../../case-studies/homeserve/21-ad.png, alt: HomeServe Facebook ad }
+      - { video: homeserve/22-video-ad.mp4, alt: HomeServe video ad }
+      - { src: ../../../../case-studies/homeserve/23-ad.jpg, alt: HomeServe Facebook ad }
+      - { video: homeserve/24-video-ad.mp4, alt: HomeServe video ad }
+      - { src: ../../../../case-studies/homeserve/25-ad.jpg, alt: HomeServe Facebook ad }
 
   - type: text
     label: Results in numbers
