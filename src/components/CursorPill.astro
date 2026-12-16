@@ -2,7 +2,7 @@
 // The label that follows the mouse over pictures, the same on every page.
 // On a picture's element, use one of:
 //   data-cursor="case"                    shows the label given here ("View case study") and the + icon
-//   data-caption="Text" data-caption-link shows that text and the + icon (pictures that are links)
+//   data-caption="Text" data-caption-link shows that text and the external arrow (links to another website)
 //   data-caption="Text"                   shows that text alone (pictures that are not links)
 import Icon from './Icon.astro';
 interface Props {
@@ -13,7 +13,8 @@ const { label } = Astro.props;
 
 <div class="cursor-pill" data-label={label} aria-hidden="true">
   <span class="cursor-pill__label">{label}</span>
-  <span class="cursor-pill__icon"><Icon name="plus" size={18} /></span>
+  <span class="cursor-pill__icon cursor-pill__icon--plus"><Icon name="plus" size={18} /></span>
+  <span class="cursor-pill__icon cursor-pill__icon--external"><Icon name="arrow-up-right" size={18} /></span>
 </div>
 
 <script>
@@ -37,7 +38,9 @@ const { label } = Astro.props;
     document.querySelectorAll<HTMLElement>('[data-cursor="case"], [data-caption]').forEach((el) => {
       el.addEventListener('pointerenter', (e) => {
         text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
-        pill.classList.toggle('is-plain', !el.dataset.cursor && !el.hasAttribute('data-caption-link'));
+        const external = el.hasAttribute('data-caption-link');
+        pill.classList.toggle('is-external', external);
+        pill.classList.toggle('is-plain', !el.dataset.cursor && !external);
         x = px = e.clientX;
         y = py = e.clientY;
         tick();
@@ -95,6 +98,11 @@ const { label } = Astro.props;
     place-items: center;
     background: #000;
     color: #fff;
+  }
+  /* Plus for pages of this site, arrow for other websites */
+  .cursor-pill:not(.is-external) .cursor-pill__icon--external,
+  .cursor-pill.is-external .cursor-pill__icon--plus {
+    display: none;
   }
   /* Pictures that are not links: text only */
   .cursor-pill.is-plain {
