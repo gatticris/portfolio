@@ -228,7 +228,9 @@ let accordionId = 0;
                         <Icon name="arrow-right" size={14} />
                       </span>
                     </summary>
-                    <p set:html={rich(it.text)} />
+                    <div class="b-accordion__body">
+                      <p set:html={rich(it.text)} />
+                    </div>
                   </details>
                 ))}
               </div>
@@ -263,17 +265,70 @@ let accordionId = 0;
 </div>
 
 <script>
-  // Accordion: the phone plays the video of the open row.
+  // Accordion: one row closes while another opens, and the phone fades to the video of the open row.
   document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
     const video = acc.querySelector<HTMLVideoElement>('.b-phone__screen')!;
-    acc.querySelectorAll<HTMLDetailsElement>('details').forEach((d) =>
-      d.addEventListener('toggle', () => {
-        if (d.open && d.dataset.video && !video.src.endsWith(d.dataset.video)) {
-          video.src = d.dataset.video;
-          video.play().catch(() => {});
+    const rows = [...acc.querySelectorAll<HTMLDetailsElement>('details')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const running = new Map<HTMLDetailsElement, Animation>();
+    const isOpen = (d: HTMLDetailsElement) => d.open && !d.classList.contains('is-closing');
+
+    const setRow = (d: HTMLDetailsElement, open: boolean) => {
+      const body = d.querySelector<HTMLElement>('.b-accordion__body')!;
+      // Start from wherever it is now, so a quick second click turns around smoothly.
+      const from = d.open ? body.offsetHeight : 0;
+      const fromOpacity = d.open ? getComputedStyle(body).opacity : '0';
+      running.get(d)?.cancel();
+      if (open) d.open = true;
+      d.classList.toggle('is-closing', !open);
+      const to = open ? body.offsetHeight : 0;
+      const anim = body.animate(
+        [
+          { height: `${from}px`, opacity: fromOpacity },
+          { height: `${to}px`, opacity: open ? 1 : 0 },
+        ],
+        { duration: still.matches ? 0 : 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+      );
+      running.set(d, anim);
+      anim.onfinish = () => {
+        if (!open) {
+          d.open = false;
+          d.classList.remove('is-closing');
         }
-      }),
-    );
+        running.delete(d);
+        anim.cancel();
+      };
+    };
+
+    let wanted = video.getAttribute('src') ?? '';
+    const showVideo = (src?: string) => {
+      if (!src || src === wanted) return;
+      wanted = src;
+      video.style.opacity = '0';
+      window.setTimeout(
+        () => {
+          if (wanted !== src) return; // another row was opened in the meantime
+          // Not 'loadeddata': an iPhone in low-power mode may never send it, and the phone would stay empty.
+          const show = () => (video.style.opacity = '1');
+          video.addEventListener('loadedmetadata', show, { once: true });
+          video.addEventListener('error', show, { once: true });
+          video.src = src;
+          video.play().catch(() => {});
+        },
+        still.matches ? 0 : 250,
+      );
+    };
+
+    rows.forEach((d) => {
+      d.removeAttribute('name'); // the browser's own "one at a time" closes rows abruptly
+      d.querySelector('summary')!.addEventListener('click', (e) => {
+        e.preventDefault();
+        const open = !isOpen(d);
+        rows.forEach((other) => other !== d && isOpen(other) && setRow(other, false));
+        setRow(d, open);
+        if (open) showVideo(d.dataset.video);
+      });
+    });
   });
 
   // Sliding strips: move slowly on their own, slow down under the mouse, and can be
@@ -994,12 +1049,24 @@ let accordionId = 0;
   }
   .b-accordion details {
     border-bottom: 1px solid #d6d6d6;
+    transition:
+      background 0.5s ease,
+      border-color 0.3s ease;
   }
+  /* Rounded until it has fully closed, so the fading white never shows square corners */
   .b-accordion details[open] {
-    background: #fff;
     border-radius: 20px;
     border-bottom-color: transparent;
-    transition: background 0.3s; /* only when opening: a closing row would flash as a square white box */
+    transition: background 0.5s ease;
+  }
+  .b-accordion details[open]:not(.is-closing) {
+    background: #fff;
+  }
+  .b-accordion__body {
+    overflow: hidden;
+  }
+  .b-accordion .b-phone__screen {
+    transition: opacity 0.25s ease;
   }
   .b-accordion summary {
     list-style: none;
@@ -1029,9 +1096,9 @@ let accordionId = 0;
     display: grid;
     place-items: center;
     color: #121212;
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .b-accordion details[open] .b-accordion__icon {
+  .b-accordion details[open]:not(.is-closing) .b-accordion__icon {
     transform: rotate(90deg);
   }
   .b-accordion details p {
