@@ -34,16 +34,14 @@ blocks:
       - label: Concept n.1
         title: The rabbit scout
         text: |
-          A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
-          The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
+          A concept inspired by the idea of exploration: a little scout discovering the DeFi universe and the yield opportunities offered by different protocols. The emphasized eyes suggested an alert, curious gaze, always ready to spot new opportunities.
         image: ../../../../case-studies/yeelds/03-sketches-rabbit.png
         imageAlt: Pencil sketches of the rabbit scout logo
         imagePosition: bottom
       - label: Concept n.2
         title: The planet explorer
         text: |
-          A concept built around discovering the DeFi universe and valuable yield opportunities across different protocols.
-          The emphasized eyes turned the planet into an opportunity finder, always seeking new discoveries.
+          A concept that pictures the DeFi universe as a territory to explore, full of protocols and opportunities yet to be discovered. The emphasized eyes turned the planet into a curious explorer, always looking for new possibilities.
         image: ../../../../case-studies/yeelds/04-sketches-planet.png
         imageAlt: Pencil sketches of the planet explorer logo
         imagePosition: bottom
@@ -54,8 +52,8 @@ blocks:
     label: Creative direction
     title: Choosing the concept
     text: |
-      After exploring both concepts, I shared them with the team and voted on our favourite. ==The Rabbit Scout came out as the favourite.==
-      It felt like a good fit for Yeelds, with a playful and curious personality that ==connected nicely with the idea of discovering new opportunities.==
+      After exploring both visual directions, I shared them with the team to see how well each one fit the brand’s positioning and values.
+      We chose the rabbit concept because it offered ==a more distinctive identity and a visual language that could convey curiosity and discovery,== two key parts of the experience we wanted to build for Yeelds.
   - type: ticker
     height: 460
     items:

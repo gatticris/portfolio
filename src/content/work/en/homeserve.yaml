@@ -9,6 +9,7 @@ tags:
   - { label: Industry, value: B2C · Insurance }
   - { label: Duration, value: 8 months }
 link: { label: View live project, url: https://www.homeserve.de/ }
+notice: "Please note: I worked on this project about two years ago. The live website and checkout have changed since then, so what you see online isn’t exactly what I designed."
 about: HomeServe is a global home insurance and home assistance provider, helping millions of homeowners protect and maintain their homes through subscription plans for essential household services.
 cover: ../../../../case-studies/homeserve/01-cover.png
 coverAlt: A tradesperson arriving at a front door, with a HomeServe phone notification confirming the service request

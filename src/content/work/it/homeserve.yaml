@@ -9,6 +9,7 @@ tags:
   - { label: Settore, value: B2C · Assicurazioni }
   - { label: Durata, value: 8 mesi }
 link: { label: Vedi il progetto online, url: https://www.homeserve.de/ }
+notice: "Nota: ho lavorato a questo progetto circa due anni fa. Da allora il sito e il checkout sono cambiati, quindi quello che vedi online non corrisponde del tutto a ciò che ho progettato."
 about: HomeServe è un fornitore internazionale di assicurazioni e assistenza per la casa, che aiuta milioni di proprietari a proteggere e mantenere la propria abitazione con abbonamenti per i servizi domestici essenziali.
 cover: ../../../../case-studies/homeserve/homepage-cover-it.png
 coverAlt: Un artigiano arriva alla porta di casa, con una notifica di HomeServe sul telefono che conferma la richiesta di intervento
