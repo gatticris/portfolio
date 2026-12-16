@@ -6,6 +6,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Italic: only for Cristina's thought in the case studies */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Geist Pixel';
   src: url('/fonts/GeistPixel-Square.woff2') format('woff2');

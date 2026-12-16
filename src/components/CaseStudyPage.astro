@@ -31,7 +31,7 @@ if (!project) throw new Error(`src/content/work/${entry.id}.md: no project with 
 const title = d.title ?? project.title;
 const subtitle = d.subtitle ?? project.summary;
 const cover = d.cover ?? coverFor(id, lang);
-// Cristina's thought, shown as an open comment beside the title (written without the quote marks).
+// Cristina's thought, under the subtitle: photo, name and the text in italics (written without the quote marks).
 const quote = d.quote?.trim().replace(/^["“”]+|["“”]+$/g, '');
 // Label that follows the mouse over the cover; a linked cover always has one.
 const coverCaption = d.coverCaption ?? (d.coverUrl ? (d.link?.label ?? c.openLink) : undefined);
@@ -118,24 +118,20 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           </p>
         )
       }
-      <div class:list={['cs-head__row', quote && 'cs-head__row--thought']}>
-        <div>
-          <p class="label">{c.label}</p>
-          <h1 class="cs-head__title">{title}</h1>
-          <p class="cs-head__subtitle">{subtitle}</p>
-        </div>
-        {
-          quote && (
-            <div class="thought">
-              <Image class="thought__photo" src={avatar} alt="" width={96} height={96} />
-              <div class="thought__bubble">
-                <p class="thought__name">{t.sidebar.name}</p>
-                <blockquote class="thought__text">{quote}</blockquote>
-              </div>
+      <p class="label">{c.label}</p>
+      <h1 class="cs-head__title">{title}</h1>
+      <p class="cs-head__subtitle">{subtitle}</p>
+      {
+        quote && (
+          <div class="thought">
+            <Image class="thought__photo" src={avatar} alt="" width={144} height={144} />
+            <div>
+              <p class="thought__name">{t.sidebar.name}</p>
+              <blockquote class="thought__text">{quote}</blockquote>
             </div>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </header>
 
     <main class="main">
@@ -350,8 +346,12 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     grid-column: 2;
     grid-row: 1;
     position: relative;
+    z-index: 2; /* stays above the cover's area while it slides in */
     background: var(--bg);
     padding: 60px var(--side) 0;
+    /* reaches 2px over the cover's area, so no hairline of the blue contact section shows between them */
+    border-bottom: 2px solid var(--bg);
+    margin-bottom: -2px;
     animation: rise 0.8s var(--ease-out) both;
   }
   /* Info banner above the title (e.g. Metrom): brand blue on a solid light blue */
@@ -416,68 +416,37 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   .main__stack::before {
     top: -1px;
   }
-  /* Cristina's comment, always open: her photo and a white bubble. Under the subtitle,
-     or on large screens to the right of the title, level with the end of the subtitle. */
   .cs-head .label {
     margin-bottom: 14px;
   }
+  /* Cristina's thought: round photo, name, and the text in italics */
   .thought {
     display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    max-width: 440px;
-    margin-top: 24px;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
   }
   .thought__photo {
     flex: none;
-    width: 44px;
-    height: 44px;
-    padding: 3px;
-    border-radius: 50% 50% 50% 0;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
     object-fit: cover;
   }
-  .thought__bubble {
-    padding: 14px 18px 16px;
-    border-radius: 18px 18px 18px 4px;
-    background: #fff;
-    transform-origin: bottom left;
-    animation: thought-open 0.5s 0.5s var(--ease-out) both;
-  }
   .thought__name {
-    font-size: 14px;
+    font-size: 17px;
     line-height: 1.2;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
   .thought__text {
     margin: 4px 0 0;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.3;
+    font-style: italic;
     letter-spacing: -0.02em;
     color: var(--ink-soft);
-  }
-  @keyframes thought-open {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-  }
-  @media (min-width: 1200px) {
-    .cs-head__row--thought {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
-      align-items: end;
-      gap: 40px;
-    }
-    .cs-head__row--thought .cs-head__title {
-      font-size: clamp(34px, 3.05vw, 44px);
-    }
-    .thought {
-      margin-top: 0;
-    }
   }
   .cs__cover {
     display: block;
@@ -579,7 +548,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   @media (prefers-reduced-motion: reduce) {
     .cs-head,
-    .thought__bubble,
     .bar__head,
     .tags,
     .about,
@@ -641,6 +609,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     .main {
       order: 5;
       padding: 0 var(--side) 20px;
+    }
+    .thought {
+      align-items: flex-start;
     }
     .bar__inner > .bar__head {
       order: 2;

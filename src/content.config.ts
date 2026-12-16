@@ -1,7 +1,7 @@
 // Case studies: one YAML file per project and language,
 // src/content/work/en/<id>.yaml and src/content/work/it/<id>.yaml.
 // <id> is the project's "id" in src/i18n/<lang>.json (yeelds, homeserve, ...).
-// The top part fills the page header: title, subtitle and the quote (an open comment beside them) above the cover, and the fixed left bar (logo, tags, about);
+// The top part fills the page header: title, subtitle and the quote (with photo and name) above the cover, and the fixed left bar (logo, tags, about);
 // "blocks" is the story on the right, one block after another, top to bottom.
 //
 // Text in blocks: a new line starts a new paragraph, "- " at the start of a line makes a
