@@ -1141,6 +1141,20 @@ let accordionId = 0;
     }
   }
 
+  /* Small tablet: note boards and the accordion + phone go one above the other, as on phones */
+  @media (min-width: 810px) and (max-width: 999.98px) {
+    .b-cards:has(.b-board) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .b-accordion {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .b-accordion .b-phone {
+      width: 220px;
+      margin: 0 auto;
+    }
+  }
+
   /* Phone */
   @media (max-width: 809.98px) {
     .blocks {

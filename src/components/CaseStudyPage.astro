@@ -42,7 +42,7 @@ const home = localPath('/', lang);
 const pages = await caseStudies(lang);
 const here = items.indexOf(project);
 const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
-const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.67 - 96px), (min-width: 810px) calc(62vw - 72px), calc(100vw - 40px)';
+const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.67 - 108px), (min-width: 810px) calc(62vw - 108px), calc(100vw - 40px)';
 const CoverTag = d.coverUrl ? 'a' : 'div';
 ---
 
@@ -206,14 +206,10 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     height: 100dvh;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 60px 40px 40px 48px;
+    padding: 60px 40px 40px var(--side-bar);
   }
   .bar::-webkit-scrollbar {
     display: none;
-  }
-  .bar__inner {
-    max-width: 296px;
-    margin-left: auto;
   }
   .bar__top {
     display: flex;
@@ -351,7 +347,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     position: relative;
     z-index: 1;
     background: var(--bg);
-    padding: 60px 48px 0;
+    padding: 60px var(--side) 0;
     animation: rise 0.8s var(--ease-out) both;
   }
   /* Info banner above the title (e.g. Metrom): brand blue on a solid light blue */
@@ -398,7 +394,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     position: relative;
     z-index: 1;
     background: var(--bg);
-    padding: 32px 48px 96px;
+    padding: 32px var(--side) 96px;
   }
   .cs-head::before,
   .main__stack::before {
@@ -605,19 +601,16 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       grid-template-columns: 38% minmax(0, 1fr);
     }
     .bar {
-      padding: 32px 28px 32px 24px;
-    }
-    .bar__inner {
-      max-width: none;
+      padding: 32px 20px 32px var(--side-bar);
     }
     .bar__head {
       margin-top: 40px;
     }
     .cs-head {
-      padding: 32px 28px 0;
+      padding: 32px var(--side) 0;
     }
     .main__stack {
-      padding: 28px 28px 72px;
+      padding: 28px var(--side) 72px;
     }
   }
 
@@ -635,7 +628,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     }
     .bar__inner > * {
       order: 4;
-      margin-inline: 20px;
+      margin-inline: var(--side);
     }
     .bar__inner > .bar__top {
       order: 1;
@@ -643,7 +636,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     }
     .cs-head {
       order: 3;
-      padding: 20px 20px 0;
+      padding: 20px var(--side) 0;
     }
     .cs-head__subtitle {
       font-size: 18px;
@@ -653,6 +646,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     }
     .main {
       order: 5;
+      padding: 0 var(--side) 20px;
     }
     .pin {
       position: relative;
@@ -678,7 +672,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       margin-top: 28px;
     }
     .main__stack {
-      padding: 28px 20px 72px;
+      padding: 28px 0 72px;
     }
     .main__stack::before {
       display: none;

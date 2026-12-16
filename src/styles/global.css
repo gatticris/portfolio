@@ -37,6 +37,19 @@
   /* fine outline that makes Geist Pixel titles look a little bolder */
   --pixel-stroke: 0.2px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Side padding, the same on every page (homepage and case studies) */
+  --side: 54px; /* left and right of the main content */
+  --side-bar: 20px; /* from the edge of the page to the left column */
+}
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  :root {
+    --side-bar: 16px;
+  }
+}
+@media (max-width: 809.98px) {
+  :root {
+    --side: 20px;
+  }
 }
 
 *,
