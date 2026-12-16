@@ -2,7 +2,7 @@
 quote: '“L’idea era semplice: bei suoni, controlli utili, niente che si metta in mezzo.”'
 logo: ../../../../case-studies/metiq/logo.png
 title: Un’app di suoni, pensata per la semplicità e la concentrazione.
-subtitle: Progettare un’esperienza sonora senza distrazioni, senza pubblicità, senza tracciamento e con ascolto offline.
+subtitle: Progettare un’esperienza sonora senza distrazioni, senza pubblicità, senza tracciamento, e con ascolto offline.
 tags:
   - { label: Il mio ruolo, value: Product Designer }
   - { label: Settore, value: Produttività / Benessere }
@@ -10,7 +10,8 @@ tags:
 link: { label: Scarica Metiq da Google Play, url: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US" }
 secondLink: { label: Sostieni Metiq, url: "https://github.com/sponsors/metiq-xyz" }
 about: |
-  Metiq è nata come progetto personale insieme a un amico sviluppatore, da un’idea molto semplice: creare un’app essenziale per rumori e suoni d’ambiente. Volevamo un’esperienza minimale e funzionale che mettesse il suono al primo posto, senza funzioni superflue o distrazioni a disturbare l’ascolto.
+  Metiq è nata come progetto personale insieme ad uno sviluppatore, da un’idea molto semplice: creare un’app essenziale per rumori e suoni d’ambiente.
+  Volevamo un’esperienza minimale e funzionale che mettesse il suono al primo posto, senza funzioni superflue o distrazioni a disturbare l’ascolto.
 cover: ../../../../case-studies/metiq/homepage-cover-it.png
 coverAlt: "Schermate dell’app Metiq su telefoni Android, con la scritta “Nessuna pubblicità. Completamente offline.”"
 coverUrl: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US"
@@ -33,7 +34,7 @@ blocks:
   - type: text
     label: Progettare l’esperienza
     title: Mantenere tutto semplice…
-    text: La prima versione dell’app ==si concentrava su quattro tipi di rumore:== bianco, rosa, marrone e grigio. Volevo anche dare agli utenti abbastanza controllo per personalizzare l’esperienza, senza rendere l’interfaccia complicata.
+    text: La prima versione dell’app ==si concentrava su quattro tipi di rumore:== rosa, marrone, bianco, e grigio. Volevo anche dare agli utenti abbastanza controllo per personalizzare l’esperienza, senza rendere l’interfaccia complicata.
   - type: grid
     cols: 3
     width: 740

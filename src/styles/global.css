@@ -91,6 +91,13 @@ p {
   font-weight: inherit;
 }
 
+/* Titles, and the short text under them, split into lines of similar length,
+   so no word is left alone on the last line. (The homepage headline has its own line breaks.) */
+:is(.cs-head__title, .cs-head__subtitle, .card__title, .card__summary, .next__title, .next__summary),
+:is(.b-title, .b-card__title, .b-board__title, .b-column__title) {
+  text-wrap: balance;
+}
+
 a {
   color: inherit;
   text-decoration: none;

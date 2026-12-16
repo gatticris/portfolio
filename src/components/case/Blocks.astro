@@ -4,7 +4,7 @@ import { Image, Picture } from 'astro:assets';
 import Media from './Media.astro';
 import Prototype, { type PrototypeLabels } from './Prototype.astro';
 import Icon from '../Icon.astro';
-import { rich, richBlocks, richParagraphs } from '../../i18n';
+import { rich, richBlocks, richParagraphs, keepShortWords } from '../../i18n';
 import type { CaseStudy } from '../../lib/work';
 import { videoFor } from '../../lib/video';
 
@@ -31,7 +31,7 @@ let accordionId = 0;
               {b.label && <h2 class="b-label">{b.label}</h2>}
               {b.title && (
                 <div class="b-title-row">
-                  <h3 class="b-title">{b.title}</h3>
+                  <h3 class="b-title">{keepShortWords(b.title)}</h3>
                   {b.button && (
                     <a class="b-button" href={b.button.url} target="_blank" rel="noopener">
                       {b.button.label}

@@ -3,6 +3,7 @@
 // <id> is the project's "id" in src/i18n/<lang>.json (yeelds, homeserve, ...).
 // The top part fills the page header: title, subtitle and the quote (with photo and name) above the cover, and the fixed left bar (logo, tags, about);
 // "blocks" is the story on the right, one block after another, top to bottom.
+// Exception: "chips" as the very first block are shown under the subtitle, above the cover.
 //
 // Text in blocks: a new line starts a new paragraph, "- " at the start of a line makes a
 // bullet point (in "text" blocks), ==text== is highlighted in blue,

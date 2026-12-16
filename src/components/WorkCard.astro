@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { keepShortWords } from '../i18n';
 
 interface Props {
   client: string;
@@ -21,8 +22,8 @@ const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLa
 const Media = href ? 'a' : 'div';
 const TitleLink = href ? 'a' : 'span';
 // Words are wrapped one by one so they can blur in, one after another, when the card scrolls into view.
-const titleWords = title.split(' ');
-const summaryWords = summary.split(' ');
+const titleWords = keepShortWords(title).split(' ');
+const summaryWords = keepShortWords(summary).split(' ');
 ---
 
 <article class:list={['card', 'reveal', { 'card--soon': comingSoon }]}>

@@ -12,7 +12,7 @@ import CursorPill from './CursorPill.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
-import { useText, localPath, rich, richParagraphs, type Lang } from '../i18n';
+import { useText, localPath, rich, richParagraphs, keepShortWords, type Lang } from '../i18n';
 import avatar from '../assets/people/cristina.jpg';
 import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
 
@@ -43,6 +43,14 @@ const pages = await caseStudies(lang);
 const here = items.indexOf(project);
 const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
 const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 128px), calc(100vw - 40px)';
+// Chips that open the story (e.g. Metiq) are shown under the subtitle instead.
+const headChips = d.blocks[0]?.type === 'chips' ? d.blocks.slice(0, 1) : [];
+const storyBlocks = d.blocks.slice(headChips.length);
+const blockLabels = {
+  playLabel: t.sidebar.videoPlay,
+  pauseLabel: t.sidebar.videoPause,
+  prototypeLabels: { ...c.prototype, close: c.close },
+};
 const CoverTag = d.coverUrl ? 'a' : 'div';
 ---
 
@@ -130,8 +138,15 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           </div>
         )
       }
-      <h1 class="cs-head__title">{title}</h1>
-      <p class="cs-head__subtitle">{subtitle}</p>
+      <h1 class="cs-head__title">{keepShortWords(title)}</h1>
+      <p class="cs-head__subtitle">{keepShortWords(subtitle)}</p>
+      {
+        headChips.length > 0 && (
+          <div class="cs-head__chips">
+            <Blocks blocks={headChips} {...blockLabels} />
+          </div>
+        )
+      }
     </header>
 
     <main class="main">
@@ -146,7 +161,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
         </CoverTag>
 
         <div class="story">
-          <Blocks blocks={d.blocks} playLabel={t.sidebar.videoPlay} pauseLabel={t.sidebar.videoPause} prototypeLabels={{ ...c.prototype, close: c.close }} />
+          <Blocks blocks={storyBlocks} {...blockLabels} />
         </div>
 
         <nav class="cs-nav" aria-label={c.nextProject}>
@@ -160,8 +175,8 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
                 <div class="next__media" data-cursor="case">
                   <Media src={coverFor(next.id, lang)} sizes={imgSizes} />
                 </div>
-                <p class="next__title">{next.title}</p>
-                <p class="next__summary">{next.summary}</p>
+                <p class="next__title">{keepShortWords(next.title)}</p>
+                <p class="next__summary">{keepShortWords(next.summary)}</p>
               </a>
             )
           }
@@ -384,6 +399,9 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     line-height: 1.3;
     letter-spacing: -0.03em;
     color: var(--grey-warm);
+  }
+  .cs-head__chips {
+    margin-top: 20px;
   }
   .main {
     grid-column: 2;

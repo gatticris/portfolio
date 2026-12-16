@@ -66,6 +66,11 @@ export function richBlocks(text: string): ({ p: string } | { list: string[] })[]
   return out;
 }
 
+/** For titles: keeps one- and two-letter words ("e", "la", "to") on the same line as the word after them. */
+export function keepShortWords(text: string): string {
+  return text.replace(/(?<=^|\s)(\p{L}{1,2}) +/gu, '$1\u00a0');
+}
+
 /** Same as rich(), with every word wrapped in its own span (keeps line breaks identical to the Framer site). */
 export function richWords(text: string): string {
   return rich(text).replace(/(^|>|\s)([^<>\s]+)(?=\s|<|$)/g, '$1<span class="word">$2</span>');
