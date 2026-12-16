@@ -1,23 +1,24 @@
-# Case study Yeelds (italiano). Traduzione del testo dell’overlay su gattic.work.
+# Case study Yeelds (italiano). Traduzione del testo dell'overlay su gattic.work.
 quote: '“Le buone opportunità dovrebbero essere più facili da trovare.”'
 logo: ../../../../case-studies/yeelds/logo.svg
 title: Scopri nuove opportunità di guadagno. Conoscine i rischi.
-subtitle: Dare forma a un concept DeFi, trasformandolo in un brand e in un’esperienza digitale, partendo da zero.
+subtitle: Dare forma a un concept DeFi, trasformandolo in un brand e in un'esperienza digitale, partendo da zero.
 tags:
   - { label: Il mio ruolo, value: Product & Brand Designer }
   - { label: Settore, value: DeFi · Web3 }
   - { label: Durata, value: 3 mesi }
 link: { label: Vedi l’MVP, url: https://yeelds-monorepo.vercel.app/en/opportunities }
 about: |
-  Yeelds è una piattaforma DeFi nelle prime fasi di sviluppo, pensata per aiutare gli utenti a esplorare e confrontare le opportunità di guadagno nel mondo della finanza decentralizzata. L’obiettivo è rendere più comprensibile un ecosistema complesso, aiutando le persone a valutare i possibili rendimenti e i rischi associati.
+  Yeelds è una piattaforma DeFi nelle prime fasi di sviluppo, pensata per aiutare gli utenti a esplorare e confrontare le opportunità di guadagno nel mondo della finanza decentralizzata. L'obiettivo è rendere più comprensibile un ecosistema complesso, aiutando le persone a valutare i possibili rendimenti e i rischi associati.
 coverUrl: https://yeelds-monorepo.vercel.app/en/opportunities
 
 blocks:
   - type: text
     label: Panoramica del progetto + il mio ruolo
     text: |
-      L’obiettivo era trasformare un’idea ancora in fase iniziale in ==qualcosa di concreto, che le persone potessero conoscere, esplorare e utilizzare.== Volevo creare un’identità visiva accessibile, accompagnata da un’esperienza di prodotto che rendesse più semplice orientarsi nel mondo dei rendimenti DeFi, senza esserne sopraffatti.
-      Partendo dal concept iniziale, ==ho sviluppato l’identità del brand== e tradotto la visione del prodotto in un’esperienza digitale coerente. Ho seguito il progetto dalle prime fasi di ideazione alla definizione dei wireframe, fino alla ==realizzazione di un MVP completo in alta fedeltà.==
+      L'obiettivo era trasformare un'idea ancora in ==fase iniziale in qualcosa di concreto, che le persone potessero conoscere, esplorare e utilizzare.== Volevo creare un'identità visiva accessibile, accompagnata da un'esperienza di prodotto che rendesse più semplice orientarsi nel mondo dei rendimenti DeFi, senza esserne sopraffatti.
+
+      Partendo dal concept iniziale, ==ho sviluppato l'identità del brand== e tradotto la visione del prodotto in un'esperienza digitale coerente. Ho seguito il progetto dalle prime fasi di ideazione alla definizione dei wireframe, fino alla ==realizzazione di un MVP completo in alta fedeltà.==
   - type: chips
     items: [{ text: Brand identity }, { text: Design dell’MVP }, { text: UX/UI design }, { text: Prototipo }]
   - type: media
@@ -27,32 +28,33 @@ blocks:
   - type: text
     label: Costruire il brand
     text: |
-      Prima di passare alla progettazione del prodotto, ==ho lavorato all’identità visiva di Yeelds.== L’obiettivo era creare un’immagine riconoscibile, fresca e contemporanea, con un carattere tecnologico, ma senza ricorrere ai soliti cliché visivi del mondo crypto o a un logo troppo giocoso, basato su una mascotte.
+      Prima di passare alla progettazione prodotto, ==ho lavorato all'identità visiva di Yeelds.== L'obiettivo era creare un'immagine riconoscibile, fresca e contemporanea, con un carattere tecnologico, ma senza ricorrere ai soliti cliché visivi del mondo crypto o a un logo troppo giocoso, basato su una mascotte.
   - type: cards
     cols: 2
     items:
       - label: Concept n.1
         title: Il coniglio curioso
         text: |
-          Un concept ispirato all’idea di esplorazione: un piccolo esploratore alla scoperta dell’universo DeFi e delle opportunità di rendimento offerte dai diversi protocolli. Gli occhi in evidenza richiamavano uno sguardo sempre attento e curioso, pronto a individuare nuove opportunità.
+          Un concept ispirato all'idea di esplorazione: un piccolo esploratore alla scoperta dell'universo DeFi e delle opportunità di rendimento offerte dai diversi protocolli. Gli occhi in evidenza richiamavano uno sguardo sempre attento e curioso, pronto a individuare nuove opportunità.
         image: ../../../../case-studies/yeelds/03-sketches-rabbit.png
-        imageAlt: Schizzi a matita del logo del coniglio curioso
+        imageAlt: Schizzi a matita del logo del coniglio esploratore
         imagePosition: bottom
       - label: Concept n.2
         title: Il pianeta visionario
         text: |
-          Un concept che rappresenta l’universo DeFi come un territorio da esplorare, ricco di protocolli e opportunità ancora da scoprire. Gli occhi in evidenza trasformavano il pianeta in un esploratore curioso, sempre alla ricerca di nuove possibilità.
+          Un concept che rappresenta l'universo DeFi come un territorio da esplorare, ricco di protocolli e opportunità ancora da scoprire. Gli occhi in evidenza trasformavano il pianeta in un esploratore curioso, sempre alla ricerca di nuove possibilità.
         image: ../../../../case-studies/yeelds/04-sketches-planet.png
-        imageAlt: Schizzi a matita del logo del pianeta visionario
+        imageAlt: Schizzi a matita del logo del pianeta esploratore
         imagePosition: bottom
   - type: text
     text: Mentre sviluppavo i primi concept, ho messo progressivamente a fuoco la personalità di Yeelds e individuato la direzione visiva più adatta a rappresentarla.
-
   - type: text
     label: Direzione creativa
     title: La scelta del concept
     text: |
-      Dopo aver sviluppato entrambi i concept, li ho presentati al team, che ha scelto il preferito attraverso una votazione. ==La scelta è ricaduta sul coniglio.== Ci è sembrato subito in linea con il carattere che volevamo dare a Yeelds: curioso e sempre alla ricerca di nuove opportunità.
+      Dopo aver esplorato entrambe le direzioni visive, le ho condivise con il team per valutarne la coerenza con il posizionamento e i valori del brand.
+
+      Abbiamo scelto il concept del coniglio, perché offriva ==un'identità più distintiva e un linguaggio visivo capace di trasmettere curiosità e scoperta==, due aspetti centrali nell'esperienza che volevamo costruire per Yeelds.
   - type: ticker
     height: 460
     items:
@@ -66,7 +68,7 @@ blocks:
     label: UX e wireframe
     title: L’esperienza di prodotto
     text: |
-      Definita la direzione visiva, sono passata a capire meglio il prodotto e le sue funzionalità.
+      Definita la direzione visiva, sono passata a capire  meglio il prodotto e le sue funzionalità.
       Insieme al founder ==abbiamo analizzato il mercato DeFi e le piattaforme già esistenti,== cercando di capire cosa mancasse, a chi si rivolgesse Yeelds e cosa potesse renderlo diverso. Abbiamo inoltre individuato i principali problemi da risolvere e stabilito quali funzionalità includere nella prima versione del prodotto (MVP).
   - type: boards
     items:
@@ -74,7 +76,7 @@ blocks:
         tone: blue
         notes:
           - { tilt: -3, text: "Chi sono i concorrenti? Come si presentano e ==quali sono i loro punti deboli?==", author: Cristina Gatti }
-          - { tilt: 2, text: "Che cosa ==rende Yeelds diverso?== (es. anteprime rapide, confronto (?) semplicità)", author: Cristina Gatti }
+          - { tilt: 2, text: "Cosa è che ==rende Yeelds diverso?== (es. anteprime rapide, confronto (?) semplicità)", author: Cristina Gatti }
           - { tilt: -1, text: "Che vantaggio hanno i protocolli a essere elencati qui invece che altrove??", author: Cristina Gatti }
           - { tilt: 1, text: "==Cosa stiamo risolvendo esattamente==, e perché è importante?", author: Cristina Gatti }
           - { tilt: 2, text: "Chi sente maggiormente il bisogno di una soluzione come questa? Sarà anche il nostro pubblico di riferimento?", author: Cristina Gatti }
@@ -84,8 +86,8 @@ blocks:
           - tilt: -1
             number: 1
             heading: Livello di rischio / Punteggio di sicurezza
-            bullets: ['mostrare indicatori chiari del livello di rischio, ad esempio “Rischio alto”, “Rischio medio” o “Più sicuro”', 'valutare fattori come la presenza di audit, l’andamento storico del TVL e da quanto tempo esiste il protocollo']
-            after: → al momento, nessun concorrente rende queste informazioni così immediate e facili da confrontare
+            bullets: ['mostrare indicatori chiari del livello di rischio, ad esempio «Rischio alto», «Rischio medio» o «Più sicuro»', 'Valutare fattori come la presenza di audit, l’andamento storico del TVL e da quanto tempo esiste il protocollo']
+            after: →  Al momento, nessun concorrente rende queste informazioni così immediate e facili da confrontare.
           - tilt: 0
             number: 2
             heading: Andamento storico / Stabilità dei rendimenti
