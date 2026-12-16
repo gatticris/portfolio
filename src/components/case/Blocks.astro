@@ -988,18 +988,19 @@ let accordionId = 0;
   /* Accordion + phone */
   .b-accordion {
     display: grid;
-    grid-template-columns: 1fr 260px;
+    grid-template-columns: minmax(0, 480px) 260px;
+    justify-content: space-between;
     gap: 40px;
     align-items: center;
   }
   .b-accordion details {
     border-bottom: 1px solid #d6d6d6;
-    border-radius: 20px;
-    transition: background 0.3s;
   }
   .b-accordion details[open] {
     background: #fff;
+    border-radius: 20px;
     border-bottom-color: transparent;
+    transition: background 0.3s; /* only when opening: a closing row would flash as a square white box */
   }
   .b-accordion summary {
     list-style: none;
@@ -1083,7 +1084,7 @@ let accordionId = 0;
       font-size: 20px;
     }
     .b-accordion {
-      grid-template-columns: 1fr 200px;
+      grid-template-columns: minmax(0, 480px) 200px;
       gap: 24px;
     }
   }
