@@ -95,7 +95,7 @@ const summaryWords = keepShortWords(summary).split(' ');
     height: auto;
     transition: transform 0.9s var(--ease-out);
   }
-  .card__media[data-cursor]:hover :global(img) {
+  .card__media[data-cursor='case']:hover :global(img) {
     transform: scale(1.05);
   }
 
@@ -125,7 +125,7 @@ const summaryWords = keepShortWords(summary).split(' ');
       transform: none;
     }
   }
-  .card__media[data-cursor] {
+  .card__media[data-cursor='case'] {
     cursor: pointer;
   }
   .card--soon .card__media :global(img) {
