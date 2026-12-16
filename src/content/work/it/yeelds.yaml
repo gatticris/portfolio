@@ -99,8 +99,8 @@ blocks:
             after: → i concorrenti raramente presentano risultati "facili da scegliere"
   - type: text
     text: |
-      Una volta chiarita l’idea di prodotto, ho iniziato a tradurla in wireframe, esplorando le schermate principali e organizzando i contenuti.
-      I wireframe ==ci hanno dato un’idea generale della struttura della piattaforma e delle schermate principali.== Dato che lavoravamo con tempi di lancio stretti, non abbiamo dettagliato ogni schermata e ==siamo passati piuttosto rapidamente alla UI in alta fedeltà.==
+      Una volta chiarita l’idea di prodotto, ho iniziato a tradurla in wireframes, esplorando le schermate principali e organizzando i contenuti.
+      I wireframes ==ci hanno dato un’idea generale della struttura della piattaforma e delle schermate principali.== Dato che lavoravamo con tempi di lancio stretti, non abbiamo dettagliato ogni schermata e ==siamo passati piuttosto rapidamente alla UI in alta fedeltà.==
   - type: ticker
     height: 340
     outline: true
