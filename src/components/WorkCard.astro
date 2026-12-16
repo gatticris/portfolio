@@ -29,7 +29,7 @@ const summaryWords = keepShortWords(summary).split(' ');
 <article class:list={['card', 'reveal', { 'card--soon': comingSoon }]}>
   <Media
     class="card__media"
-    data-cursor={comingSoon ? undefined : 'case'}
+    data-cursor={comingSoon ? 'soon' : 'case'}
     data-caption={comingSoon ? comingSoonLabel : undefined}
     {...(href ? { href, tabindex: -1, 'aria-hidden': 'true' } : {})}
   >

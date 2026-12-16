@@ -2,6 +2,7 @@
 // The label that follows the mouse over pictures, the same on every page.
 // On a picture's element, use one of:
 //   data-cursor="case"                    shows the label given here ("View case study") and the + icon
+//   data-cursor="soon" data-caption="Text" shows that text and a clock ("Coming soon" projects)
 //   data-caption="Text" data-caption-link shows that text and the external arrow (links to another website)
 //   data-caption="Text"                   shows that text alone (pictures that are not links)
 import Icon from './Icon.astro';
@@ -15,6 +16,7 @@ const { label } = Astro.props;
   <span class="cursor-pill__label">{label}</span>
   <span class="cursor-pill__icon cursor-pill__icon--plus"><Icon name="plus" size={18} /></span>
   <span class="cursor-pill__icon cursor-pill__icon--external"><Icon name="arrow-up-right" size={18} /></span>
+  <span class="cursor-pill__icon cursor-pill__icon--clock"><Icon name="clock" size={18} /></span>
 </div>
 
 <script>
@@ -49,6 +51,7 @@ const { label } = Astro.props;
       text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
       const external = el.hasAttribute('data-caption-link');
       pill.classList.toggle('is-external', external);
+      pill.classList.toggle('is-soon', el.dataset.cursor === 'soon');
       pill.classList.toggle('is-plain', !el.dataset.cursor && !external);
       x = e.clientX;
       y = e.clientY;
@@ -113,9 +116,10 @@ const { label } = Astro.props;
     background: #000;
     color: #fff;
   }
-  /* Plus for pages of this site, arrow for other websites */
+  /* Plus for pages of this site, arrow for other websites, clock for projects coming soon */
   .cursor-pill:not(.is-external) .cursor-pill__icon--external,
-  .cursor-pill.is-external .cursor-pill__icon--plus {
+  .cursor-pill:not(.is-soon) .cursor-pill__icon--clock,
+  .cursor-pill:is(.is-external, .is-soon) .cursor-pill__icon--plus {
     display: none;
   }
   /* Pictures that are not links: text only */
