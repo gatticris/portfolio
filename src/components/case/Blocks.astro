@@ -989,8 +989,7 @@ let accordionId = 0;
   .b-accordion {
     display: grid;
     grid-template-columns: minmax(0, 480px) 260px;
-    justify-content: space-between;
-    gap: 40px;
+    gap: 40px clamp(40px, 100% - 740px, 100px); /* 100px beside the phone where there is room, never less than 40px */
     align-items: center;
   }
   .b-accordion details {
