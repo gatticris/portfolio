@@ -107,7 +107,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           )
         }
 
-        {d.notice && <p class="cs-notice" set:html={rich(d.notice)} />}
+        {d.notice && <p class="cs-notice"><mark set:html={rich(d.notice)} /></p>}
       </div>
     </aside>
 
@@ -348,17 +348,13 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: -2px;
     animation: rise 0.8s var(--ease-out) both;
   }
-  /* Info banner at the end of the left bar (e.g. Metrom): brand blue on a solid light blue */
+  /* Notice at the end of the left bar (e.g. Metrom): the same blue highlight as "Available for work" */
   .cs-notice {
     margin-top: 28px;
-    padding: 18px 20px;
-    border-radius: 12px;
-    background: #e8f5ff;
     font-size: 14px;
-    line-height: 1.3;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--blue);
+    line-height: 18px; /* the highlight's own height, so the lines join up */
+    letter-spacing: -0.02em;
+    text-wrap: balance; /* no single word left alone on the last line */
     animation: rise 0.8s 0.24s var(--ease-out) both;
   }
   .cs-head__title {
