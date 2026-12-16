@@ -42,7 +42,7 @@ const home = localPath('/', lang);
 const pages = await caseStudies(lang);
 const here = items.indexOf(project);
 const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
-const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.67 - 108px), (min-width: 810px) calc(62vw - 108px), calc(100vw - 40px)';
+const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 128px), calc(100vw - 40px)';
 const CoverTag = d.coverUrl ? 'a' : 'div';
 ---
 
@@ -188,7 +188,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   /* Page frame: fixed bar on the left; title, then cover and story, on the right */
   .page {
     display: grid;
-    grid-template-columns: 33% minmax(0, 1fr);
+    grid-template-columns: calc(var(--bar-width) + var(--bar-gap)) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     align-items: start;
     min-height: 100vh;
@@ -284,13 +284,18 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     align-items: center;
     gap: 6px;
     padding: 4px 11px;
-    border-radius: 999px;
+    border-radius: 14px; /* fully round on one line, still tidy on two */
     background: #fff;
     font-size: 15px;
     line-height: 20px;
     letter-spacing: -0.03em;
   }
+  /* Plain text flow, so a long tag wraps like a sentence */
+  .tag:not(.tag--link) {
+    display: block;
+  }
   .tag__label {
+    margin-right: 2px;
     color: var(--grey);
   }
   .tag--link {
@@ -597,14 +602,15 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   /* Tablet */
   @media (min-width: 810px) and (max-width: 1199.98px) {
-    .page {
-      grid-template-columns: 38% minmax(0, 1fr);
-    }
     .bar {
       padding: 32px 20px 32px var(--side-bar);
     }
     .bar__head {
       margin-top: 40px;
+    }
+    .tag {
+      padding: 4px 9px;
+      font-size: 14px;
     }
     .cs-head {
       padding: 32px var(--side) 0;

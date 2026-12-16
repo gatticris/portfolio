@@ -40,6 +40,9 @@
   /* Side padding, the same on every page (homepage and case studies) */
   --side: 54px; /* left and right of the main content */
   --side-bar: 20px; /* from the edge of the page to the left column */
+  /* Left column, the same width on every page: the column, plus the space before the divider */
+  --bar-width: 25%;
+  --bar-gap: 20px;
 }
 @media (min-width: 810px) and (max-width: 1199.98px) {
   :root {
