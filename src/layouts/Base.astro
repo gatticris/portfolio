@@ -87,10 +87,23 @@ const isEnglishHome = lang === defaultLang && localPath(here, defaultLang) === '
     {shareAlt && <meta property="og:image:alt" content={shareAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body data-away-title={t.meta.awayTitle}>
     <slot />
 
     <script>
+      // While the visitor is on another tab, this page's tab calls them back; the real title returns with them.
+      const title = document.title;
+      const away = document.body.dataset.awayTitle;
+      let leaving = false; // going to another page is not switching tab: keep the real title in the browser's history
+      window.addEventListener('pagehide', () => (leaving = true));
+      window.addEventListener('pageshow', () => {
+        leaving = false;
+        document.title = title;
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!leaving) document.title = document.hidden && away ? away : title;
+      });
+
       // Add 'is-visible' the first time an element scrolls into view.
       // .reveal blocks fade/slide in as soon as they enter; .reveal-text (word-by-word
       // text) waits until it is well inside the screen, so the animation is actually seen.
