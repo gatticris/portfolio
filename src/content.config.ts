@@ -24,7 +24,7 @@ const work = defineCollection({
       alt: z.string().default(''),
       /** Videos only: true shows the player's buttons (pause, full screen...). */
       controls: z.boolean().default(false),
-      /** Videos only: true for a video with sound. It starts silently when in view; a button turns the sound on. */
+      /** Videos only: true for a video with sound. It starts when in view, with sound if the browser allows it; a button turns the sound on or off. */
       sound: z.boolean().default(false),
       /** Videos in a grid only: true draws a phone around the video. */
       phone: z.boolean().default(false),

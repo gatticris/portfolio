@@ -13,10 +13,11 @@ interface Props {
   /** Spoken names of the play button on a video with sound. */
   playLabel: string;
   pauseLabel: string;
+  muteLabel: string;
   /** Texts of the live prototype's buttons. */
   prototypeLabels: PrototypeLabels;
 }
-const { blocks, playLabel, pauseLabel, prototypeLabels } = Astro.props;
+const { blocks, playLabel, pauseLabel, muteLabel, prototypeLabels } = Astro.props;
 const full = '(min-width: 1200px) 952px, (min-width: 810px) 75vw, 100vw';
 let accordionId = 0;
 // Titles inside cards and columns are one level below the title above them (h3), or one below
@@ -107,8 +108,9 @@ let inner: 'h3' | 'h4' = 'h3';
                       </button>
                     )}
                     {m.sound && (
-                      <button class="b-device__sound" type="button" aria-label={playLabel}>
-                        <Icon name="sound-off" size={16} />
+                      <button class="b-device__sound" type="button" aria-label={playLabel} data-on={playLabel} data-off={muteLabel}>
+                        <Icon name="sound-off" size={16} class="b-device__off" />
+                        <Icon name="sound-on" size={16} class="b-device__on" />
                       </button>
                     )}
                   </div>
@@ -497,14 +499,14 @@ let inner: 'h3' | 'h4' = 'h3';
       video.muted = false;
       video.play().catch(() => {});
     });
-    // The video starts silently: this small button turns the sound on, then goes away.
+    // This small button turns the sound on and off while the video plays.
     const soundButton = btn.parentElement!.querySelector<HTMLButtonElement>('.b-device__sound')!;
-    soundButton.addEventListener('click', () => {
-      video.muted = false;
-      if (!small.matches) video.focus({ preventScroll: true });
-      else btn.focus({ preventScroll: true });
-    });
-    const showSound = () => soundButton.classList.toggle('is-on', !video.paused && video.muted);
+    soundButton.addEventListener('click', () => (video.muted = !video.muted));
+    const showSound = () => {
+      soundButton.classList.toggle('is-on', !video.paused);
+      soundButton.classList.toggle('is-loud', !video.muted);
+      soundButton.setAttribute('aria-label', (video.muted ? soundButton.dataset.on : soundButton.dataset.off) ?? '');
+    };
     ['play', 'pause', 'volumechange'].forEach((e) => video.addEventListener(e, showSound));
     const show = () => {
       btn.classList.toggle('is-playing', !video.paused);
@@ -796,7 +798,7 @@ let inner: 'h3' | 'h4' = 'h3';
     color: #121212;
     transition: opacity 0.2s;
   }
-  /* On every screen, while the video plays without sound */
+  /* On every screen, while the video plays */
   .b-device__sound {
     display: none;
     position: absolute;
@@ -815,6 +817,10 @@ let inner: 'h3' | 'h4' = 'h3';
   }
   .b-device__sound.is-on {
     display: grid;
+  }
+  .b-device__sound:not(.is-loud) :global(.b-device__on),
+  .b-device__sound.is-loud :global(.b-device__off) {
+    display: none;
   }
   .b-device__sound:hover,
   .b-device__sound:focus-visible {

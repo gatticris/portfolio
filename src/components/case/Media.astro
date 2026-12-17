@@ -1,7 +1,7 @@
 ---
 // One picture (optimised by Astro) or one looping video (from case-studies/<id>/).
-// Videos download and play only when they come near the screen (see the script). One with sound starts silently,
-// once it is well in view, because browsers do not let sound start on its own; the visitor turns the sound on.
+// Videos download and play only when they come near the screen (see the script). One with sound starts
+// once it is well in view: with sound if the browser allows it (usually after a click on the site), otherwise silently.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { videoFor } from '../../lib/video';
@@ -16,7 +16,7 @@ interface Props {
   eager?: boolean;
   /** Show the player's buttons (pause, full screen...). */
   controls?: boolean;
-  /** The video has sound: it starts silently and the visitor can turn the sound on. */
+  /** The video has sound: it starts with sound when the browser allows it, and the visitor can turn it on or off. */
   sound?: boolean;
 }
 const { src, video, alt = '', sizes = '(min-width: 810px) 900px, 100vw', class: cls, eager = false, controls = false, sound = false } = Astro.props;
@@ -53,8 +53,21 @@ const clip = video ? videoFor(video) : undefined;
   } else {
     const pausedByUs = new WeakSet<HTMLVideoElement>();
     const pausedByVisitor = new WeakSet<HTMLVideoElement>();
+    const mutedByUs = new WeakSet<HTMLVideoElement>();
+    const mutedByVisitor = new WeakSet<HTMLVideoElement>();
     const start = (v: HTMLVideoElement) => {
-      if (v.paused && !pausedByVisitor.has(v)) v.play().catch(() => {});
+      if (!v.paused || pausedByVisitor.has(v)) return;
+      if (v.dataset.autoplay !== 'sound' || mutedByVisitor.has(v)) {
+        v.play().catch(() => {});
+        return;
+      }
+      v.muted = false;
+      v.play().catch((e) => {
+        if (e.name !== 'NotAllowedError') return;
+        mutedByUs.add(v);
+        v.muted = true;
+        v.play().catch(() => {});
+      });
     };
     const stop = (v: HTMLVideoElement) => {
       if (v.paused) return;
@@ -83,6 +96,13 @@ const clip = video ? videoFor(video) : undefined;
     videos.forEach((v) => {
       const sound = v.dataset.autoplay === 'sound';
       (sound ? inView : near).observe(v);
+      // Someone who turns the sound off does not get it back when scrolling back.
+      v.addEventListener('volumechange', () => {
+        if (!v.muted) {
+          mutedByUs.delete(v);
+          mutedByVisitor.delete(v);
+        } else if (!mutedByUs.has(v)) mutedByVisitor.add(v);
+      });
       // Someone who pauses a video with its own buttons finds it still paused when scrolling back.
       v.addEventListener('pause', () => {
         if (!pausedByUs.delete(v) && (v.controls || sound)) pausedByVisitor.add(v);
