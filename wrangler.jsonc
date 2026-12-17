@@ -1,0 +1,13 @@
+// Cloudflare settings for publishing the site (a static site: no server code).
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get the nearest 404 page (Italian under /it/).
+    "not_found_handling": "404-page",
+    // work/metrom.html is served at /work/metrom.
+    "html_handling": "auto-trailing-slash"
+  }
+}
