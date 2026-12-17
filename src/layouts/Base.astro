@@ -86,6 +86,11 @@ const isEnglishHome = lang === defaultLang && localPath(here, defaultLang) === '
     <meta property="og:image:height" content={String(share.height)} />
     {shareAlt && <meta property="og:image:alt" content={shareAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {import.meta.env.PROD && (
+      // Cloudflare Web Analytics: cookie-free visit counts, so no cookie banner is needed.
+      // Only in the published site, so local previews aren't counted. The token is public by design.
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "266a7c60a72b4a6f988f287ffdab8fae"}'></script>
+    )}
   </head>
   <body data-away-title={t.meta.awayTitle}>
     <slot />
