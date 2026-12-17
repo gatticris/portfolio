@@ -1,0 +1,8 @@
+# Cloudflare Pages: keep the temporary preview addresses (…pages.dev) out of
+# search engines, so they don't compete with gattic.work. These lines apply only
+# to the pages.dev addresses, never to gattic.work.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
