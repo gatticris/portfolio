@@ -2,11 +2,13 @@
 // "Meet me" video: a short silent loop plays by default; the button plays the full video with sound.
 import Icon from './Icon.astro';
 interface Props {
+  /** The full video; each language has its own, with its subtitles. */
+  src: string;
   caption: string;
   playLabel: string;
   pauseLabel: string;
 }
-const { caption, playLabel, pauseLabel } = Astro.props;
+const { src, caption, playLabel, pauseLabel } = Astro.props;
 ---
 
 <figure class="meet" data-play-label={playLabel} data-pause-label={pauseLabel}>
@@ -20,7 +22,7 @@ const { caption, playLabel, pauseLabel } = Astro.props;
       autoplay
       playsinline
       aria-hidden="true"></video>
-    <video class="meet__full" src="/video/meet-me.mp4" preload="none" playsinline></video>
+    <video class="meet__full" src={src} preload="none" playsinline></video>
     <button class="meet__button" type="button" aria-label={playLabel}>
       <span class="meet__icon">
         <Icon name="play" size={26} class="meet__play" />
