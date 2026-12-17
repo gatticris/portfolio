@@ -106,6 +106,11 @@ let inner: 'h3' | 'h4' = 'h3';
                         </span>
                       </button>
                     )}
+                    {m.sound && (
+                      <button class="b-device__sound" type="button" aria-label={playLabel}>
+                        <Icon name="sound-off" size={16} />
+                      </button>
+                    )}
                   </div>
                 ) : (
                   item
@@ -487,7 +492,20 @@ let inner: 'h3' | 'h4' = 'h3';
     const setControls = () => (video.controls = !small.matches);
     setControls();
     small.addEventListener('change', setControls);
-    btn.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+    btn.addEventListener('click', () => {
+      if (!video.paused) return video.pause();
+      video.muted = false;
+      video.play().catch(() => {});
+    });
+    // The video starts silently: this small button turns the sound on, then goes away.
+    const soundButton = btn.parentElement!.querySelector<HTMLButtonElement>('.b-device__sound')!;
+    soundButton.addEventListener('click', () => {
+      video.muted = false;
+      if (!small.matches) video.focus({ preventScroll: true });
+      else btn.focus({ preventScroll: true });
+    });
+    const showSound = () => soundButton.classList.toggle('is-on', !video.paused && video.muted);
+    ['play', 'pause', 'volumechange'].forEach((e) => video.addEventListener(e, showSound));
     const show = () => {
       btn.classList.toggle('is-playing', !video.paused);
       btn.setAttribute('aria-label', (video.paused ? btn.dataset.play : btn.dataset.pause) ?? '');
@@ -778,12 +796,51 @@ let inner: 'h3' | 'h4' = 'h3';
     color: #121212;
     transition: opacity 0.2s;
   }
+  /* On every screen, while the video plays without sound */
+  .b-device__sound {
+    display: none;
+    position: absolute;
+    top: 8%;
+    right: 9%;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    color: #121212;
+    place-items: center;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .b-device__sound.is-on {
+    display: grid;
+  }
+  .b-device__sound:hover,
+  .b-device__sound:focus-visible {
+    background: var(--blue);
+    color: #fff;
+  }
   .b-device__play.is-playing span {
     opacity: 0;
   }
   @media (max-width: 809.98px) {
     .b-device__play {
       display: grid;
+    }
+    /* Small in the small phone, with a larger invisible area to tap */
+    .b-device__sound {
+      width: 24px;
+      height: 24px;
+    }
+    .b-device__sound::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+    .b-device__sound :global(svg) {
+      width: 12px;
+      height: 12px;
     }
   }
   .b-device :global(video.media) {

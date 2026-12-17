@@ -1,6 +1,7 @@
 ---
-// One picture (optimised by Astro) or one looping video (from case-studies/<id>/), silent unless sound is on.
-// Silent videos carry data-autoplay: they download and play only when they come near the screen (see the script).
+// One picture (optimised by Astro) or one looping video (from case-studies/<id>/).
+// Videos download and play only when they come near the screen (see the script). One with sound starts silently,
+// once it is well in view, because browsers do not let sound start on its own; the visitor turns the sound on.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { videoFor } from '../../lib/video';
@@ -15,7 +16,7 @@ interface Props {
   eager?: boolean;
   /** Show the player's buttons (pause, full screen...). */
   controls?: boolean;
-  /** The video has sound: it waits for the visitor to press play instead of starting on its own. */
+  /** The video has sound: it starts silently and the visitor can turn the sound on. */
   sound?: boolean;
 }
 const { src, video, alt = '', sizes = '(min-width: 810px) 900px, 100vw', class: cls, eager = false, controls = false, sound = false } = Astro.props;
@@ -24,7 +25,7 @@ const clip = video ? videoFor(video) : undefined;
 
 {
   clip ? (
-    <video class:list={['media', cls]} src={clip.src} poster={clip.poster} data-autoplay={sound ? undefined : ''} muted={!sound} controls={controls || sound} loop playsinline preload="none" aria-label={alt || undefined} />
+    <video class:list={['media', cls]} src={clip.src} poster={clip.poster} data-autoplay={sound ? 'sound' : ''} muted controls={controls || sound} loop playsinline preload="none" aria-label={alt || undefined} />
   ) : src ? (
     <Picture
       class:list={['media', cls]}
@@ -40,33 +41,51 @@ const clip = video ? videoFor(video) : undefined;
 }
 
 <script>
-  // Silent videos: start when they are about to scroll into view and pause once they are gone, so a
+  // Start when they are about to scroll into view and pause once they are gone, so a
   // page with many videos stays light. Until then the still picture shows. Visitors who ask for
   // reduced motion get the still picture and the player's buttons instead.
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    videos.forEach((v) => (v.controls = true));
+    videos.forEach((v) => {
+      if (v.dataset.autoplay === 'sound') v.muted = false; // pressing play gives the sound straight away
+      else v.controls = true;
+    });
   } else {
     const pausedByUs = new WeakSet<HTMLVideoElement>();
     const pausedByVisitor = new WeakSet<HTMLVideoElement>();
+    const start = (v: HTMLVideoElement) => {
+      if (v.paused && !pausedByVisitor.has(v)) v.play().catch(() => {});
+    };
+    const stop = (v: HTMLVideoElement) => {
+      if (v.paused) return;
+      pausedByUs.add(v);
+      v.pause();
+    };
     const near = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ isIntersecting, target }) => {
           const v = target as HTMLVideoElement;
-          if (isIntersecting) {
-            if (!pausedByVisitor.has(v)) v.play().catch(() => {});
-          } else if (!v.paused) {
-            pausedByUs.add(v);
-            v.pause();
-          }
+          if (isIntersecting) start(v);
+          else stop(v);
         }),
       { rootMargin: '300px 0px' },
     );
+    // Videos with sound wait until a good part of them can be seen.
+    const inView = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, intersectionRatio, target }) => {
+          const v = target as HTMLVideoElement;
+          if (!isIntersecting) stop(v);
+          else if (intersectionRatio >= 0.4) start(v);
+        }),
+      { threshold: [0, 0.4] },
+    );
     videos.forEach((v) => {
-      near.observe(v);
+      const sound = v.dataset.autoplay === 'sound';
+      (sound ? inView : near).observe(v);
       // Someone who pauses a video with its own buttons finds it still paused when scrolling back.
       v.addEventListener('pause', () => {
-        if (!pausedByUs.delete(v) && v.controls) pausedByVisitor.add(v);
+        if (!pausedByUs.delete(v) && (v.controls || sound)) pausedByVisitor.add(v);
       });
       v.addEventListener('play', () => pausedByVisitor.delete(v));
     });
