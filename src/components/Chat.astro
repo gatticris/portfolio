@@ -350,16 +350,35 @@ const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((to
       color 0.12s,
       transform 0.12s;
   }
-  .chat__topics button:hover {
-    background: var(--blue-tint);
-    color: var(--blue);
-    transform: translateY(-1px);
+  /* Only with a mouse: on a phone a tapped button would otherwise stay blue */
+  @media (hover: hover) {
+    .chat__topics button:hover {
+      background: var(--blue-tint);
+      color: var(--blue);
+      transform: translateY(-1px);
+    }
   }
 
   /* On phones and tablets, room under the email in the Contact section, so the button never covers it */
   @media (max-width: 1199.98px) {
     :global(.main .contact.contact) {
       padding-bottom: 84px;
+    }
+  }
+
+  /* On phones the chat uses the whole width of the screen, 16px from each edge */
+  @media (max-width: 809.98px) {
+    .chat {
+      left: 16px;
+    }
+    .chat__open {
+      left: 0;
+      right: 0;
+      justify-content: center;
+    }
+    .chat__panel,
+    .is-open .chat__panel {
+      width: 100%;
     }
   }
 </style>

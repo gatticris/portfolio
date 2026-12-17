@@ -281,4 +281,17 @@ const twoLines = !c.line2Mobile;
       padding: 16px 0;
     }
   }
+
+  /* The smallest phones: "together." and the email line shrink a little so they stay inside the blue box */
+  @media (max-width: 359.98px) {
+    .contact {
+      container-type: inline-size;
+    }
+    .contact__big {
+      font-size: min(80px, calc(100cqi / 3.6));
+    }
+    .copy__button {
+      font-size: 18px;
+    }
+  }
 </style>
