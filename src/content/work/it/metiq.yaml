@@ -23,13 +23,13 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../../../../case-studies/metiq/02-social-no-ads.jpg, alt: "Grafica social di Metiq: “No ads. No tracking. Fully offline.” (Niente pubblicità, niente tracciamento, tutto offline.)" }
-      - { src: ../../../../case-studies/metiq/03-social-ambient-sounds.jpg, alt: Grafica social di Metiq con un telefono che mostra i suoni d’ambiente }
-      - { src: ../../../../case-studies/metiq/04-social-pick-a-noise.jpg, alt: "Grafica social di Metiq: “Pick a noise. It starts instantly.” (Scegli un rumore. Parte subito.)" }
-      - { src: ../../../../case-studies/metiq/05-social-choose-how-long.jpg, alt: "Grafica social di Metiq: “Choose how long you want to listen.” (Scegli quanto a lungo ascoltare.)" }
-      - { src: ../../../../case-studies/metiq/06-social-noise-or-ambience.jpg, alt: "Grafica social di Metiq: “Noise or ambience. One tap away.” (Rumore o ambiente, a un tocco di distanza.)" }
-      - { src: ../../../../case-studies/metiq/07-social-presets.jpg, alt: "Grafica social di Metiq: “Choose presets or create your own.” (Scegli un preset o creane uno tuo.)" }
-      - { src: ../../../../case-studies/metiq/08-social-binaural-beats.jpg, alt: "Grafica social di Metiq: “Listen to binaural beats.” (Ascolta i battiti binaurali.)" }
+      - { src: ../../../../case-studies/metiq/02-social-no-ads-it.png, alt: "Grafica social di Metiq: “Niente pubblicità. Senza tracking. 100% offline.”" }
+      - { src: ../../../../case-studies/metiq/03-social-ambient-sounds-it.png, alt: Grafica social di Metiq con un telefono che mostra i suoni d’ambiente }
+      - { src: ../../../../case-studies/metiq/04-social-pick-a-noise-it.png, alt: "Grafica social di Metiq: “Scegli un rumore. Inizia subito.”" }
+      - { src: ../../../../case-studies/metiq/05-social-choose-how-long-it.png, alt: "Grafica social di Metiq: “Scegli per quanto tempo ascoltare.”" }
+      - { src: ../../../../case-studies/metiq/06-social-noise-or-ambience-it.png, alt: "Grafica social di Metiq: “Rumore o atmosfera. Cambia con un tocco.”" }
+      - { src: ../../../../case-studies/metiq/07-social-presets-it.png, alt: "Grafica social di Metiq: “Scegli un preset o creane uno tuo.”" }
+      - { src: ../../../../case-studies/metiq/08-social-binaural-beats-it.png, alt: "Grafica social di Metiq: “Ascolta i battiti binaurali.”" }
 
   - type: text
     label: Progettare l’esperienza
