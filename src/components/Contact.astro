@@ -6,9 +6,12 @@ interface Props {
 }
 const t = useText(Astro.props.lang);
 const c = t.contact;
+// With no second phone line (Italian), the phone version is "Lavoriamo / insieme.": the text shrinks to fit
+// and the round button moves next to "insieme.".
+const twoLines = !c.line2Mobile;
 ---
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<section class:list={['contact', { 'contact--two-lines': twoLines }]} id="contact" aria-labelledby="contact-title">
   <h3 id="contact-title" class="contact__label">{c.heading}</h3>
 
   <p class="contact__big">
@@ -20,12 +23,21 @@ const c = t.contact;
     </span>
     <span class="contact__line contact__line--narrow">
       {c.line1Mobile}
-      <button class="contact__top" type="button" aria-label={c.backToTop}>
-        <Icon name="arrow-up-right" size={46} />
-      </button>
+      {!twoLines && (
+        <button class="contact__top" type="button" aria-label={c.backToTop}>
+          <Icon name="arrow-up-right" size={46} />
+        </button>
+      )}
     </span>
-    <span class="contact__line contact__line--narrow">{c.line2Mobile}</span>
-    <span class="contact__line">{c.line2}</span>
+    {!twoLines && <span class="contact__line contact__line--narrow">{c.line2Mobile}</span>}
+    <span class="contact__line">
+      {c.line2}
+      {twoLines && (
+        <button class="contact__top contact__top--end" type="button" aria-label={c.backToTop}>
+          <Icon name="arrow-up-right" size={46} />
+        </button>
+      )}
+    </span>
   </p>
 
   <div class="copy">
@@ -120,6 +132,9 @@ const c = t.contact;
     place-items: center;
     color: #fff;
     letter-spacing: normal;
+  }
+  .contact__top--end {
+    display: none;
   }
   .contact__top :global(svg) {
     width: 46px;
@@ -242,6 +257,17 @@ const c = t.contact;
       width: 56px;
       height: 56px;
       margin: 9px 0 0 20px;
+    }
+    /* Italian: the text shrinks so that "insieme." plus the round button (76px) fit the box,
+       which also keeps "Lavoriamo" inside it */
+    .contact--two-lines {
+      container-type: inline-size;
+    }
+    .contact--two-lines .contact__big {
+      font-size: min(80px, calc((100cqi - 80px) / 3.3));
+    }
+    .contact--two-lines .contact__top--end {
+      display: grid;
     }
     .contact__top :global(svg) {
       width: 22px;
