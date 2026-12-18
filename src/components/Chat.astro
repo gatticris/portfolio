@@ -366,15 +366,11 @@ const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((to
     }
   }
 
-  /* On phones the chat uses the whole width of the screen, 16px from each edge */
+  /* On phones the open chat uses the whole width of the screen, 16px from each edge
+     (the "Chat with me" button stays in the bottom right corner) */
   @media (max-width: 809.98px) {
     .chat {
       left: 16px;
-    }
-    .chat__open {
-      left: 0;
-      right: 0;
-      justify-content: center;
     }
     .chat__panel,
     .is-open .chat__panel {
