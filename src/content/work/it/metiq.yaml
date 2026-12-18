@@ -39,9 +39,9 @@ blocks:
     cols: 3
     width: 740
     items:
-      - { src: ../../../../case-studies/metiq/09-noise-colours.png, alt: I quattro colori di rumore di Metiq con il timer }
-      - { src: ../../../../case-studies/metiq/10-timer-running.png, alt: Il timer che scorre mentre suona il rumore bianco }
-      - { src: ../../../../case-studies/metiq/11-settings.png, alt: "Le impostazioni di Metiq: suono, aspetto, lingua e timer predefiniti" }
+      - { src: ../../../../case-studies/metiq/09-noise-colours-it.png, alt: "I quattro colori di rumore di Metiq, con il marrone in riproduzione" }
+      - { src: ../../../../case-studies/metiq/10-timer-running-it.png, alt: Il timer che scorre mentre suona il rumore bianco }
+      - { src: ../../../../case-studies/metiq/11-settings-it.png, alt: "Le impostazioni di Metiq: suono e aspetto" }
 
   - type: text
     label: Dopo il lancio
@@ -73,12 +73,12 @@ blocks:
     cols: 3
     width: 740
     items:
-      - { video: metiq/18-mixing-sounds.mp4, sound: true, phone: true, alt: Mixare i suoni in Metiq }
-      - { src: ../../../../case-studies/metiq/19-ambient-presets.png, alt: Preset d’ambiente di Metiq come Cozy cabin e Tropical beach }
-      - { src: ../../../../case-studies/metiq/20-binaural-beats.png, alt: Il pannello dei battiti binaurali di Metiq con delta, theta, alfa, beta e gamma }
-      - { src: ../../../../case-studies/metiq/21-save-preset.png, alt: Salvare il mix attuale come preset in Metiq }
-      - { src: ../../../../case-studies/metiq/22-set-timer.png, alt: Impostare un timer nella schermata dei rumori }
-      - { src: ../../../../case-studies/metiq/23-noise-screen.png, alt: La schermata dei rumori di Metiq }
+      - { video: metiq/18-mixing-sounds-it.mp4, sound: true, phone: true, alt: Mixare i suoni in Metiq }
+      - { src: ../../../../case-studies/metiq/19-ambient-presets-it.png, alt: Preset d’ambiente di Metiq come Baita accogliente e Spiaggia tropicale }
+      - { src: ../../../../case-studies/metiq/20-binaural-beats-it.png, alt: "Il pannello dei battiti binaurali di Metiq con delta, theta, alfa, beta e gamma" }
+      - { src: ../../../../case-studies/metiq/21-save-preset-it.png, alt: Salvare il mix attuale come preset in Metiq }
+      - { src: ../../../../case-studies/metiq/22-set-timer-it.png, alt: Impostare un timer nella schermata dei rumori }
+      - { src: ../../../../case-studies/metiq/23-noise-screen-it.png, alt: La schermata dei rumori di Metiq }
   - type: text
     text: |
       Fin dall’inizio volevamo anche ==mantenere Metiq libera da pubblicità e tracciamento, e il progetto open source.==
