@@ -72,7 +72,7 @@ blocks:
       The new, redesigned flow brings a few key improvements:
       - ==More efficient flow==: clear stages make campaign creation easier to follow, with less scrolling;
       - ==Features visible when needed==: options are always available without overwhelming the flow;
-      - ==Live preview==: users can now see how their campaign is taking shape ad they built it
+      - ==Live preview==: users can now see how their campaign is taking shape as they build it.
   - type: media
     video: metrom/07-creating-a-campaign.mp4
     controls: true

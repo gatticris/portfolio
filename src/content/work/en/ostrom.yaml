@@ -59,7 +59,7 @@ blocks:
     text: From there, I mapped out the experience in Figma using Ostrom’s existing design system, creating a ==high-fidelity draft that gave us something concrete to review== and iterate on.
 
   - type: text
-    label: Edge cased & iterations
+    label: Edge cases & iterations
     title: Designing for what could go wrong
     text: |
       As we iterated on the experience, the team flagged different scenarios where NeoGrid might behave differently or ==where users could lose control.==
