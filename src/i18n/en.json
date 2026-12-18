@@ -50,14 +50,6 @@
     "comingSoon": "Coming soon",
     "items": [
       {
-        "id": "yeelds",
-        "client": "Yeelds",
-        "field": "DeFi / Yield Discovery",
-        "title": "An early idea, and a working MVP.",
-        "summary": "Defining a new product from the ground up, from brand identity to UX/UI.",
-        "imageAlt": "Yeelds app screens next to the line “Scout the best yields & Understand the risks”"
-      },
-      {
         "id": "homeserve",
         "client": "HomeServe Germany",
         "field": "B2C Insurance",
@@ -66,12 +58,12 @@
         "imageAlt": "A tradesperson arriving at a front door, with a HomeServe phone notification confirming the service request"
       },
       {
-        "id": "metrom",
-        "client": "Metrom",
-        "field": "Web3 / DeFi",
-        "title": "A new foundation for Metrom.",
-        "summary": "Bringing structure to an evolving product.",
-        "imageAlt": "Metrom interface pieces: date picker, token selector and a “Campaign published” message"
+        "id": "ostrom",
+        "client": "Ostrom",
+        "field": "B2C Energy",
+        "title": "What if your EV could earn while it charges?",
+        "summary": "Designing Ostrom’s NeoGrid® experience.",
+        "imageAlt": "A phone lock screen showing an Ostrom NeoGrid weekly summary notification, next to an electric car"
       },
       {
         "id": "metiq",
@@ -82,12 +74,20 @@
         "imageAlt": "Metiq app screens on Android phones, with the line “No ads. Fully offline.”"
       },
       {
-        "id": "ostrom",
-        "client": "Ostrom",
-        "field": "B2C Energy",
-        "title": "What if your EV could earn while it charges?",
-        "summary": "Designing Ostrom’s NeoGrid® experience.",
-        "imageAlt": "A phone lock screen showing an Ostrom NeoGrid weekly summary notification, next to an electric car"
+        "id": "yeelds",
+        "client": "Yeelds",
+        "field": "DeFi / Yield Discovery",
+        "title": "An early idea, and a working MVP.",
+        "summary": "Defining a new product from the ground up, from brand identity to UX/UI.",
+        "imageAlt": "Yeelds app screens next to the line “Scout the best yields & Understand the risks”"
+      },
+      {
+        "id": "metrom",
+        "client": "Metrom",
+        "field": "Web3 / DeFi",
+        "title": "A new foundation for Metrom.",
+        "summary": "Bringing structure to an evolving product.",
+        "imageAlt": "Metrom interface pieces: date picker, token selector and a “Campaign published” message"
       },
       {
         "id": "hundoclub",
@@ -106,6 +106,7 @@
     "back": "Back",
     "backToWork": "All work",
     "about": "About {client}",
+    "results": "Results",
     "nextProject": "Next project",
     "openLink": "Visit website",
     "enlarge": "View larger",

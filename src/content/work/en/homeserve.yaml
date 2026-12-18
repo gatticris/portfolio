@@ -11,6 +11,12 @@ tags:
 link: { label: View live project, url: https://www.homeserve.de/ }
 notice: "Please note: I worked on this project about two years ago. The live website and checkout have changed since then, so what you see online isn’t exactly what I designed."
 about: HomeServe is a global home insurance and home assistance provider, helping millions of homeowners protect and maintain their homes through subscription plans for essential household services.
+results:
+  items:
+    - { big: "-70%", text: Checkout drop-offs }
+    - { big: "+122%", text: Weekly leads }
+    - { big: "+125%", text: Customer base }
+  note: In the first 3 months after launch.
 cover: ../../../../case-studies/homeserve/01-cover.png
 coverAlt: A tradesperson arriving at a front door, with a HomeServe phone notification confirming the service request
 coverUrl: https://www.homeserve.de/
@@ -148,5 +154,5 @@ blocks:
   - type: columns
     items:
       - { big: "-70%", title: Checkout drop-offs, text: "Simplified the purchase journey by improving guidance, clarity, and user confidence at each stage" }
-      - { big: "122%", title: Weekly leads, text: Tested different value propositions and messages to see what worked best with German homeowners }
-      - { big: "125%", title: Customer base, text: Achieved within 3 months of launching the new website experience and marketing initiatives }
+      - { big: "+122%", title: Weekly leads, text: Tested different value propositions and messages to see what worked best with German homeowners }
+      - { big: "+125%", title: Customer base, text: Achieved within 3 months of launching the new website experience and marketing initiatives }

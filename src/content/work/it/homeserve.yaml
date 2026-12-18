@@ -5,12 +5,18 @@ title: Un servizio collaudato, ma un mercato diverso.
 subtitle: Aiutare HomeServe Germania a trasformare un servizio assicurativo poco conosciuto in un’esperienza facile da capire e di cui fidarsi.
 credit: { label: Progetto realizzato in collaborazione con Bonanza Studios, url: https://www.bonanza-studios.com/case-study/homeserve }
 tags:
-  - { label: Il mio ruolo, value: Product Designer }
+  - { label: Ruolo, value: Product Designer }
   - { label: Settore, value: B2C · Assicurazioni }
   - { label: Durata, value: 8 mesi }
 link: { label: Vedi il progetto online, url: https://www.homeserve.de/ }
 notice: "Nota: ho lavorato a questo progetto circa due anni fa. Da allora il sito e il checkout sono cambiati, quindi quello che vedi online non corrisponde del tutto a ciò che ho progettato."
 about: HomeServe è un fornitore internazionale di assicurazioni e assistenza per la casa, che aiuta milioni di proprietari a proteggere e mantenere la propria abitazione con abbonamenti per i servizi domestici essenziali.
+results:
+  items:
+    - { big: "-70%", text: Abbandoni al checkout }
+    - { big: "+122%", text: Contatti settimanali }
+    - { big: "+125%", text: Base clienti }
+  note: Nei primi 3 mesi dal lancio.
 cover: ../../../../case-studies/homeserve/homepage-cover-it.png
 coverAlt: Un artigiano arriva alla porta di casa, con una notifica di HomeServe sul telefono che conferma la richiesta di intervento
 coverUrl: https://www.homeserve.de/
@@ -147,5 +153,5 @@ blocks:
   - type: columns
     items:
       - { big: "-70%", title: Abbandoni al checkout, text: "Abbiamo semplificato il percorso d’acquisto migliorando la guida, la chiarezza e la fiducia degli utenti in ogni fase" }
-      - { big: "122%", title: Contatti settimanali, text: Abbiamo testato value proposition e messaggi diversi per capire cosa funzionava meglio con i proprietari di casa tedeschi }
-      - { big: "125%", title: Base clienti, text: Risultato raggiunto entro 3 mesi dal lancio del nuovo sito e delle iniziative di marketing }
+      - { big: "+122%", title: Contatti settimanali, text: Abbiamo testato value proposition e messaggi diversi per capire cosa funzionava meglio con i proprietari di casa tedeschi }
+      - { big: "+125%", title: Base clienti, text: Risultato raggiunto entro 3 mesi dal lancio del nuovo sito e delle iniziative di marketing }

@@ -5,7 +5,7 @@
     "lang": "it",
     "locale": "it_IT",
     "title": "Cristina Gatti — Product Designer",
-    "description": "Product Designer tra UX, prodotto e visual design. Scopri una selezione di progetti e case study.",
+    "description": "Product Designer tra UX, prodotto e visual design. Scopri una selezione dei miei progetti.",
     "shareImageAlt": "Il portfolio di Cristina Gatti: una foto di Cristina accanto alla presentazione come Product Designer",
     "awayTitle": "👀 Ehi, torna qui!"
   },
@@ -46,17 +46,9 @@
 
   "work": {
     "heading": "Progetti selezionati",
-    "viewCaseStudy": "Vedi il case study",
+    "viewCaseStudy": "Vedi il progetto",
     "comingSoon": "A breve",
     "items": [
-      {
-        "id": "yeelds",
-        "client": "Yeelds",
-        "field": "DeFi / Yield Discovery",
-        "title": "Un’idea appena nata, e un MVP funzionante.",
-        "summary": "Definire un nuovo prodotto da zero, dall’identità del brand alla UX/UI.",
-        "imageAlt": "Schermate dell’app Yeelds accanto alla scritta “Scopri i rendimenti migliori & Valuta i rischi”"
-      },
       {
         "id": "homeserve",
         "client": "HomeServe Germany",
@@ -66,12 +58,12 @@
         "imageAlt": "Un tecnico arriva alla porta di casa, con una notifica HomeServe sul telefono che conferma la richiesta di intervento"
       },
       {
-        "id": "metrom",
-        "client": "Metrom",
-        "field": "Web3 / DeFi",
-        "title": "Nuove fondamenta per Metrom.",
-        "summary": "Dare struttura a un prodotto in continua evoluzione.",
-        "imageAlt": "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
+        "id": "ostrom",
+        "client": "Ostrom",
+        "field": "Energia B2C",
+        "title": "E se la tua auto elettrica potesse farti guadagnare anche quando è in carica?",
+        "summary": "Progettare l’esperienza NeoGrid® di Ostrom.",
+        "imageAlt": "La schermata di blocco di un telefono con la notifica del riepilogo settimanale di Ostrom NeoGrid, accanto a un’auto elettrica"
       },
       {
         "id": "metiq",
@@ -82,12 +74,20 @@
         "imageAlt": "Schermate dell’app Metiq su telefoni Android, con la scritta “Senza pubblicità. Completamente offline.”"
       },
       {
-        "id": "ostrom",
-        "client": "Ostrom",
-        "field": "Energia B2C",
-        "title": "E se la tua auto elettrica potesse farti guadagnare anche quando è in carica?",
-        "summary": "Progettare l’esperienza NeoGrid® di Ostrom.",
-        "imageAlt": "La schermata di blocco di un telefono con la notifica del riepilogo settimanale di Ostrom NeoGrid, accanto a un’auto elettrica"
+        "id": "yeelds",
+        "client": "Yeelds",
+        "field": "DeFi / Yield Discovery",
+        "title": "Un’idea appena nata, e un MVP funzionante.",
+        "summary": "Definire un nuovo prodotto da zero, dall’identità del brand alla UX/UI.",
+        "imageAlt": "Schermate dell’app Yeelds accanto alla scritta “Scopri i rendimenti migliori & Valuta i rischi”"
+      },
+      {
+        "id": "metrom",
+        "client": "Metrom",
+        "field": "Web3 / DeFi",
+        "title": "Nuove fondamenta per Metrom.",
+        "summary": "Dare struttura a un prodotto in continua evoluzione.",
+        "imageAlt": "Elementi dell’interfaccia di Metrom: selettore di date, selettore di token e il messaggio “Campagna pubblicata”"
       },
       {
         "id": "hundoclub",
@@ -102,10 +102,11 @@
   },
 
   "caseStudy": {
-    "pageTitle": "{client}: case study — Cristina Gatti",
+    "pageTitle": "{client}: progetto — Cristina Gatti",
     "back": "Indietro",
     "backToWork": "Tutti i progetti",
     "about": "Cos’è {client}",
+    "results": "Risultati",
     "nextProject": "Progetto successivo",
     "openLink": "Visita il sito",
     "enlarge": "Vedi più grande",

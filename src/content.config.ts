@@ -172,6 +172,14 @@ const work = defineCollection({
       // A short highlighted notice, e.g. that the product is no longer live.
       notice: z.string().optional(),
       about: z.string().optional(),
+      // Key results in the left bar, under About: a big number and a few words each,
+      // plus an optional small line under them (e.g. "In the first 3 months after launch.").
+      results: z
+        .object({
+          items: z.array(z.object({ big: z.string(), text: z.string() })),
+          note: z.string().optional(),
+        })
+        .optional(),
       // Big image at the top of the story. Without it, the homepage cover is used.
       cover: image().optional(),
       coverAlt: z.string().optional(),

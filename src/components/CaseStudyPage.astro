@@ -91,8 +91,6 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           }
         </div>
 
-        {d.notice && <p class="cs-notice"><mark set:html={rich(d.notice)} /></p>}
-
         {
           d.about && (
             <section class="about">
@@ -131,6 +129,25 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
             </ul>
           )
         }
+
+        {
+          d.results && (
+            <section class="results">
+              <h2 class="label">{c.results}</h2>
+              <ul class="results__list">
+                {d.results.items.map((r) => (
+                  <li class="results__item">
+                    <span class="results__big">{r.big}</span>
+                    <span class="results__text">{keepShortWords(r.text)}</span>
+                  </li>
+                ))}
+              </ul>
+              {d.results.note && <p class="results__note">{keepShortWords(d.results.note)}</p>}
+            </section>
+          )
+        }
+
+        {d.notice && <p class="cs-notice"><mark set:html={rich(d.notice)} /></p>}
       </div>
     </aside>
 
@@ -360,13 +377,59 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
   }
   .about__text {
     margin-top: 8px;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.25;
     letter-spacing: -0.03em;
     color: var(--grey-warm);
   }
   .about__text + .about__text {
     margin-top: 12px;
+  }
+
+  /* Key results under About: big Geist Pixel number, a few words beside it */
+  .results {
+    margin-top: 36px;
+    animation: rise 0.8s 0.2s var(--ease-out) both;
+  }
+  /* one grid for all rows, so the words line up whatever the width of the numbers */
+  .results__list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .results__item {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    column-gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #d6d6d6;
+  }
+  .results__big {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    color: #0f0f0f;
+    white-space: nowrap;
+  }
+  .results__text {
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .results__note {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--grey);
   }
 
   /* ---------- Right side ---------- */
@@ -382,11 +445,11 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     margin-bottom: -2px;
     animation: rise 0.8s var(--ease-out) both;
   }
-  /* Notice under the logo (e.g. Metrom): the same blue highlight as "Available for work" */
+  /* Notice at the bottom of the left bar (e.g. Metrom, HomeServe): small, with the same blue highlight as "Available for work" */
   .cs-notice {
-    margin-top: 28px;
-    font-size: 14px;
-    line-height: 18px; /* the highlight's own height, so the lines join up */
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 17px; /* the highlight's own height, so the lines join up */
     letter-spacing: -0.02em;
     text-wrap: balance; /* no single word left alone on the last line */
     animation: rise 0.8s 0.04s var(--ease-out) both;
@@ -569,6 +632,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     .tags,
     .cs-notice,
     .about,
+    .results,
     .cs__cover {
       animation: none;
     }
@@ -596,7 +660,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
 
   /* Phone: the bar becomes the top of the page, followed by the story */
   @media (max-width: 809.98px) {
-    /* Order on a phone: Back + language, logo, notice, title, About, project facts, then cover and story */
+    /* Order on a phone: Back + language, logo, title, About, project facts, results, notice, then cover and story */
     .page {
       display: flex;
       flex-direction: column;
@@ -641,8 +705,7 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
       order: 2;
       margin-top: 22px; /* plus the 14px under the pinned bar */
     }
-    .bar__inner > .cs-notice {
-      order: 2;
+    .cs-notice {
       margin-top: 20px;
     }
     .bar__logo {
