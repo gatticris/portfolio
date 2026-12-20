@@ -2,7 +2,7 @@
 import WorkCard from './WorkCard.astro';
 import CursorPill from './CursorPill.astro';
 import { useText, type Lang } from '../i18n';
-import { coverFor, caseStudies, caseStudyPath } from '../lib/work';
+import { coverFor, caseStudies, caseStudyPath, previewFor } from '../lib/work';
 
 interface Props {
   lang: Lang;
@@ -22,6 +22,7 @@ const pages = await caseStudies(lang);
         title={item.title}
         summary={item.summary}
         image={coverFor(item.id, lang)}
+        preview={pages.has(item.id) ? previewFor(item.id, lang) : undefined}
         href={pages.has(item.id) ? caseStudyPath(item.id, lang) : undefined}
         imageAlt={item.imageAlt}
         comingSoon={'comingSoon' in item && item.comingSoon}
