@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { keepShortWords } from '../i18n';
-import type { Preview } from '../lib/work';
+import type { ReelFrame } from '../lib/work';
 
 interface Props {
   client: string;
@@ -16,10 +16,10 @@ interface Props {
   eager?: boolean;
   /** Case study page; without it the card is not a link. */
   href?: string;
-  /** Short clip that plays over the picture on hover. */
-  preview?: Preview;
+  /** Pictures from the case study that flick by over the cover on hover. */
+  reel?: ReelFrame[];
 }
-const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, preview } = Astro.props;
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel } = Astro.props;
 // The image and the title both open the case study. The image link is skipped by keyboard
 // and screen readers, so each card is a single stop: the title.
 const Media = href ? 'a' : 'div';
@@ -46,18 +46,11 @@ const summaryWords = keepShortWords(summary).split(' ');
       loading={eager ? 'eager' : 'lazy'}
     />
     {
-      preview && (
-        <span class="card__preview" aria-hidden="true">
-          <video
-            class:list={['card__clip', { 'card__clip--phone': preview.phone }]}
-            style={`aspect-ratio:${preview.ratio}`}
-            src={preview.src}
-            poster={preview.poster}
-            muted
-            loop
-            playsinline
-            preload="none"
-          />
+      reel && (
+        <span class="card__reel" aria-hidden="true">
+          {reel.map((f) => (
+            <img class="card__frame" data-src={f.src} width={f.width} height={f.height} alt="" decoding="async" />
+          ))}
         </span>
       )
     }
@@ -88,23 +81,36 @@ const summaryWords = keepShortWords(summary).split(' ');
 </article>
 
 <script>
-  // Hovering a case study picture plays a short clip of the project on top of it.
-  // Mouse only, and not for visitors who ask for reduced motion.
+  // Hovering a case study picture shows a quick reel of pictures from inside the case study,
+  // flicking by like a GIF. Pictures load on the first hover. Mouse only; off for reduced motion.
+  const FRAME_TIME = 750; // ms each picture stays
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (mouse && !still) {
     document.querySelectorAll<HTMLElement>('.card__media').forEach((media) => {
-      const clip = media.querySelector<HTMLVideoElement>('.card__clip');
-      if (!clip) return;
-      let pauseTimer = 0;
+      const frames = [...media.querySelectorAll<HTMLImageElement>('.card__frame')];
+      if (!frames.length) return;
+      let current = -1;
+      let timer = 0;
+      const show = (i: number) => {
+        frames.forEach((f, n) => {
+          f.classList.toggle('is-current', n === i);
+          f.classList.toggle('is-past', n === current && n !== i);
+        });
+        current = i;
+      };
       media.addEventListener('pointerenter', () => {
-        window.clearTimeout(pauseTimer);
+        frames.forEach((f) => {
+          if (!f.src) f.src = f.dataset.src!;
+        });
         media.classList.add('is-previewing');
-        clip.play().catch(() => {});
+        show(0);
+        window.clearInterval(timer);
+        timer = window.setInterval(() => show((current + 1) % frames.length), FRAME_TIME);
       });
       media.addEventListener('pointerleave', () => {
         media.classList.remove('is-previewing');
-        pauseTimer = window.setTimeout(() => clip.pause(), 400); // after it has faded out
+        window.clearInterval(timer);
       });
     });
   }
@@ -127,43 +133,53 @@ const summaryWords = keepShortWords(summary).split(' ');
     position: relative;
   }
 
-  /* Clip on hover: the picture softly blurs behind, and the clip rises into view in a window */
-  .card__preview {
+  /* Reel on hover: the cover softly blurs behind, and pictures from the case study
+     pop in one after the other, each with its own small tilt, like a deck being flicked */
+  .card__reel {
     position: absolute;
     inset: 0;
-    display: flex; /* flex, not grid: the clip's height in % then follows the picture */
-    align-items: center;
-    justify-content: center;
     background: rgba(18, 18, 18, 0.22);
     backdrop-filter: blur(14px);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s;
   }
-  .card__clip {
-    height: 80%;
-    max-width: 80%;
-    object-fit: cover;
-    border-radius: 12px;
-    background: #111;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-    transform: translateY(18px) scale(0.96);
-    transition: transform 0.6s var(--ease-out);
+  .card__frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: auto;
+    height: auto;
+    max-width: 78%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(24px) scale(0.92) rotate(var(--tilt, 0deg));
+    transition:
+      transform 0.5s var(--ease-out),
+      opacity 0.25s;
   }
-  /* Phone screen recordings get a thin dark bezel and round corners, like a phone */
-  .card__clip--phone {
-    height: 86%;
-    border: 5px solid #111;
-    border-radius: 28px;
+  .card__frame:nth-child(odd) {
+    --tilt: -2deg;
   }
-  .is-previewing .card__preview {
+  .card__frame:nth-child(even) {
+    --tilt: 2deg;
+  }
+  .card__frame.is-current {
+    opacity: 1;
+    z-index: 1;
+    transform: translate(-50%, -50%) rotate(var(--tilt));
+  }
+  /* the one before steps back and fades under the new one */
+  .card__frame.is-past {
+    transform: translate(-50%, -50%) translateY(-12px) scale(0.96) rotate(var(--tilt));
+  }
+  .is-previewing .card__reel {
     opacity: 1;
   }
-  .is-previewing .card__clip {
-    transform: none;
-  }
   @media not ((hover: hover) and (pointer: fine)), (prefers-reduced-motion: reduce) {
-    .card__preview {
+    .card__reel {
       display: none;
     }
   }
@@ -174,12 +190,12 @@ const summaryWords = keepShortWords(summary).split(' ');
   a.card__link:focus-visible {
     color: var(--blue);
   }
-  .card__media :global(img) {
+  .card__media :global(picture img) {
     width: 100%;
     height: auto;
     transition: transform 0.9s var(--ease-out);
   }
-  .card__media[data-cursor='case']:hover :global(img) {
+  .card__media[data-cursor='case']:hover :global(picture img) {
     transform: scale(1.05);
   }
 
@@ -212,7 +228,7 @@ const summaryWords = keepShortWords(summary).split(' ');
   .card__media[data-cursor='case'] {
     cursor: pointer;
   }
-  .card--soon .card__media :global(img) {
+  .card--soon .card__media :global(picture img) {
     opacity: 0.9;
   }
 

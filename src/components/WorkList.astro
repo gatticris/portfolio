@@ -2,7 +2,7 @@
 import WorkCard from './WorkCard.astro';
 import CursorPill from './CursorPill.astro';
 import { useText, type Lang } from '../i18n';
-import { coverFor, caseStudies, caseStudyPath, previewFor } from '../lib/work';
+import { coverFor, caseStudies, caseStudyPath, reelFor } from '../lib/work';
 
 interface Props {
   lang: Lang;
@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 const t = useText(lang);
 // Cards link to their case study page once one exists (src/content/work/<lang>/<id>.md).
 const pages = await caseStudies(lang);
+// Pictures that flick by over each card on hover (only for projects with a case study page)
+const reels = await Promise.all(t.work.items.map((item) => (pages.has(item.id) ? reelFor(item.id, lang) : undefined)));
 ---
 
 <section class="work" id="work" aria-label={t.work.heading}>
@@ -22,7 +24,7 @@ const pages = await caseStudies(lang);
         title={item.title}
         summary={item.summary}
         image={coverFor(item.id, lang)}
-        preview={pages.has(item.id) ? previewFor(item.id, lang) : undefined}
+        reel={reels[i]}
         href={pages.has(item.id) ? caseStudyPath(item.id, lang) : undefined}
         imageAlt={item.imageAlt}
         comingSoon={'comingSoon' in item && item.comingSoon}
