@@ -5,10 +5,10 @@ title: A sound app, built around simplicity and focus.
 subtitle: Designing a distraction-free sound experience with no ads, no tracking, and offline listening.
 tags:
   - { label: My role, value: Product Designer }
-  - { label: Industry, value: Productivity / Wellness }
+  - { label: Industry, value: B2C · Wellness }
   - { label: Duration, value: 2 weeks }
-link: { label: Get Metiq on Google Play, url: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US" }
-secondLink: { label: Support Metiq, url: "https://github.com/sponsors/metiq-xyz" }
+link: { label: Support Metiq, url: "https://github.com/sponsors/metiq-xyz" }
+secondLink: { label: Get Metiq on Google Play, url: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US" }
 about: |
   Metiq started as a side project between myself and a developer friend, with a straightforward idea: create a simple app for noise and ambient sounds.
   We wanted to build a minimal, functional experience that puts sound first, without unnecessary features or distractions getting in the way of listening.
