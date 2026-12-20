@@ -10,6 +10,12 @@ tags:
   - { label: Duration, value: 2 months }
 link: { label: View live project, url: https://www.ostrom.de/en }
 about: Ostrom is a German green energy provider building smarter ways for people to use, manage, and participate in the energy system.
+results:
+  items:
+    - { big: "1.1M+", text: Charging sessions optimised }
+    - { big: "€300", text: "Yearly earnings per EV, up to" }
+    - { big: "1st", text: Virtual power plant in Germany }
+  note: NeoGrid figures from Ostrom, September 2025.
 cover: ../../../../case-studies/ostrom/01-cover.png
 coverAlt: A phone lock screen showing an Ostrom NeoGrid weekly summary notification, next to an electric car
 coverUrl: https://www.ostrom.de/en/neogrid-ai
