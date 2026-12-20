@@ -40,7 +40,7 @@
   },
 
   "hero": {
-    "headline": "Product Designer with 4+ years of experience across {{product}}, {{UX}}, {{web}}, and {{marketing}} — ==from research and strategy to design and launch.==",
+    "headline": "Product Designer with 4+ years of experience across {{product|phone}}, {{UX|cursor}}, {{web|browser}}, and {{marketing|megaphone}} — ==from research and strategy to design and launch.==",
     "aside": "(ex-customer support, receptionist, communication assistant & cookie quality inspector)"
   },
 

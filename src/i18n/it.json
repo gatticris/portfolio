@@ -40,7 +40,7 @@
   },
 
   "hero": {
-    "headline": "Product Designer con oltre 4 anni di esperienza tra {{prodotto}}, {{UX}}, {{web}} e {{marketing}}, ==dalla ricerca e strategia alla progettazione e al lancio.==",
+    "headline": "Product Designer con oltre 4 anni di esperienza tra {{prodotto|phone}}, {{UX|cursor}}, {{web|browser}} e {{marketing|megaphone}}, ==dalla ricerca e strategia alla progettazione e al lancio.==",
     "aside": "(ex assistenza clienti, receptionist, assistente alla comunicazione e addetta al controllo qualità di biscotti)"
   },
 

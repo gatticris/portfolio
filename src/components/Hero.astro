@@ -5,8 +5,79 @@ interface Props {
   count: number;
 }
 const t = useText(Astro.props.lang);
-// Words written as {{word}} in the text files are the key words: they decode and turn blue on hover.
-const headline = richWords(t.hero.headline).replace(/\{\{([^}]+)\}\}/g, '<span class="hero__key">$1</span>');
+// Small pixel-art stickers, 12 × 12 squares ("#" is a filled square).
+const ICONS: Record<string, string[]> = {
+  phone: [
+    '..########..',
+    '..#......#..',
+    '..#.####.#..',
+    '..#.#..#.#..',
+    '..#.####.#..',
+    '..#......#..',
+    '..#.####.#..',
+    '..#......#..',
+    '..#.##.#.#..',
+    '..#......#..',
+    '..#..##..#..',
+    '..########..',
+  ],
+  cursor: [
+    '..#.........',
+    '..##........',
+    '..#.#.......',
+    '..#..#......',
+    '..#...#.....',
+    '..#....#....',
+    '..#.....#...',
+    '..#......#..',
+    '..#...####..',
+    '..#.#.#.....',
+    '..##...#....',
+    '........#...',
+  ],
+  browser: [
+    '############',
+    '#.#.#......#',
+    '############',
+    '#..........#',
+    '#.####.....#',
+    '#..........#',
+    '#.######...#',
+    '#.######...#',
+    '#..........#',
+    '#.###..###.#',
+    '#..........#',
+    '############',
+  ],
+  megaphone: [
+    '..........#.',
+    '.........##.',
+    '.......##.#.',
+    '#####.#...#.',
+    '#...##....#.',
+    '#...#.....#.',
+    '#...#.....#.',
+    '#...##....#.',
+    '#####.#...#.',
+    '.##....##.#.',
+    '.##......##.',
+    '.##.......#.',
+  ],
+};
+const icon = (name: string) => {
+  const rows = ICONS[name] ?? [];
+  const squares = rows.flatMap((row, y) => [...row].map((c, x) => (c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '')));
+  return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges">${squares.join('')}</svg>`;
+};
+// Words written as {{word|icon}} in the text files are the key words: on hover they turn blue
+// and their pixel sticker pops up from behind them.
+const TILTS = [-8, 7, -5, 9]; // each sticker leans its own way
+let keys = 0;
+const headline = richWords(t.hero.headline).replace(
+  /\{\{([^}|]+)\|([^}]+)\}\}/g,
+  (_, word, name) =>
+    `<span class="hero__key">${word}<span class="hero__pop" style="--tilt:${TILTS[keys++ % TILTS.length]}deg" aria-hidden="true">${icon(name)}</span></span>`,
+);
 ---
 
 <section class="hero">
@@ -18,11 +89,6 @@ const headline = richWords(t.hero.headline).replace(/\{\{([^}]+)\}\}/g, '<span c
     <p class="section-head__count">({Astro.props.count})</p>
   </div>
 </section>
-
-<script>
-  import { decodeOnHover } from '../lib/decode';
-  decodeOnHover('.hero__key');
-</script>
 
 <style>
   .hero {
@@ -45,12 +111,67 @@ const headline = richWords(t.hero.headline).replace(/\{\{([^}]+)\}\}/g, '<span c
   .hero__headline :global(.word) {
     display: inline-block;
   }
+  .hero__headline {
+    position: relative;
+    z-index: 0; /* lets the stickers sit behind the words without going behind the page */
+  }
   .hero__headline :global(.hero__key) {
+    position: relative;
     cursor: default;
     transition: color 0.2s;
   }
   .hero__headline :global(.hero__key:hover) {
     color: var(--blue);
+  }
+  /* The sticker waits hidden behind the word, then rises above it with a little tilt */
+  .hero__headline :global(.hero__pop) {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    z-index: -1;
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    padding: 9px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    color: var(--blue);
+    -webkit-text-stroke: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(40%) scale(0.6) rotate(0deg);
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.2s,
+      z-index 0s 0.2s; /* slips back behind the word on the way down */
+  }
+  .hero__headline :global(.hero__pop svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  .hero__headline :global(.hero__key:hover .hero__pop) {
+    z-index: 1; /* once out from behind its word, it sits over the line above */
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.2s,
+      z-index 0s 0.12s;
+    opacity: 1;
+    transform: translateY(-62%) scale(1) rotate(var(--tilt, -8deg));
+  }
+  /* Only with a mouse: on touch screens there is no hover */
+  @media not ((hover: hover) and (pointer: fine)) {
+    .hero__headline :global(.hero__pop) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__headline :global(.hero__pop) {
+      transition: opacity 0.2s;
+      transform: translateY(-62%) rotate(var(--tilt, -8deg));
+    }
   }
   .hero__headline :global(mark) {
     -webkit-box-decoration-break: clone;
