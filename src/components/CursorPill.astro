@@ -34,7 +34,8 @@ const { label } = Astro.props;
       py += (y - py) * 0.25;
       // Long labels stop at the right edge of the window instead of running off it.
       const left = Math.min(px + 20, document.documentElement.clientWidth - pill.offsetWidth - 8);
-      pill.style.transform = `translate3d(${left}px, ${py - 24}px, 0)`;
+      // "translate", not "transform": the grow-in then happens in place instead of pulling the label towards the corner
+      pill.style.translate = `${left}px ${py - 24}px`;
       raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
     let current: HTMLElement | null = null;
@@ -90,11 +91,13 @@ const { label } = Astro.props;
     /* Written once: the build adds the Safari version itself, and dropped this one when both were here */
     backdrop-filter: blur(24px) saturate(1.6);
     pointer-events: none;
+    /* Fades and grows a little in place, without sliding about */
     opacity: 0;
-    scale: 0.6;
+    scale: 0.95;
+    transform-origin: left center;
     transition:
       opacity 0.2s,
-      scale 0.3s var(--ease-out);
+      scale 0.2s var(--ease-out);
   }
   .cursor-pill.is-on {
     opacity: 1;

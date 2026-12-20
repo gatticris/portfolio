@@ -191,16 +191,21 @@ const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((to
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
+    /* Closing: gone before it starts to narrow, so the text is never seen squeezed */
     transition:
-      width 0.36s var(--ease-out),
-      opacity 0.24s,
-      visibility 0.24s;
+      opacity 0.12s,
+      width 0.3s var(--ease-out) 0.12s,
+      visibility 0s 0.42s;
   }
   .is-open .chat__panel {
     width: min(340px, calc(100vw - 32px));
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition:
+      width 0.36s var(--ease-out),
+      opacity 0.24s,
+      visibility 0s;
   }
 
   .chat__head {
