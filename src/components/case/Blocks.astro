@@ -252,6 +252,11 @@ let inner: 'h3' | 'h4' = 'h3';
                     </summary>
                     <div class="b-accordion__body">
                       <p set:html={rich(it.text)} />
+                      {/* On phones the screen sits inside the open row, right under its text */}
+                      <div class="b-phone b-accordion__phone">
+                        <Picture class="b-phone__frame" src={b.frame} alt="" formats={['avif']} fallbackFormat="webp" widths={[600]} sizes="220px" />
+                        <video class="b-phone__screen" {...videoFor(it.video)} data-autoplay muted loop playsinline preload="none" />
+                      </div>
                     </div>
                   </details>
                 ))}
@@ -311,7 +316,7 @@ let inner: 'h3' | 'h4' = 'h3';
 <script>
   // Accordion: one row closes while another opens, and the phone fades to the video of the open row.
   document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
-    const video = acc.querySelector<HTMLVideoElement>('.b-phone__screen')!;
+    const video = acc.querySelector<HTMLVideoElement>('.b-phone--solo .b-phone__screen')!;
     const rows = [...acc.querySelectorAll<HTMLDetailsElement>('details')];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const running = new Map<HTMLDetailsElement, Animation>();
@@ -359,7 +364,8 @@ let inner: 'h3' | 'h4' = 'h3';
           video.removeAttribute('poster'); // the still belongs to the first row
           video.preload = 'metadata';
           video.src = src;
-          video.play().catch(() => {});
+          // On phones this one is hidden (each row has its own), so don't download it there.
+          if (video.offsetParent) video.play().catch(() => {});
         },
         still.matches ? 0 : 250,
       );
@@ -1242,6 +1248,9 @@ let inner: 'h3' | 'h4' = 'h3';
   .b-accordion .b-phone__screen {
     transition: opacity 0.25s ease;
   }
+  .b-accordion__phone {
+    display: none;
+  }
   .b-accordion summary {
     list-style: none;
     display: flex;
@@ -1380,9 +1389,13 @@ let inner: 'h3' | 'h4' = 'h3';
     .b-accordion {
       grid-template-columns: 1fr;
     }
-    .b-accordion .b-phone {
+    .b-accordion .b-phone--solo {
+      display: none;
+    }
+    .b-accordion .b-accordion__phone {
+      display: block;
       width: 220px;
-      margin: 0 auto;
+      margin: 0 auto 24px;
     }
     .b-accordion summary {
       padding: 20px;
