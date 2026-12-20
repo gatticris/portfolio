@@ -6,77 +6,236 @@ interface Props {
 }
 const t = useText(Astro.props.lang);
 // Small pixel-art stickers, 12 × 12 squares ("#" is a filled square).
-const ICONS: Record<string, string[]> = {
-  phone: [
-    '..########..',
-    '..#......#..',
-    '..#.####.#..',
-    '..#.#..#.#..',
-    '..#.####.#..',
-    '..#......#..',
-    '..#.####.#..',
-    '..#......#..',
-    '..#.##.#.#..',
-    '..#......#..',
-    '..#..##..#..',
-    '..########..',
-  ],
-  cursor: [
-    '..#.........',
-    '..##........',
-    '..#.#.......',
-    '..#..#......',
-    '..#...#.....',
-    '..#....#....',
-    '..#.....#...',
-    '..#......#..',
-    '..#...####..',
-    '..#.#.#.....',
-    '..##...#....',
-    '........#...',
-  ],
-  browser: [
-    '############',
-    '#.#.#......#',
-    '############',
-    '#..........#',
-    '#.####.....#',
-    '#..........#',
-    '#.######...#',
-    '#.######...#',
-    '#..........#',
-    '#.###..###.#',
-    '#..........#',
-    '############',
-  ],
-  megaphone: [
-    '..........#.',
-    '.........##.',
-    '.......##.#.',
-    '#####.#...#.',
-    '#...##....#.',
-    '#...#.....#.',
-    '#...#.....#.',
-    '#...##....#.',
-    '#####.#...#.',
-    '.##....##.#.',
-    '.##......##.',
-    '.##.......#.',
-  ],
+// Small pixel-art stickers: a colour, and 12 × 12 squares ("#" is a filled square).
+// Light colours get dark squares so the icon stays readable.
+const ICONS: Record<string, { color: string; dark?: boolean; rows: string[] }> = {
+  phone: {
+    color: '#0099ff',
+    rows: [
+      '..########..',
+      '..#......#..',
+      '..#.####.#..',
+      '..#.#..#.#..',
+      '..#.####.#..',
+      '..#......#..',
+      '..#.####.#..',
+      '..#......#..',
+      '..#.##.#.#..',
+      '..#......#..',
+      '..#..##..#..',
+      '..########..',
+    ],
+  },
+  bulb: {
+    color: '#ffc933', dark: true,
+    rows: [
+      '....####....',
+      '...######...',
+      '..########..',
+      '..########..',
+      '..########..',
+      '...######...',
+      '....####....',
+      '............',
+      '....####....',
+      '....####....',
+      '.....##.....',
+      '............',
+    ],
+  },
+  gear: {
+    color: '#8b5cf6',
+    rows: [
+      '.....##.....',
+      '..#.####.#..',
+      '.##########.',
+      '..###..###..',
+      '.###....###.',
+      '####....####',
+      '####....####',
+      '.###....###.',
+      '..###..###..',
+      '.##########.',
+      '..#.####.#..',
+      '.....##.....',
+    ],
+  },
+  cursor: {
+    color: '#ff5fa2',
+    rows: [
+      '..#.........',
+      '..##........',
+      '..#.#.......',
+      '..#..#......',
+      '..#...#.....',
+      '..#....#....',
+      '..#.....#...',
+      '..#......#..',
+      '..#...####..',
+      '..#.#.#.....',
+      '..##...#....',
+      '........#...',
+    ],
+  },
+  smiley: {
+    color: '#ffc933', dark: true,
+    rows: [
+      '...######...',
+      '..########..',
+      '.##########.',
+      '###..##..###',
+      '###..##..###',
+      '############',
+      '############',
+      '##.######.##',
+      '###.####.###',
+      '.###....###.',
+      '..########..',
+      '...######...',
+    ],
+  },
+  magnifier: {
+    color: '#1fc46e',
+    rows: [
+      '..####......',
+      '.######.....',
+      '###..###....',
+      '##....##....',
+      '##....##....',
+      '###..###....',
+      '.######.....',
+      '..#####.....',
+      '......###...',
+      '.......###..',
+      '........###.',
+      '.........##.',
+    ],
+  },
+  browser: {
+    color: '#8b5cf6',
+    rows: [
+      '############',
+      '#.#.#......#',
+      '############',
+      '#..........#',
+      '#.####.....#',
+      '#..........#',
+      '#.######...#',
+      '#.######...#',
+      '#..........#',
+      '#.###..###.#',
+      '#..........#',
+      '############',
+    ],
+  },
+  globe: {
+    color: '#0099ff',
+    rows: [
+      '...######...',
+      '..#..##..#..',
+      '.#..#..#..#.',
+      '############',
+      '#..#....#..#',
+      '#..#....#..#',
+      '#..#....#..#',
+      '#..#....#..#',
+      '############',
+      '.#..#..#..#.',
+      '..#..##..#..',
+      '...######...',
+    ],
+  },
+  code: {
+    color: '#ff7a2f',
+    rows: [
+      '............',
+      '............',
+      '.......#....',
+      '..#....#.#..',
+      '.#....#...#.',
+      '#.....#....#',
+      '#....#.....#',
+      '.#...#....#.',
+      '..#.#....#..',
+      '....#.......',
+      '............',
+      '............',
+    ],
+  },
+  megaphone: {
+    color: '#ff7a2f',
+    rows: [
+      '..........#.',
+      '.........##.',
+      '.......##.#.',
+      '#####.#...#.',
+      '#...##....#.',
+      '#...#.....#.',
+      '#...#.....#.',
+      '#...##....#.',
+      '#####.#...#.',
+      '.##....##.#.',
+      '.##......##.',
+      '.##.......#.',
+    ],
+  },
+  chart: {
+    color: '#1fc46e',
+    rows: [
+      '............',
+      '.........##.',
+      '.........##.',
+      '.........##.',
+      '.....##..##.',
+      '.....##..##.',
+      '.....##..##.',
+      '.##..##..##.',
+      '.##..##..##.',
+      '.##..##..##.',
+      '.##..##..##.',
+      '############',
+    ],
+  },
+  heart: {
+    color: '#ff4d6d',
+    rows: [
+      '............',
+      '.###....###.',
+      '#####..#####',
+      '############',
+      '############',
+      '############',
+      '.##########.',
+      '..########..',
+      '...######...',
+      '....####....',
+      '.....##.....',
+      '............',
+    ],
+  },
 };
 const icon = (name: string) => {
-  const rows = ICONS[name] ?? [];
+  const rows = ICONS[name]?.rows ?? [];
   const squares = rows.flatMap((row, y) => [...row].map((c, x) => (c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '')));
   return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges">${squares.join('')}</svg>`;
 };
-// Words written as {{word|icon}} in the text files are the key words: on hover they turn blue
-// and their pixel sticker pops up from behind them.
-const TILTS = [-8, 7, -5, 9]; // each sticker leans its own way
-let keys = 0;
+// The three stickers of a word fan out: left, middle (a little higher), right.
+const FAN = [
+  { x: -46, lift: -58, tilt: -12 },
+  { x: 0, lift: -86, tilt: 4 },
+  { x: 46, lift: -58, tilt: 11 },
+];
+const sticker = (name: string, i: number) => {
+  const f = FAN[i % FAN.length];
+  const { color, dark } = ICONS[name] ?? { color: '#121212' };
+  const style = `--x:${f.x}px;--lift:${f.lift}%;--tilt:${f.tilt}deg;--delay:${i * 45}ms;background:${color};color:${dark ? '#121212' : '#fff'}`;
+  return `<span class="hero__pop" style="${style}" aria-hidden="true">${icon(name)}</span>`;
+};
+// Words written as {{word|icon,icon,icon}} in the text files are the key words: on hover
+// their pixel stickers pop up from behind them.
 const headline = richWords(t.hero.headline).replace(
   /\{\{([^}|]+)\|([^}]+)\}\}/g,
-  (_, word, name) =>
-    `<span class="hero__key">${word}<span class="hero__pop" style="--tilt:${TILTS[keys++ % TILTS.length]}deg" aria-hidden="true">${icon(name)}</span></span>`,
+  (_, word, names) => `<span class="hero__key">${word}${names.split(',').map((n: string, i: number) => sticker(n.trim(), i)).join('')}</span>`,
 );
 ---
 
@@ -128,26 +287,25 @@ const headline = richWords(t.hero.headline).replace(
     text-decoration-style: solid;
     text-decoration-color: currentColor;
   }
-  /* The sticker waits hidden behind the word, then rises above it with a little tilt */
+  /* The stickers wait hidden behind the word, then fan out above it, one after the other.
+     Colour, position, tilt and delay of each come from the style set above. */
   .hero__headline :global(.hero__pop) {
     position: absolute;
     left: 50%;
     bottom: 50%;
     z-index: -1;
-    width: 52px;
-    height: 52px;
-    margin-left: -26px;
-    padding: 9px;
-    border-radius: 12px;
-    background: #121212;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    color: #fff;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    padding: 8px;
+    border-radius: 11px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
     -webkit-text-stroke: 0;
     pointer-events: none;
     opacity: 0;
-    transform: translateY(40%) scale(0.6) rotate(0deg);
+    transform: translate(0, 40%) scale(0.6) rotate(0deg);
     transition:
-      transform 0.45s var(--ease-out),
+      transform 0.4s var(--ease-out),
       opacity 0.2s,
       z-index 0s 0.2s; /* slips back behind the word on the way down */
   }
@@ -160,11 +318,11 @@ const headline = richWords(t.hero.headline).replace(
   .hero__headline :global(.hero__key:hover .hero__pop) {
     z-index: 1; /* once out from behind its word, it sits over the line above */
     transition:
-      transform 0.45s var(--ease-out),
-      opacity 0.2s,
-      z-index 0s 0.12s;
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay), /* a little bounce */
+      opacity 0.2s var(--delay),
+      z-index 0s calc(var(--delay) + 0.12s);
     opacity: 1;
-    transform: translateY(-62%) scale(1) rotate(var(--tilt, -8deg));
+    transform: translate(var(--x), var(--lift)) scale(1) rotate(var(--tilt));
   }
   /* Only with a mouse: on touch screens there is no hover */
   @media not ((hover: hover) and (pointer: fine)) {
@@ -178,7 +336,7 @@ const headline = richWords(t.hero.headline).replace(
   @media (prefers-reduced-motion: reduce) {
     .hero__headline :global(.hero__pop) {
       transition: opacity 0.2s;
-      transform: translateY(-62%) rotate(var(--tilt, -8deg));
+      transform: translate(var(--x), var(--lift)) rotate(var(--tilt));
     }
   }
   .hero__headline :global(mark) {
