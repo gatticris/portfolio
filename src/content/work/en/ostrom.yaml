@@ -13,7 +13,7 @@ about: Ostrom is a German green energy provider building smarter ways for people
 results:
   items:
     - { big: "1.1M+", text: Charging sessions optimised }
-    - { big: "€300", text: "Yearly earnings per EV, up to" }
+    - { big: "€300", text: "Maximum yearly earnings per EV" }
     - { big: "1st", text: Virtual power plant in Germany }
   note: NeoGrid figures from Ostrom, September 2025.
 cover: ../../../../case-studies/ostrom/01-cover.png

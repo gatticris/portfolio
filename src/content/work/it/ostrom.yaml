@@ -14,7 +14,7 @@ about: Ostrom è un fornitore tedesco di energia rinnovabile che sviluppa soluzi
 results:
   items:
     - { big: "1.1M+", text: Ricariche ottimizzate }
-    - { big: "€300", text: "Guadagno annuo per auto, fino a" }
+    - { big: "€300", text: "Guadagno annuo massimo per auto" }
     - { big: "1ª", text: Centrale elettrica virtuale in Germania }
   note: Dati NeoGrid di Ostrom, settembre 2025.
 cover: ../../../../case-studies/ostrom/homepage-cover-it.png
