@@ -12,6 +12,12 @@ secondLink: { label: Sostieni Metiq, url: "https://github.com/sponsors/metiq-xyz
 about: |
   Metiq è nata come progetto personale insieme ad uno sviluppatore, da un’idea molto semplice: creare un’app essenziale per rumori e suoni d’ambiente.
   Volevamo un’esperienza minimale e funzionale che mettesse il suono al primo posto, senza funzioni superflue o distrazioni a disturbare l’ascolto.
+results:
+  items:
+    - { big: "4.8★", text: Valutazione da 90 utenti }
+    - { big: "1.4K", text: Utenti attivi al mese }
+    - { big: "43", text: Recensioni scritte }
+  note: Su Google Play, dicembre 2026.
 cover: ../../../../case-studies/metiq/homepage-cover-it.png
 coverAlt: "Schermate dell’app Metiq su telefoni Android, con la scritta “Nessuna pubblicità. Completamente offline.”"
 coverUrl: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US"

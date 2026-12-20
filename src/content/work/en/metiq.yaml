@@ -12,6 +12,12 @@ secondLink: { label: Support Metiq, url: "https://github.com/sponsors/metiq-xyz"
 about: |
   Metiq started as a side project between myself and a developer friend, with a straightforward idea: create a simple app for noise and ambient sounds.
   We wanted to build a minimal, functional experience that puts sound first, without unnecessary features or distractions getting in the way of listening.
+results:
+  items:
+    - { big: "4.8★", text: Rating from 90 users }
+    - { big: "1.4K", text: Monthly active users }
+    - { big: "43", text: Written reviews }
+  note: On Google Play, December 2026.
 cover: ../../../../case-studies/metiq/01-cover.png
 coverAlt: "Metiq app screens on Android phones, with the line “No ads. Fully offline.”"
 coverUrl: "https://play.google.com/store/apps/details?id=xyz.metiq&hl=en_US"
