@@ -68,6 +68,12 @@ const summaryWords = keepShortWords(summary).split(' ');
   </div>
 </article>
 
+<script>
+  import { decodeOnHover } from '../lib/decode';
+  // Hovering a card (picture or title) shuffles its pixel title for a moment.
+  decodeOnHover('.card', '.card__title .word');
+</script>
+
 <style>
   .card {
     padding: 28px 0;

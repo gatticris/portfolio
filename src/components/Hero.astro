@@ -5,10 +5,12 @@ interface Props {
   count: number;
 }
 const t = useText(Astro.props.lang);
+// Words written as {{word}} in the text files are the key words: they decode and turn blue on hover.
+const headline = richWords(t.hero.headline).replace(/\{\{([^}]+)\}\}/g, '<span class="hero__key">$1</span>');
 ---
 
 <section class="hero">
-  <h2 class="hero__headline" set:html={richWords(t.hero.headline)} />
+  <h2 class="hero__headline" set:html={headline} />
   <p class="hero__aside">{t.hero.aside}</p>
 
   <div class="section-head hero__work-head">
@@ -16,6 +18,11 @@ const t = useText(Astro.props.lang);
     <p class="section-head__count">({Astro.props.count})</p>
   </div>
 </section>
+
+<script>
+  import { decodeOnHover } from '../lib/decode';
+  decodeOnHover('.hero__key');
+</script>
 
 <style>
   .hero {
@@ -37,6 +44,13 @@ const t = useText(Astro.props.lang);
   }
   .hero__headline :global(.word) {
     display: inline-block;
+  }
+  .hero__headline :global(.hero__key) {
+    cursor: default;
+    transition: color 0.2s;
+  }
+  .hero__headline :global(.hero__key:hover) {
+    color: var(--blue);
   }
   .hero__headline :global(mark) {
     -webkit-box-decoration-break: clone;
