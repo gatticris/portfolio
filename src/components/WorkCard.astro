@@ -69,12 +69,12 @@ const summaryWords = keepShortWords(summary).split(' ');
 </article>
 
 <script>
-  // Hovering a case study picture breaks it into big pixels for a moment, which sharpen
-  // back step by step, like an old screen loading. Mouse only; off for reduced motion.
+  // Hovering a case study picture breaks it into small pixels for a split second, which
+  // sharpen back in a few quick steps, like an old screen loading. Mouse only; off for reduced motion.
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BLOCKS = [40, 24, 14, 8, 4]; // pixel size of each step, in screen pixels
-  const STEP = 65; // ms per step
+  const BLOCKS = [12, 6, 3]; // pixel size of each step, in screen pixels
+  const STEP = 45; // ms per step
   if (mouse && !still) {
     document.querySelectorAll<HTMLElement>('.card__media').forEach((media) => {
       const img = media.querySelector('img');
@@ -108,7 +108,7 @@ const summaryWords = keepShortWords(summary).split(' ');
         window.setTimeout(() => {
           canvas.remove();
           busy = false;
-        }, STEP * BLOCKS.length + 250);
+        }, STEP * BLOCKS.length + 160);
       });
     });
   }
@@ -139,7 +139,7 @@ const summaryWords = keepShortWords(summary).split(' ');
     pointer-events: none;
     transition:
       transform 0.9s var(--ease-out),
-      opacity 0.25s;
+      opacity 0.15s;
   }
   .card__media[data-cursor='case']:hover :global(.card__pixels) {
     transform: scale(1.05);

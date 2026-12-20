@@ -115,13 +115,18 @@ const headline = richWords(t.hero.headline).replace(
     position: relative;
     z-index: 0; /* lets the stickers sit behind the words without going behind the page */
   }
+  /* A dotted pixel underline shows these words do something; it turns solid on hover */
   .hero__headline :global(.hero__key) {
     position: relative;
     cursor: default;
-    transition: color 0.2s;
+    text-decoration: underline dotted 2px;
+    text-decoration-color: #b4b4b4;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.2s;
   }
   .hero__headline :global(.hero__key:hover) {
-    color: var(--blue);
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
   }
   /* The sticker waits hidden behind the word, then rises above it with a little tilt */
   .hero__headline :global(.hero__pop) {
@@ -134,9 +139,9 @@ const headline = richWords(t.hero.headline).replace(
     margin-left: -26px;
     padding: 9px;
     border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    color: var(--blue);
+    background: #121212;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    color: #fff;
     -webkit-text-stroke: 0;
     pointer-events: none;
     opacity: 0;
@@ -165,6 +170,9 @@ const headline = richWords(t.hero.headline).replace(
   @media not ((hover: hover) and (pointer: fine)) {
     .hero__headline :global(.hero__pop) {
       display: none;
+    }
+    .hero__headline :global(.hero__key) {
+      text-decoration: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
