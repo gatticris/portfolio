@@ -548,8 +548,9 @@ const summaryWords = keepShortWords(summary).split(' ');
   .card__media[data-cursor='case'] {
     cursor: pointer;
   }
-  .card--soon .card__media :global(picture img) {
-    opacity: 0.9;
+  /* "Coming soon" projects are a little faded, as they can't be opened yet */
+  .card--soon.is-visible {
+    opacity: 0.8;
   }
 
   .card__meta {
