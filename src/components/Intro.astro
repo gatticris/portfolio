@@ -21,12 +21,21 @@ const letters = [...t.intro.hello];
   <div class="intro__shade"></div>
 </div>
 <script is:inline>
-  // Play the intro only when arriving from outside the site, not when coming back
-  // from a case study or switching language. Runs right away, so it never flashes.
+  // Play the intro when arriving from outside the site, on a reload, and after the
+  // automatic switch to Italian; skip it when coming back from a case study or
+  // switching language. Runs right away, so it never flashes.
   (function () {
     try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var reload = nav && nav.type === 'reload';
+      var redirected = false;
+      try {
+        redirected = sessionStorage.getItem('intro-play') === '1';
+        sessionStorage.removeItem('intro-play');
+      } catch (e) {}
       var ref = document.referrer;
-      if (ref && new URL(ref).origin === location.origin) document.getElementById('intro').remove();
+      var fromSite = ref && new URL(ref).origin === location.origin;
+      if (fromSite && !reload && !redirected) document.getElementById('intro').remove();
     } catch (e) {}
   })();
 </script>

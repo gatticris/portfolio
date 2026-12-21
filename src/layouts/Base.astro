@@ -49,6 +49,8 @@ const isEnglishHome = lang === defaultLang && localPath(here, defaultLang) === '
               var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
               if (chosen === 'it' || (!chosen && /^it\b/i.test(browser))) {
                 document.documentElement.style.visibility = 'hidden';
+                // Tell the Italian homepage to still play the opening animation.
+                sessionStorage.setItem('intro-play', '1');
                 location.replace('/it/' + location.search + location.hash);
               }
             } catch (e) {}
