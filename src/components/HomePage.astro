@@ -82,11 +82,11 @@ const publishedCount = t.work.items.filter((i) => !('comingSoon' in i && i.comin
       position: relative;
       z-index: 1;
       margin: 0;
-      padding: 20px var(--side) 0; /* nothing under the blue Contact box */
+      padding: 20px 0 0; /* nothing under or beside the blue Contact section: it reaches the screen edges */
       background: var(--bg);
     }
     .main__stack {
-      padding-top: 0;
+      padding: 0 var(--side);
     }
     /* no sidebar on a phone, so no divider line on the left */
     .main__stack::before {

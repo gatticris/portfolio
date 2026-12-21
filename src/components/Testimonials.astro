@@ -336,7 +336,9 @@ const photoFor = (id: string) => {
   @media (max-width: 809.98px) {
     .quotes {
       min-height: 0;
-      padding: 52px 12px 30px;
+      /* the grey reaches both screen edges; the text lines up with the rest of the page */
+      margin-inline: calc(-1 * var(--side));
+      padding: 52px var(--side) 30px;
     }
     .quotes__people {
       margin-top: 49px;
