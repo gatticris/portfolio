@@ -2,7 +2,7 @@
 import WorkCard from './WorkCard.astro';
 import CursorPill from './CursorPill.astro';
 import { useText, type Lang } from '../i18n';
-import { coverFor, caseStudies, caseStudyPath, reelFor } from '../lib/work';
+import { coverFor, caseStudies, caseStudyPath, reelFor, clipFor, topInFront, nudgesFor } from '../lib/work';
 
 interface Props {
   lang: Lang;
@@ -25,6 +25,9 @@ const reels = await Promise.all(t.work.items.map((item) => (pages.has(item.id) ?
         summary={item.summary}
         image={coverFor(item.id, lang)}
         reel={reels[i]}
+        clip={pages.has(item.id) ? clipFor(item.id, lang) : undefined}
+        topInFront={topInFront(item.id)}
+        nudges={nudgesFor(item.id)}
         href={pages.has(item.id) ? caseStudyPath(item.id, lang) : undefined}
         imageAlt={item.imageAlt}
         comingSoon={'comingSoon' in item && item.comingSoon}

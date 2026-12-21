@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { langCodes, localPath, type Lang } from '../i18n';
 import { getImage } from 'astro:assets';
+import { videoFor } from './video';
 
 // Cover images, matched to projects by their "id" in the text file.
 // Each project's folder has the English cover, homepage-cover.png, and one per other language,
@@ -57,7 +58,7 @@ export const caseStudyPath = (id: string, lang: Lang) => localPath(`/work/${id}`
 const REELS: Record<string, string[]> = {
   homeserve: [
     '05-remote-workshop.png',
-    '06-principle-peace-of-mind.png',
+    '10-website-pages.png',
     '09-new-website-and-checkout.jpg',
     '13-checkout-on-phone.png',
     '15-ad-toilette-defekt.jpg',
@@ -87,12 +88,11 @@ const REELS: Record<string, string[]> = {
     '10-setting-rewards.png',
   ],
   yeelds: [
-    '04-sketches-planet.png',
-    '02-brand-board.jpg',
-    '05-rabbit-tshirt.png',
     '07-rabbit-curious.png',
-    '13-dashboard.jpg',
-    '16-morpho-yield-page.jpg',
+    '05-rabbit-tshirt.png',
+    '06-rabbit-social-post.png',
+    '08-planet-tshirt.png',
+    '09-planet-stickers.png',
   ],
 };
 
@@ -115,4 +115,44 @@ export async function reelFor(id: string, lang: Lang): Promise<ReelFrame[] | und
       return { src: img.src, width: img.attributes.width as number, height: img.attributes.height as number };
     }),
   );
+}
+
+// Video from the case study that plays in the pop-out on hover (homepage), when the project has one.
+// A version with "-it" before ".mp4" is used on the Italian page when there is one, and a sharper
+// copy made for the hover, "<name>-hover.mp4", when there is one (the still frame stays the same).
+const CLIPS: Record<string, string> = {
+  homeserve: 'homeserve/12-checkout-steps.mp4',
+  ostrom: 'ostrom/10-neogrid-flow.mp4',
+  metiq: 'metiq/18-mixing-sounds.mp4',
+  metrom: 'metrom/07-creating-a-campaign.mp4',
+};
+
+export type Clip = { src: string; poster?: string };
+
+// Projects whose top card, in the hover pop-out, sits in front of the cover instead of behind it.
+export const topInFront = (id: string) => ['metiq', 'yeelds'].includes(id);
+
+// Cards of the hover pop-out moved from their usual spot for one project (by their place in the
+// pop-out: 0 front left, 1 front right, 2 back left, 3 back right, 4 top), as parts of the width/height.
+const NUDGES: Record<string, Record<number, { x?: number; y?: number }>> = {
+  metiq: { 2: { x: 0.27, y: 0.26 } }, // the back-left phone was hidden behind the front one
+};
+export const nudgesFor = (id: string) => NUDGES[id];
+
+export function clipFor(id: string, lang: Lang): Clip | undefined {
+  const name = CLIPS[id];
+  if (!name) return undefined;
+  const pick = (n: string) => {
+    try {
+      return videoFor(n.replace(/\.mp4$/, `-${lang}.mp4`));
+    } catch {
+      return videoFor(n);
+    }
+  };
+  const clip = pick(name);
+  try {
+    return { src: pick(name.replace(/\.mp4$/, '-hover.mp4')).src, poster: clip.poster };
+  } catch {
+    return clip;
+  }
 }

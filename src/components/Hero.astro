@@ -5,237 +5,13 @@ interface Props {
   count: number;
 }
 const t = useText(Astro.props.lang);
-// Small pixel-art stickers, 12 × 12 squares ("#" is a filled square).
-// Small pixel-art stickers: a colour, and 12 × 12 squares ("#" is a filled square).
-// Light colours get dark squares so the icon stays readable.
-const ICONS: Record<string, { color: string; dark?: boolean; rows: string[] }> = {
-  phone: {
-    color: '#0099ff',
-    rows: [
-      '..########..',
-      '..#......#..',
-      '..#.####.#..',
-      '..#.#..#.#..',
-      '..#.####.#..',
-      '..#......#..',
-      '..#.####.#..',
-      '..#......#..',
-      '..#.##.#.#..',
-      '..#......#..',
-      '..#..##..#..',
-      '..########..',
-    ],
-  },
-  bulb: {
-    color: '#ffc933', dark: true,
-    rows: [
-      '....####....',
-      '...######...',
-      '..########..',
-      '..########..',
-      '..########..',
-      '...######...',
-      '....####....',
-      '............',
-      '....####....',
-      '....####....',
-      '.....##.....',
-      '............',
-    ],
-  },
-  gear: {
-    color: '#8b5cf6',
-    rows: [
-      '.....##.....',
-      '..#.####.#..',
-      '.##########.',
-      '..###..###..',
-      '.###....###.',
-      '####....####',
-      '####....####',
-      '.###....###.',
-      '..###..###..',
-      '.##########.',
-      '..#.####.#..',
-      '.....##.....',
-    ],
-  },
-  cursor: {
-    color: '#ff5fa2',
-    rows: [
-      '..#.........',
-      '..##........',
-      '..#.#.......',
-      '..#..#......',
-      '..#...#.....',
-      '..#....#....',
-      '..#.....#...',
-      '..#......#..',
-      '..#...####..',
-      '..#.#.#.....',
-      '..##...#....',
-      '........#...',
-    ],
-  },
-  smiley: {
-    color: '#ffc933', dark: true,
-    rows: [
-      '...######...',
-      '..########..',
-      '.##########.',
-      '###..##..###',
-      '###..##..###',
-      '############',
-      '############',
-      '##.######.##',
-      '###.####.###',
-      '.###....###.',
-      '..########..',
-      '...######...',
-    ],
-  },
-  magnifier: {
-    color: '#1fc46e',
-    rows: [
-      '..####......',
-      '.######.....',
-      '###..###....',
-      '##....##....',
-      '##....##....',
-      '###..###....',
-      '.######.....',
-      '..#####.....',
-      '......###...',
-      '.......###..',
-      '........###.',
-      '.........##.',
-    ],
-  },
-  browser: {
-    color: '#8b5cf6',
-    rows: [
-      '############',
-      '#.#.#......#',
-      '############',
-      '#..........#',
-      '#.####.....#',
-      '#..........#',
-      '#.######...#',
-      '#.######...#',
-      '#..........#',
-      '#.###..###.#',
-      '#..........#',
-      '############',
-    ],
-  },
-  globe: {
-    color: '#0099ff',
-    rows: [
-      '...######...',
-      '..#..##..#..',
-      '.#..#..#..#.',
-      '############',
-      '#..#....#..#',
-      '#..#....#..#',
-      '#..#....#..#',
-      '#..#....#..#',
-      '############',
-      '.#..#..#..#.',
-      '..#..##..#..',
-      '...######...',
-    ],
-  },
-  code: {
-    color: '#ff7a2f',
-    rows: [
-      '............',
-      '............',
-      '.......#....',
-      '..#....#.#..',
-      '.#....#...#.',
-      '#.....#....#',
-      '#....#.....#',
-      '.#...#....#.',
-      '..#.#....#..',
-      '....#.......',
-      '............',
-      '............',
-    ],
-  },
-  megaphone: {
-    color: '#ff7a2f',
-    rows: [
-      '..........#.',
-      '.........##.',
-      '.......##.#.',
-      '#####.#...#.',
-      '#...##....#.',
-      '#...#.....#.',
-      '#...#.....#.',
-      '#...##....#.',
-      '#####.#...#.',
-      '.##....##.#.',
-      '.##......##.',
-      '.##.......#.',
-    ],
-  },
-  chart: {
-    color: '#1fc46e',
-    rows: [
-      '............',
-      '.........##.',
-      '.........##.',
-      '.........##.',
-      '.....##..##.',
-      '.....##..##.',
-      '.....##..##.',
-      '.##..##..##.',
-      '.##..##..##.',
-      '.##..##..##.',
-      '.##..##..##.',
-      '############',
-    ],
-  },
-  heart: {
-    color: '#ff4d6d',
-    rows: [
-      '............',
-      '.###....###.',
-      '#####..#####',
-      '############',
-      '############',
-      '############',
-      '.##########.',
-      '..########..',
-      '...######...',
-      '....####....',
-      '.....##.....',
-      '............',
-    ],
-  },
-};
-const icon = (name: string) => {
-  const rows = ICONS[name]?.rows ?? [];
-  const squares = rows.flatMap((row, y) => [...row].map((c, x) => (c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '')));
-  return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges">${squares.join('')}</svg>`;
-};
-// The three stickers of a word fan out: left, middle (a little higher), right.
-const FAN = [
-  { x: -46, lift: -58, tilt: -12 },
-  { x: 0, lift: -86, tilt: 4 },
-  { x: 46, lift: -58, tilt: 11 },
-];
-const sticker = (name: string, i: number) => {
-  const f = FAN[i % FAN.length];
-  const { color, dark } = ICONS[name] ?? { color: '#121212' };
-  const style = `--x:${f.x}px;--lift:${f.lift}%;--tilt:${f.tilt}deg;--delay:${i * 45}ms;background:${color};color:${dark ? '#121212' : '#fff'}`;
-  return `<span class="hero__pop" style="${style}" aria-hidden="true">${icon(name)}</span>`;
-};
-// Words written as {{word|icon,icon,icon}} in the text files are the key words: on hover
-// their pixel stickers pop up from behind them.
+// Words written as {{word}} in the text files are the key words: on hover their letters
+// scramble through random pixel characters and settle back, one after another.
+// Each letter gets its own box so the scramble never moves the rest of the line.
 const headline = richWords(t.hero.headline).replace(
-  /\{\{([^}|]+)\|([^}]+)\}\}/g,
-  (_, word, names) => `<span class="hero__key">${word}${names.split(',').map((n: string, i: number) => sticker(n.trim(), i)).join('')}</span>`,
+  /\{\{([^}]+)\}\}/g,
+  (_, word: string) =>
+    `<span class="hero__key">${[...word].map((c) => `<span class="hero__char" data-char="${c}">${c}</span>`).join('')}</span>`,
 );
 ---
 
@@ -248,6 +24,57 @@ const headline = richWords(t.hero.headline).replace(
     <p class="section-head__count">({Astro.props.count})</p>
   </div>
 </section>
+
+<script>
+  // Pixel scramble on the key words (mouse only, never for reduced motion): the letters turn
+  // into random white pixel characters on black cells and settle back into the word from left to right.
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/?$@';
+  const STEP = 60; // ms between two random characters
+  const SETTLE = 85; // ms between two letters settling
+  const START = 220; // ms of pure noise before the first letter settles
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const random = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+
+  if (mouse && !still) {
+    document.querySelectorAll<HTMLElement>('.hero__key').forEach((key) => {
+      const chars = [...key.querySelectorAll<HTMLElement>('.hero__char')];
+      let running = false;
+      key.addEventListener('pointerenter', () => {
+        if (running) return;
+        running = true;
+        // Each letter keeps its own width, so the line never jumps.
+        chars.forEach((c) => (c.style.width = `${c.getBoundingClientRect().width}px`));
+        const t0 = performance.now();
+        let last = 0;
+        const tick = (now: number) => {
+          const t = now - t0;
+          if (now - last >= STEP) {
+            last = now;
+            chars.forEach((c, i) => {
+              const settleAt = START + i * SETTLE;
+              const done = t >= settleAt + SETTLE;
+              const head = !done && t >= settleAt;
+              c.textContent = done ? c.dataset.char! : random();
+              c.classList.toggle('is-noise', !done && !head);
+              c.classList.toggle('is-head', head);
+            });
+          }
+          if (t < START + chars.length * SETTLE + SETTLE) requestAnimationFrame(tick);
+          else {
+            chars.forEach((c) => {
+              c.textContent = c.dataset.char!;
+              c.classList.remove('is-noise', 'is-head');
+              c.style.removeProperty('width');
+            });
+            running = false;
+          }
+        };
+        requestAnimationFrame(tick);
+      });
+    });
+  }
+</script>
 
 <style>
   .hero {
@@ -270,73 +97,42 @@ const headline = richWords(t.hero.headline).replace(
   .hero__headline :global(.word) {
     display: inline-block;
   }
-  .hero__headline {
-    position: relative;
-    z-index: 0; /* lets the stickers sit behind the words without going behind the page */
-  }
-  /* A dotted pixel underline shows these words do something; it turns solid on hover */
+  /* A dotted pixel underline shows these words do something; it turns solid on hover.
+     It is drawn as a line of small squares, so it stays under the letters while they scramble. */
   .hero__headline :global(.hero__key) {
     position: relative;
     cursor: default;
-    text-decoration: underline dotted 2px;
-    text-decoration-color: #b4b4b4;
-    text-underline-offset: 6px;
-    transition: text-decoration-color 0.2s;
   }
-  .hero__headline :global(.hero__key:hover) {
-    text-decoration-style: solid;
-    text-decoration-color: currentColor;
-  }
-  /* The stickers wait hidden behind the word, then fan out above it, one after the other.
-     Colour, position, tilt and delay of each come from the style set above. */
-  .hero__headline :global(.hero__pop) {
+  .hero__headline :global(.hero__key)::after {
+    content: '';
     position: absolute;
-    left: 50%;
-    bottom: 50%;
-    z-index: -1;
-    width: 44px;
-    height: 44px;
-    margin-left: -22px;
-    padding: 8px;
-    border-radius: 11px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    left: 0;
+    right: 0;
+    bottom: -0.06em;
+    height: 2px;
+    background: repeating-linear-gradient(to right, #b4b4b4 0 2px, transparent 2px 5px);
+    transition: background 0.2s;
+  }
+  .hero__headline :global(.hero__key:hover)::after {
+    background: currentColor;
+  }
+  .hero__headline :global(.hero__char) {
+    display: inline-block;
+    text-align: center;
+    white-space: pre;
+  }
+  /* While scrambling, letters that have not settled yet sit in solid black pixel cells with
+     white characters; they turn back into the plain word one by one, from left to right. */
+  .hero__headline :global(.hero__char.is-noise),
+  .hero__headline :global(.hero__char.is-head) {
+    color: #fff;
+    background: var(--ink, #121212);
     -webkit-text-stroke: 0;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(0, 40%) scale(0.6) rotate(0deg);
-    transition:
-      transform 0.4s var(--ease-out),
-      opacity 0.2s,
-      z-index 0s 0.2s; /* slips back behind the word on the way down */
-  }
-  .hero__headline :global(.hero__pop svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    fill: currentColor;
-  }
-  .hero__headline :global(.hero__key:hover .hero__pop) {
-    z-index: 1; /* once out from behind its word, it sits over the line above */
-    transition:
-      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay), /* a little bounce */
-      opacity 0.2s var(--delay),
-      z-index 0s calc(var(--delay) + 0.12s);
-    opacity: 1;
-    transform: translate(var(--x), var(--lift)) scale(1) rotate(var(--tilt));
   }
   /* Only with a mouse: on touch screens there is no hover */
   @media not ((hover: hover) and (pointer: fine)) {
-    .hero__headline :global(.hero__pop) {
+    .hero__headline :global(.hero__key)::after {
       display: none;
-    }
-    .hero__headline :global(.hero__key) {
-      text-decoration: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__headline :global(.hero__pop) {
-      transition: opacity 0.2s;
-      transform: translate(var(--x), var(--lift)) rotate(var(--tilt));
     }
   }
   .hero__headline :global(mark) {

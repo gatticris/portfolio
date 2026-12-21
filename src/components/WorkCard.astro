@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { keepShortWords } from '../i18n';
-import type { ReelFrame } from '../lib/work';
+import type { ReelFrame, Clip } from '../lib/work';
 
 interface Props {
   client: string;
@@ -18,8 +18,14 @@ interface Props {
   href?: string;
   /** Pictures from the case study that flick by over the cover on hover. */
   reel?: ReelFrame[];
+  /** Video from the case study that plays in one of the cards on hover. */
+  clip?: Clip;
+  /** The top card of the hover pop-out sits in front of the cover. */
+  topInFront?: boolean;
+  /** Pop-out cards moved from their usual spot, by their place in the pop-out. */
+  nudges?: Record<number, { x?: number; y?: number }>;
 }
-const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel } = Astro.props;
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel, clip, topInFront, nudges } = Astro.props;
 // The image and the title both open the case study. The image link is skipped by keyboard
 // and screen readers, so each card is a single stop: the title.
 const Media = href ? 'a' : 'div';
@@ -47,11 +53,14 @@ const summaryWords = keepShortWords(summary).split(' ');
     />
     {
       reel && (
-        <span class="card__reel" aria-hidden="true">
-          {reel.map((f) => (
-            <img class="card__frame" data-src={f.src} width={f.width} height={f.height} alt="" decoding="async" />
-          ))}
-        </span>
+        <canvas
+          class="card__reel"
+          aria-hidden="true"
+          data-frames={JSON.stringify(reel.map((f) => f.src))}
+          data-clip={clip ? JSON.stringify(clip) : undefined}
+          data-top-front={topInFront ? '' : undefined}
+          data-nudges={nudges ? JSON.stringify(nudges) : undefined}
+        />
       )
     }
   </Media>
@@ -81,36 +90,371 @@ const summaryWords = keepShortWords(summary).split(' ');
 </article>
 
 <script>
-  // Hovering a case study picture shows a quick reel of pictures from inside the case study,
-  // flicking by like a GIF. Pictures load on the first hover. Mouse only; off for reduced motion.
-  const FRAME_TIME = 750; // ms each picture stays
+  // Hovering a case study picture: the cover shrinks back into a white-edged card on the site's
+  // light grey, and five pictures from inside the case study pop out from behind it, one after
+  // another, fanning out: two to the left, two to the right and one over the top. They sharpen from big pixels
+  // as they come out and land with a soft bounce, then stay, floating gently and following the
+  // mouse a little. When the project has a video, it plays (silently, on a loop, at 1.5× speed) in the left
+  // card at the front left, in front of the cover (a real video on the page, laid over the canvas,
+  // so the browser keeps it playing). Moving away glides them all back in, softly, while the cover grows back.
+  // The cover snaps into chunky pixels and resolves back to sharp from left to right, with black
+  // squares flickering along the edge like the title's key words; the same on the way back.
+  // Drawn on a canvas; pictures load on the first hover. Mouse only; off for reduced motion.
+  const BG = '#ebebeb'; // the site's light grey
+  const SHRINK = 420; // ms for the cover to shrink back
+  const POP = 560; // ms for one card to pop out
+  const STAGGER = 90; // ms between two cards
+  const START = 160; // ms after the cover starts shrinking that the first card comes out
+  
+  const CLOSE = 650; // ms for everything to glide back in when the mouse leaves
+  const COVER = 0.48; // the cover's size once shrunk back
+  // Pixel effect, in the spirit of the title's key words: clear steps, not a blur.
+  const PIXEL_STEPS = [22, 14, 8]; // pixel sizes (css px) a card ticks through before it is sharp
+  const COVER_PIXEL = 14; // the cover's pixel size (css px)
+  const SWEEP = 520; // ms for the cover to resolve from pixels to sharp, left to right
+  const TICK = 60; // ms between two flickers of the edge (as the title's letters)
+  const INK = '#121212'; // the black of the title's flicker
+  // Where the cards land (parts of the width and height), their tilt in degrees, and their
+  // layer (higher is in front). They come out in this order; with a video, it is the first.
+  const FAN = [
+    { x: 0.15, y: 0.7, tilt: -7, layer: 3 },
+    { x: 0.85, y: 0.7, tilt: 6, layer: 3 },
+    { x: 0.13, y: 0.3, tilt: 9, layer: 2 },
+    { x: 0.87, y: 0.3, tilt: -8, layer: 2 },
+    { x: 0.5, y: 0.17, tilt: -3, layer: 1 },
+  ];
+  const OPEN = START + (FAN.length - 1) * STAGGER + POP; // ms until everything is out
+  const BACK_TO_FRONT = FAN.map((_, i) => i).sort((a, b) => FAN[a].layer - FAN[b].layer);
+
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const canvas = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const clamp = (t: number) => Math.min(1, Math.max(0, t));
+  const easeOut = (t: number) => 1 - (1 - clamp(t)) ** 3;
+  const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  const backOut = (t: number) => {
+    const c = 1.5; // a soft bounce past the landing spot and back
+    const u = clamp(t) - 1;
+    return 1 + (c + 1) * u ** 3 + c * u ** 2;
+  };
+  const deg = Math.PI / 180;
+
   if (mouse && !still) {
     document.querySelectorAll<HTMLElement>('.card__media').forEach((media) => {
-      const frames = [...media.querySelectorAll<HTMLImageElement>('.card__frame')];
-      if (!frames.length) return;
-      let current = -1;
-      let timer = 0;
-      const show = (i: number) => {
-        frames.forEach((f, n) => {
-          f.classList.toggle('is-current', n === i);
-          f.classList.toggle('is-past', n === current && n !== i);
-        });
-        current = i;
+      const view = media.querySelector<HTMLCanvasElement>('.card__reel');
+      if (!view) return;
+      const ctx = view.getContext('2d')!;
+      const cover = media.querySelector<HTMLImageElement>('picture img')!;
+      const clip: { src: string; poster?: string } | undefined = view.dataset.clip ? JSON.parse(view.dataset.clip) : undefined;
+      // with a video, it takes the first card and the pictures the others
+      const srcs: string[] = JSON.parse(view.dataset.frames!).slice(0, FAN.length - (clip ? 1 : 0));
+      const images: (HTMLImageElement | undefined)[] = [];
+      const count = srcs.length + (clip ? 1 : 0); // fewer cards if the project has fewer pictures
+      let video: HTMLVideoElement | undefined;
+      let box: HTMLDivElement | undefined; // the white-edged card the video plays in
+      let still: HTMLImageElement | undefined; // the video's still frame, shown until it plays
+      type Card = { c: HTMLCanvasElement; w: number; h: number; edge: number };
+      let cards: (Card | undefined)[] = []; // each card, at the current size
+      let W = 0;
+      let H = 0;
+      let dpr = 1;
+      let loop = 0;
+      let open = 0; // ms into the opening
+      let fold = 1; // 1 while open; goes down to 0 as everything glides back in after the mouse leaves
+      let dir = 0; // 1 opening, -1 closing
+      let last = 0;
+      let mx = 0.5; // mouse position, 0 to 1 across and down, and the same eased
+      let my = 0.5;
+      let px = 0.5;
+      let py = 0.5;
+      const small = canvas(1, 1);
+      const grid = canvas(1, 1); // the cover at one dot per pixel, for its pixel effect
+      const gx = grid.getContext('2d', { willReadFrequently: true })!;
+      let late: (() => void)[] = []; // cards drawn over the cover: the video card's pixel-in, and the top card if asked
+      const TOP = FAN.length - 1; // the card peeking over the top
+      const topFront = view.dataset.topFront !== undefined;
+      const nudges: Record<number, { x?: number; y?: number }> = view.dataset.nudges ? JSON.parse(view.dataset.nudges) : {};
+
+      const load = (i: number) => {
+        if (images[i]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = srcs[i];
+        img.decode().then(() => (images[i] = img), () => {});
       };
-      media.addEventListener('pointerenter', () => {
-        frames.forEach((f) => {
-          if (!f.src) f.src = f.dataset.src!;
+      const loadClip = () => {
+        if (!clip || video) return;
+        video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('aria-hidden', 'true');
+        if (clip.poster) video.poster = clip.poster;
+        video.src = clip.src;
+        video.defaultPlaybackRate = video.playbackRate = 1.5; // a little faster, so the flow moves along on hover
+        Object.assign(video.style, { display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: '6px', background: '#fff' });
+        box = document.createElement('div');
+        Object.assign(box.style, {
+          position: 'absolute', left: '0', top: '0', zIndex: '2', padding: '5px', background: '#fff', borderRadius: '10px',
+          boxSizing: 'border-box', pointerEvents: 'none', opacity: '0', willChange: 'transform, opacity',
         });
+        box.append(video);
+        media.append(box);
+        const img = new Image();
+        img.src = clip.poster ?? '';
+        img.decode().then(() => (still = img), () => {});
+      };
+      const isVideo = (i: number) => !!clip && i === 0;
+      // the video card stays straight: turning a screen recording blurs its small text
+      const tilt = (i: number) => (isVideo(i) ? 0 : FAN[i].tilt);
+      const source = (i: number): HTMLImageElement => (isVideo(i) ? still! : images[clip ? i - 1 : i]!);
+      const ready = () => srcs.every((_, i) => images[i]) && (!clip || !!still);
+
+      /** Fills card k with a picture or a video frame: whole, with a white edge and rounded corners. */
+      const paint = (k: Card, src: CanvasImageSource) => {
+        const x = k.c.getContext('2d')!;
+        x.clearRect(0, 0, k.c.width, k.c.height);
+        x.fillStyle = '#fff';
+        x.beginPath();
+        x.roundRect(0, 0, k.c.width, k.c.height, 10 * dpr);
+        x.fill();
+        x.save();
+        x.beginPath();
+        x.roundRect(k.edge, k.edge, k.w, k.h, 6 * dpr);
+        x.clip();
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(src, k.edge, k.edge, k.w, k.h);
+        x.restore();
+      };
+
+      /** Card i, sized to fit its picture (or video) whole. The video card is bigger, to be watched. */
+      const card = (i: number) =>
+        (cards[i] ??= (() => {
+          const img = source(i);
+          const edge = 5 * dpr;
+          const [fw, fh] = isVideo(i) ? [0.4, 0.62] : [0.24, 0.4];
+          const k = Math.min((W * fw) / img.naturalWidth, (H * fh) / img.naturalHeight);
+          const w = Math.round(img.naturalWidth * k);
+          const h = Math.round(img.naturalHeight * k);
+          const made = { c: canvas(w + edge * 2, h + edge * 2), w, h, edge };
+          paint(made, img);
+          return made;
+        })());
+
+      /** Where card i lands, moved in if needed so the whole tilted card stays inside the frame. */
+      const landing = (i: number) => {
+        const { c } = card(i);
+        const f = FAN[i];
+        const a = Math.abs(tilt(i)) * deg;
+        const hw = (c.width * Math.cos(a) + c.height * Math.sin(a)) / 2;
+        const hh = (c.width * Math.sin(a) + c.height * Math.cos(a)) / 2;
+        const room = 0.04 * H + 10 * dpr;
+        const fx = nudges[i]?.x ?? f.x;
+        const fy = nudges[i]?.y ?? f.y;
+        return {
+          x: Math.min(W - hw - room, Math.max(hw + room, fx * W)),
+          y: Math.min(H - hh - room, Math.max(hh + room, fy * H)),
+        };
+      };
+
+      const resize = () => {
+        const r = media.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(r.width * dpr);
+        const h = Math.round(r.height * dpr);
+        if (w === W && h === H) return;
+        W = view.width = w;
+        H = view.height = h;
+        cards = [];
+      };
+
+      const drawCard = (i: number, now: number) => {
+        const p = (open - START - i * STAGGER) / POP;
+        if (isVideo(i) && box && p <= 0) box.style.opacity = '0';
+        if (p <= 0) return;
+        const k = card(i);
+        const c = k.c;
+        const { x: lx, y: ly } = landing(i);
+        const k2 = easeInOut(fold); // 1 while open, down to 0 as it glides back in
+        const e = backOut(p) * k2;
+        // from the centre, behind the cover, out to its spot
+        const float = Math.sin(now / 700 + i * 2) * 3 * dpr * clamp(p) * k2;
+        const depth = 0.4 + 0.3 * FAN[i].layer;
+        const near = clamp(1 - Math.hypot(px * W - lx, py * H - ly) / (0.25 * W)) * clamp(p) * k2;
+        const x = W / 2 + (lx - W / 2) * e + (px - 0.5) * 18 * dpr * depth * k2;
+        const y = H / 2 + (ly - H / 2) * e + float + (py - 0.5) * 12 * dpr * depth * k2;
+        const scale = (0.55 + 0.45 * e) * (1 + 0.05 * near);
+        // sharpens in clear steps; the video card, which comes out over the cover, starts one step finer
+        const steps = isVideo(i) ? PIXEL_STEPS.slice(1) : PIXEL_STEPS;
+        const step = Math.floor(clamp(p * 1.6) * (steps.length + 1));
+        const block = step < steps.length ? steps[step] * dpr : 0;
+        const paintCard = () => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt(i) * deg * e);
+          ctx.scale(scale, scale);
+          ctx.globalAlpha = clamp(k2 * 1.6) * (isVideo(i) ? clamp(p * 4) : 1);
+          ctx.shadowColor = `rgba(0, 0, 0, ${0.14 + 0.08 * near})`;
+          ctx.shadowBlur = (16 + 14 * near) * dpr;
+          ctx.shadowOffsetY = (6 + 6 * near) * dpr;
+          if (block > 1.5) {
+            small.width = Math.max(1, Math.ceil(c.width / block));
+            small.height = Math.max(1, Math.ceil(c.height / block));
+            small.getContext('2d')!.drawImage(c, 0, 0, small.width, small.height);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(small, -c.width / 2, -c.height / 2, small.width * block, small.height * block);
+            ctx.imageSmoothingEnabled = true;
+          } else ctx.drawImage(c, -c.width / 2, -c.height / 2);
+          ctx.restore();
+        };
+        if (isVideo(i) && box && block > 1.5) {
+          // while it sharpens from pixels, the video card is drawn on the canvas (its still frame), over the cover
+          box.style.opacity = '0';
+          late.push(paintCard);
+          return;
+        }
+        if (isVideo(i) && box) {
+          // the video card is a real element over the canvas, moved the same way, in front of the cover
+          // kept at its own size once out (no lift, whole pixels), so the video stays sharp
+          const bw = Math.round(c.width / dpr);
+          const bh = Math.round(c.height / dpr);
+          const vs = 0.55 + 0.45 * e;
+          Object.assign(box.style, {
+            width: `${bw}px`,
+            height: `${bh}px`,
+            opacity: `${clamp(p * 3) * clamp(k2 * 1.6)}`,
+            transform:
+              vs > 0.999
+                ? `translate(${Math.round(x / dpr - bw / 2)}px, ${Math.round(y / dpr - bh / 2)}px)`
+                : `translate(${x / dpr - bw / 2}px, ${y / dpr - bh / 2}px) scale(${vs})`,
+            boxShadow: `0 ${6 + 6 * near}px ${16 + 14 * near}px rgba(0, 0, 0, ${0.14 + 0.08 * near})`,
+          });
+          return;
+        }
+        if (topFront && i === TOP) late.push(paintCard);
+        else paintCard();
+      };
+
+      /** Pixelated cover over the part not yet resolved, with a ragged, flickering edge of black squares. */
+      const pixelate = (x0: number, y0: number, w: number, h: number, k: number, sweep: number) => {
+        const b = COVER_PIXEL * dpr;
+        const cols = Math.ceil(w / b);
+        const rows = Math.ceil(h / b);
+        grid.width = cols;
+        grid.height = rows;
+        const iw = cover.naturalWidth;
+        const ih = cover.naturalHeight;
+        const kk = k / b;
+        gx.drawImage(cover, (w / b - iw * kk) / 2, (h / b - ih * kk) / 2, iw * kk, ih * kk);
+        const px = gx.getImageData(0, 0, cols, rows).data;
+        const tick = Math.floor(performance.now() / TICK);
+        const rnd = (a: number, c: number) => {
+          const n = Math.sin(a * 127.1 + c * 311.7 + tick * 74.7) * 43758.5453;
+          return n - Math.floor(n);
+        };
+        const front = sweep * (cols + 4) - 2;
+        ctx.imageSmoothingEnabled = false;
+        for (let r = 0; r < rows; r++) {
+          const from = Math.max(0, Math.min(cols, Math.floor(front - rnd(r, 0) * 3)));
+          if (from < cols) ctx.drawImage(grid, from, r, cols - from, 1, x0 + from * b, y0 + r * b, (cols - from) * b, b);
+          // squares flicker just ahead of the edge: black, or white where the picture is dark
+          for (let c = from; c < Math.min(cols, from + 3); c++) {
+            if (rnd(r, c + 1) >= 0.28) continue;
+            const o = (r * cols + c) * 4;
+            ctx.fillStyle = px[o] * 0.3 + px[o + 1] * 0.59 + px[o + 2] * 0.11 < 90 ? '#fff' : INK;
+            ctx.fillRect(x0 + c * b, y0 + r * b, b, b);
+          }
+        }
+        ctx.imageSmoothingEnabled = true;
+      };
+
+      // The cover: full size at first, then shrinking back into a white-edged card in the middle.
+      const drawCover = () => {
+        const e = easeOut(open / SHRINK) * easeInOut(fold);
+        const s = 1 - (1 - COVER) * e;
+        const w = W * s;
+        const h = H * s;
+        const l = (W - w) / 2;
+        const t = (H - h) / 2 + 0.1 * H * e;
+        const edge = 6 * dpr * e;
+        const r = (20 - 6 * e) * dpr;
+        ctx.save();
+        ctx.shadowColor = `rgba(0, 0, 0, ${0.18 * e})`;
+        ctx.shadowBlur = 30 * dpr * e;
+        ctx.shadowOffsetY = 12 * dpr * e;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.roundRect(l, t, w, h, r);
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(l + edge, t + edge, w - edge * 2, h - edge * 2, Math.max(0, r - edge));
+        ctx.clip();
+        const iw = cover.naturalWidth;
+        const ih = cover.naturalHeight;
+        const k = Math.max((w - edge * 2) / iw, (h - edge * 2) / ih);
+        ctx.drawImage(cover, l + (w - iw * k) / 2, t + (h - ih * k) / 2, iw * k, ih * k);
+        // how far the sharp part has come across: on the way out while it shrinks, and on the way back
+        // while it grows (coming back mid-way just shows it sharp)
+        const sweep = fold < 1 ? (dir < 0 ? 1 - fold : 1) : clamp(open / SWEEP);
+        if (sweep < 1) pixelate(l + edge, t + edge, w - edge * 2, h - edge * 2, k, sweep);
+        ctx.restore();
+      };
+
+      const frame = (now: number) => {
+        const dt = Math.min(50, now - last);
+        last = now;
+        if (dir > 0) {
+          if (fold < 1) fold = Math.min(1, fold + dt / CLOSE); // came back mid-way: unfold first
+          else if (ready()) open = Math.min(OPEN, open + dt);
+        }
+        if (dir < 0) fold = Math.max(0, fold - dt / CLOSE);
+        px += (mx - px) * 0.1;
+        py += (my - py) * 0.1;
+        ctx.fillStyle = BG;
+        ctx.fillRect(0, 0, W, H);
+        // cards come out from behind the cover, the back ones drawn first
+        late = [];
+        if (ready()) BACK_TO_FRONT.filter((i) => i < count).forEach((i) => drawCard(i, now));
+        drawCover();
+        late.forEach((paint) => paint());
+        if (dir < 0 && fold === 0) {
+          open = 0;
+          fold = 1;
+          media.classList.remove('is-previewing');
+          video?.pause();
+          if (box) box.style.opacity = '0';
+          return; // all tucked back in: stop
+        }
+        loop = requestAnimationFrame(frame);
+      };
+
+      const follow = (e: PointerEvent) => {
+        const r = media.getBoundingClientRect();
+        mx = (e.clientX - r.left) / r.width;
+        my = (e.clientY - r.top) / r.height;
+      };
+
+      media.addEventListener('pointerenter', (e) => {
+        srcs.forEach((_, i) => load(i));
+        loadClip();
+        video?.play().catch(() => {});
+        resize();
+        follow(e);
+        if (dir === 0 || (open === 0 && fold === 1)) {
+          px = mx;
+          py = my;
+        }
+        dir = 1;
+        cancelAnimationFrame(loop);
+        last = performance.now();
+        loop = requestAnimationFrame(frame);
         media.classList.add('is-previewing');
-        show(0);
-        window.clearInterval(timer);
-        timer = window.setInterval(() => show((current + 1) % frames.length), FRAME_TIME);
       });
+      media.addEventListener('pointermove', follow);
       media.addEventListener('pointerleave', () => {
-        media.classList.remove('is-previewing');
-        window.clearInterval(timer);
+        dir = -1;
       });
     });
   }
@@ -133,50 +477,24 @@ const summaryWords = keepShortWords(summary).split(' ');
     position: relative;
   }
 
-  /* Reel on hover: the cover softly blurs behind, and pictures from the case study
-     pop in one after the other, each with its own small tilt, like a deck being flicked */
+  /* Pop-out on hover: a canvas over the cover (see the script above); its first frame looks
+     just like the cover, so it shows at once */
   .card__reel {
     position: absolute;
     inset: 0;
-    background: rgba(18, 18, 18, 0.22);
-    backdrop-filter: blur(14px);
+    width: 100%;
+    height: 100%;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s;
-  }
-  .card__frame {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: auto;
-    height: auto;
-    max-width: 78%;
-    max-height: 80%;
-    border-radius: 10px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(24px) scale(0.92) rotate(var(--tilt, 0deg));
-    transition:
-      transform 0.5s var(--ease-out),
-      opacity 0.25s;
-  }
-  .card__frame:nth-child(odd) {
-    --tilt: -2deg;
-  }
-  .card__frame:nth-child(even) {
-    --tilt: 2deg;
-  }
-  .card__frame.is-current {
-    opacity: 1;
-    z-index: 1;
-    transform: translate(-50%, -50%) rotate(var(--tilt));
-  }
-  /* the one before steps back and fades under the new one */
-  .card__frame.is-past {
-    transform: translate(-50%, -50%) translateY(-12px) scale(0.96) rotate(var(--tilt));
   }
   .is-previewing .card__reel {
     opacity: 1;
+  }
+  /* where the pop-out plays, the cover itself does not zoom underneath it */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card__media:has(.card__reel):hover :global(picture img) {
+      transform: none;
+    }
   }
   @media not ((hover: hover) and (pointer: fine)), (prefers-reduced-motion: reduce) {
     .card__reel {
