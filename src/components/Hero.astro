@@ -8,10 +8,22 @@ const t = useText(Astro.props.lang);
 // Words written as {{word}} in the text files are the key words: on hover their letters
 // scramble through random pixel characters and settle back, one after another.
 // Each letter gets its own box so the scramble never moves the rest of the line.
-const headline = richWords(t.hero.headline).replace(
-  /\{\{([^}]+)\}\}/g,
-  (_, word: string) =>
-    `<span class="hero__key">${[...word].map((c) => `<span class="hero__char" data-char="${c}">${c}</span>`).join('')}</span>`,
+// A key of several words ("prodotti digitali") is split into one part per word, so the line can
+// still break between them; the parts share a number and scramble together. The space between
+// them becomes a letter of its own, so the black block and the underline have no gap.
+let keys = 0;
+const parts = t.hero.headline.replace(/\{\{([^}]+)\}\}/g, (_, words: string) => {
+  const n = keys++;
+  return words.trim().split(/\s+/).map((w) => `{{${n}:${w}}}`).join(' ');
+});
+const joined = richWords(parts).replace(
+  /(\{\{(\d+):[^}]+)\}\}<\/span> (?=<span class="word">\{\{\2:)/g,
+  '$1\u00a0}}</span>',
+);
+const headline = joined.replace(
+  /\{\{(\d+):([^}]+)\}\}/g,
+  (_, n: string, word: string) =>
+    `<span class="hero__key" data-key="${n}">${[...word].map((c) => `<span class="hero__char" data-char="${c}">${c}</span>`).join('')}</span>`,
 );
 ---
 
@@ -29,18 +41,23 @@ const headline = richWords(t.hero.headline).replace(
   // Pixel scramble on the key words (mouse only, never for reduced motion): the letters turn
   // into random white pixel characters on black cells and settle back into the word from left to right.
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/?$@';
-  const STEP = 60; // ms between two random characters
-  const SETTLE = 85; // ms between two letters settling
-  const START = 220; // ms of pure noise before the first letter settles
+  const STEP = 45; // ms between two random characters
+  const SETTLE = 50; // ms between two letters settling, at most
+  const SPREAD = 450; // ms for all letters to settle, at most: long words settle faster, so none drags on
+  const START = 120; // ms of pure noise before the first letter settles
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const random = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
   if (mouse && !still) {
-    document.querySelectorAll<HTMLElement>('.hero__key').forEach((key) => {
-      const chars = [...key.querySelectorAll<HTMLElement>('.hero__char')];
+    const all = [...document.querySelectorAll<HTMLElement>('.hero__key')];
+    new Set(all.map((k) => k.dataset.key)).forEach((n) => {
+      const words = all.filter((k) => k.dataset.key === n); // more than one for "prodotti digitali"
+      const chars = words.flatMap((w) => [...w.querySelectorAll<HTMLElement>('.hero__char')]);
+      const settle = Math.min(SETTLE, SPREAD / chars.length);
       let running = false;
-      key.addEventListener('pointerenter', () => {
+      const light = (on: boolean) => words.forEach((w) => w.classList.toggle('is-hover', on));
+      const scramble = () => {
         if (running) return;
         running = true;
         // Each letter keeps its own width, so the line never jumps.
@@ -52,15 +69,15 @@ const headline = richWords(t.hero.headline).replace(
           if (now - last >= STEP) {
             last = now;
             chars.forEach((c, i) => {
-              const settleAt = START + i * SETTLE;
-              const done = t >= settleAt + SETTLE;
+              const settleAt = START + i * settle;
+              const done = t >= settleAt + settle;
               const head = !done && t >= settleAt;
               c.textContent = done ? c.dataset.char! : random();
               c.classList.toggle('is-noise', !done && !head);
               c.classList.toggle('is-head', head);
             });
           }
-          if (t < START + chars.length * SETTLE + SETTLE) requestAnimationFrame(tick);
+          if (t < START + chars.length * settle + STEP) requestAnimationFrame(tick);
           else {
             chars.forEach((c) => {
               c.textContent = c.dataset.char!;
@@ -71,6 +88,13 @@ const headline = richWords(t.hero.headline).replace(
           }
         };
         requestAnimationFrame(tick);
+      };
+      words.forEach((w) => {
+        w.addEventListener('pointerenter', () => {
+          light(true);
+          scramble();
+        });
+        w.addEventListener('pointerleave', () => light(false));
       });
     });
   }
@@ -113,7 +137,7 @@ const headline = richWords(t.hero.headline).replace(
     background: repeating-linear-gradient(to right, #b4b4b4 0 2px, transparent 2px 5px);
     transition: background 0.2s;
   }
-  .hero__headline :global(.hero__key:hover)::after {
+  .hero__headline :global(.hero__key.is-hover)::after {
     background: currentColor;
   }
   .hero__headline :global(.hero__char) {

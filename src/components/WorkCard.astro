@@ -14,6 +14,8 @@ interface Props {
   comingSoon?: boolean;
   comingSoonLabel: string;
   eager?: boolean;
+  /** How wide the picture shows, for the browser to pick the right file. */
+  sizes?: string;
   /** Case study page; without it the card is not a link. */
   href?: string;
   /** Pictures from the case study that flick by over the cover on hover. */
@@ -25,7 +27,7 @@ interface Props {
   /** Pop-out cards moved from their usual spot, by their place in the pop-out. */
   nudges?: Record<number, { x?: number; y?: number }>;
 }
-const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel, clip, topInFront, nudges } = Astro.props;
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel, clip, topInFront, nudges, sizes = '(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)' } = Astro.props;
 // The image and the title both open the case study. The image link is skipped by keyboard
 // and screen readers, so each card is a single stop: the title.
 const Media = href ? 'a' : 'div';
@@ -48,7 +50,7 @@ const summaryWords = keepShortWords(summary).split(' ');
       formats={['avif']}
       fallbackFormat="webp"
       widths={[480, 720, 960, 1440, 1904]}
-      sizes="(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)"
+      sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
     />
     {

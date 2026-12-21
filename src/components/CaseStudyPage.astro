@@ -8,13 +8,14 @@ import Base from '../layouts/Base.astro';
 import LangSwitch from './LangSwitch.astro';
 import Contact from './Contact.astro';
 import Icon from './Icon.astro';
+import WorkCard from './WorkCard.astro';
 import CursorPill from './CursorPill.astro';
 import Media from './case/Media.astro';
 import Blocks from './case/Blocks.astro';
 import Lightbox from './case/Lightbox.astro';
 import { useText, localPath, defaultLang, rich, richParagraphs, keepShortWords, type Lang } from '../i18n';
 import avatar from '../assets/people/cristina.jpg';
-import { coverFor, caseStudies, caseStudyPath, splitId, type CaseStudy } from '../lib/work';
+import { coverFor, caseStudies, caseStudyPath, splitId, reelFor, clipFor, topInFront, nudgesFor, type CaseStudy } from '../lib/work';
 
 interface Props {
   entry: CaseStudy;
@@ -38,10 +39,17 @@ const coverCaption = d.coverCaption ?? (d.coverUrl ? (d.link?.label ?? c.openLin
 const coverAlt = d.coverAlt ?? project.imageAlt;
 const home = localPath('/', lang);
 
-// Next project: the next card on the homepage that has a case study page (wrapping around).
+// Next projects: the next two cards on the homepage that have a case study page (wrapping around),
+// shown with the homepage's cards, hover effect included.
 const pages = await caseStudies(lang);
 const here = items.indexOf(project);
-const next = [...items.slice(here + 1), ...items.slice(0, here)].find((i) => pages.has(i.id));
+const next = await Promise.all(
+  [...items.slice(here + 1), ...items.slice(0, here)]
+    .filter((i) => pages.has(i.id))
+    .slice(0, 2)
+    .map(async (i) => ({ ...i, reel: await reelFor(i.id, lang) })),
+);
+const nextSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.375 - 76px), (min-width: 810px) calc(37.5vw - 74px), calc(100vw - 40px)';
 const imgSizes = '(min-width: 1200px) calc(min(100vw, 1440px) * 0.75 - 128px), (min-width: 810px) calc(75vw - 128px), calc(100vw - 40px)';
 // Chips that open the story (e.g. Metiq) are shown under the subtitle instead.
 const headChips = d.blocks[0]?.type === 'chips' ? d.blocks.slice(0, 1) : [];
@@ -189,20 +197,35 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
           <Blocks blocks={storyBlocks} {...blockLabels} />
         </div>
 
-        <nav class="cs-nav" aria-label={c.nextProject}>
+        <nav class="cs-nav" aria-label={c.nextProjects}>
           {
-            next && (
-              <a class="next" href={caseStudyPath(next.id, lang)}>
+            next.length > 0 && (
+              <div class="next">
                 <div class="section-head">
-                  <h2>{c.nextProject}</h2>
-                  <span class="section-head__count">{next.client}</span>
+                  <h2>{c.nextProjects}</h2>
                 </div>
-                <div class="next__media" data-cursor="case">
-                  <Media src={coverFor(next.id, lang)} sizes={imgSizes} />
+                <div class="next__cards">
+                  {next.map((item) => (
+                    <div>
+                      <WorkCard
+                        client={item.client}
+                        field={item.field}
+                        title={item.title}
+                        summary={item.summary}
+                        image={coverFor(item.id, lang)}
+                        reel={item.reel}
+                        clip={clipFor(item.id, lang)}
+                        topInFront={topInFront(item.id)}
+                        nudges={nudgesFor(item.id)}
+                        href={caseStudyPath(item.id, lang)}
+                        imageAlt={item.imageAlt}
+                        comingSoonLabel={t.work.comingSoon}
+                        sizes={nextSizes}
+                      />
+                    </div>
+                  ))}
                 </div>
-                <p class="next__title">{keepShortWords(next.title)}</p>
-                <p class="next__summary">{keepShortWords(next.summary)}</p>
-              </a>
+              </div>
             )
           }
           <a class="back" href={`${home}#work`}>
@@ -561,47 +584,22 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     border-top: 1px solid #d6d6d6;
   }
   .next {
-    display: block;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
   }
   .next .section-head h2 {
     font-size: 18px;
     line-height: 1.4;
     letter-spacing: -0.03em;
   }
-  .next__media {
+  /* two projects side by side; one under the other on a phone */
+  .next__cards {
     margin-top: 20px;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #e6e6e6;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
   }
-  .next__media :global(img) {
-    width: 100%;
-    height: auto;
-    transition: transform 0.9s var(--ease-out);
-  }
-  .next:hover .next__media :global(img) {
-    transform: scale(1.08);
-  }
-  .next__title {
-    margin-top: 15px;
-    font-family: var(--font-pixel);
-    -webkit-text-stroke: var(--pixel-stroke) currentColor;
-    font-size: 22px;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-    transition: color 0.2s;
-  }
-  .next:hover .next__title,
-  .next:focus-visible .next__title {
-    color: var(--blue);
-  }
-  .next__summary {
-    margin-top: 4px;
-    font-size: 17px;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-    color: var(--grey-warm);
+  .next__cards :global(.card.card) {
+    padding: 0;
   }
 
   /* Draft notice: a small floating note, only while the page is a draft */
@@ -735,12 +733,8 @@ const CoverTag = d.coverUrl ? 'a' : 'div';
     .cs-nav {
       margin-top: 72px;
     }
-    .next__title {
-      font-size: 20px;
-      line-height: 1.25;
-    }
-    .next__summary {
-      font-size: 14px;
+    .next__cards {
+      grid-template-columns: minmax(0, 1fr);
     }
     .draft {
       bottom: 12px;

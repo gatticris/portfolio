@@ -40,7 +40,7 @@
   },
 
   "hero": {
-    "headline": "Product Designer con oltre 4 anni di esperienza tra {{prodotto}}, {{UX}}, {{web}} e {{marketing}}, ==dalla ricerca e strategia alla progettazione e al lancio.==",
+    "headline": "Product Designer con oltre 4 anni di esperienza tra {{prodotti digitali}}, {{UX}}, {{web}} e {{marketing}}, ==dalla ricerca e strategia alla progettazione e al lancio.==",
     "aside": "(ex assistenza clienti, receptionist, assistente alla comunicazione e addetta al controllo qualità di biscotti)"
   },
 
@@ -107,7 +107,7 @@
     "backToWork": "Tutti i progetti",
     "about": "Cos’è {client}",
     "results": "Risultati",
-    "nextProject": "Progetto successivo",
+    "nextProjects": "Progetti successivi",
     "openLink": "Visita il sito",
     "enlarge": "Vedi più grande",
     "close": "Chiudi",
