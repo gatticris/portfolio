@@ -101,7 +101,8 @@ const summaryWords = keepShortWords(summary).split(' ');
   // so the browser keeps it playing). Moving away glides them all back in, softly, while the cover grows back.
   // The cover snaps into chunky pixels and resolves back to sharp from left to right, with black
   // squares flickering along the edge like the title's key words; the same on the way back.
-  // Drawn on a canvas; pictures load on the first hover. Mouse only; off for reduced motion.
+  // Drawn on a canvas; pictures load as the card scrolls into view, the video on the first hover,
+  // and the plain cover stays until the pictures are here. Mouse only; off for reduced motion.
   const BG = '#ebebeb'; // the site's light grey
   const SHRINK = 420; // ms for the cover to shrink back
   const POP = 560; // ms for one card to pop out
@@ -178,12 +179,18 @@ const summaryWords = keepShortWords(summary).split(' ');
       const topFront = view.dataset.topFront !== undefined;
       const nudges: Record<number, { x?: number; y?: number }> = view.dataset.nudges ? JSON.parse(view.dataset.nudges) : {};
 
-      const load = (i: number) => {
-        if (images[i]) return;
+      /** Loads a picture once; if it fails, the next hover tries again. */
+      const asked = new Set<string>();
+      const fetchImage = (src: string, done: (img: HTMLImageElement) => void) => {
+        if (asked.has(src)) return;
+        asked.add(src);
         const img = new Image();
-        img.decoding = 'async';
-        img.src = srcs[i];
-        img.decode().then(() => (images[i] = img), () => {});
+        img.src = src;
+        img.decode().then(() => done(img), () => asked.delete(src));
+      };
+      const loadPictures = () => {
+        srcs.forEach((src, i) => fetchImage(src, (img) => (images[i] = img)));
+        if (clip?.poster) fetchImage(clip.poster, (img) => (still = img));
       };
       const loadClip = () => {
         if (!clip || video) return;
@@ -202,9 +209,6 @@ const summaryWords = keepShortWords(summary).split(' ');
         });
         box.append(video);
         media.append(box);
-        const img = new Image();
-        img.src = clip.poster ?? '';
-        img.decode().then(() => (still = img), () => {});
       };
       const isVideo = (i: number) => !!clip && i === 0;
       // the video card stays straight: turning a screen recording blurs its small text
@@ -347,6 +351,8 @@ const summaryWords = keepShortWords(summary).split(' ');
         const iw = cover.naturalWidth;
         const ih = cover.naturalHeight;
         const kk = k / b;
+        // first stretched over the whole grid, so the squares cut by the right and bottom edges are solid too
+        gx.drawImage(cover, 0, 0, cols, rows);
         gx.drawImage(cover, (w / b - iw * kk) / 2, (h / b - ih * kk) / 2, iw * kk, ih * kk);
         const px = gx.getImageData(0, 0, cols, rows).data;
         const tick = Math.floor(performance.now() / TICK);
@@ -407,9 +413,22 @@ const summaryWords = keepShortWords(summary).split(' ');
       const frame = (now: number) => {
         const dt = Math.min(50, now - last);
         last = now;
+        // nothing has opened yet: the plain cover stays until every picture is here
+        if (open === 0) {
+          if (dir < 0) {
+            video?.pause();
+            return;
+          }
+          if (!ready() || !cover.complete) {
+            loop = requestAnimationFrame(frame);
+            return;
+          }
+          resize();
+          media.classList.add('is-previewing');
+        }
         if (dir > 0) {
           if (fold < 1) fold = Math.min(1, fold + dt / CLOSE); // came back mid-way: unfold first
-          else if (ready()) open = Math.min(OPEN, open + dt);
+          else open = Math.min(OPEN, open + Math.max(1, dt));
         }
         if (dir < 0) fold = Math.max(0, fold - dt / CLOSE);
         px += (mx - px) * 0.1;
@@ -418,7 +437,7 @@ const summaryWords = keepShortWords(summary).split(' ');
         ctx.fillRect(0, 0, W, H);
         // cards come out from behind the cover, the back ones drawn first
         late = [];
-        if (ready()) BACK_TO_FRONT.filter((i) => i < count).forEach((i) => drawCard(i, now));
+        BACK_TO_FRONT.filter((i) => i < count).forEach((i) => drawCard(i, now));
         drawCover();
         late.forEach((paint) => paint());
         if (dir < 0 && fold === 0) {
@@ -439,7 +458,7 @@ const summaryWords = keepShortWords(summary).split(' ');
       };
 
       media.addEventListener('pointerenter', (e) => {
-        srcs.forEach((_, i) => load(i));
+        loadPictures();
         loadClip();
         video?.play().catch(() => {});
         resize();
@@ -452,8 +471,13 @@ const summaryWords = keepShortWords(summary).split(' ');
         cancelAnimationFrame(loop);
         last = performance.now();
         loop = requestAnimationFrame(frame);
-        media.classList.add('is-previewing');
       });
+      // the pictures load as the card scrolls into view, so the hover starts at once; the video waits for the hover
+      new IntersectionObserver((entries, seen) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        loadPictures();
+        seen.disconnect();
+      }).observe(media);
       media.addEventListener('pointermove', follow);
       media.addEventListener('pointerleave', () => {
         dir = -1;
@@ -479,8 +503,8 @@ const summaryWords = keepShortWords(summary).split(' ');
     position: relative;
   }
 
-  /* Pop-out on hover: a canvas over the cover (see the script above); its first frame looks
-     just like the cover, so it shows at once */
+  /* Pop-out on hover: a canvas over the cover (see the script above), shown
+     only once its pictures have loaded */
   .card__reel {
     position: absolute;
     inset: 0;
