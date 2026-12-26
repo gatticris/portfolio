@@ -92,8 +92,36 @@ const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((to
       after(TYPING_DELAY * (1 + Math.random() * 0.35) + TYPING_TIME, () => next(0));
     };
 
+    // While the chat is open, moving a finger never scrolls the website: only the messages scroll,
+    // and only when there are more than fit. (On phones the page is also locked in the styles below;
+    // iPhones don't always respect that, so the movement itself is stopped here.)
+    const phone = window.matchMedia('(max-width: 809.98px)');
+    /** Can the messages still move in this direction? (more than 0 = towards the newest) */
+    const canScroll = (target: EventTarget | null, move: number) =>
+      log.contains(target as Node) &&
+      (move > 0 ? log.scrollTop + log.clientHeight < log.scrollHeight - 1 : log.scrollTop > 0);
+    let lastY = 0;
+    document.addEventListener('touchstart', (e) => (lastY = e.touches[0].clientY), { passive: true });
+    const holdPage = (e: TouchEvent) => {
+      if (e.touches.length > 1 || !e.cancelable) return; // two fingers: zooming still works
+      const move = lastY - e.touches[0].clientY;
+      lastY = e.touches[0].clientY;
+      const inside = panel.contains(e.target as Node);
+      if ((inside || phone.matches) && move !== 0 && !canScroll(e.target, move)) e.preventDefault();
+    };
+    // The same with the mouse wheel over the chat
+    panel.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey && !canScroll(e.target, e.deltaY)) e.preventDefault();
+      },
+      { passive: false },
+    );
+
     const setOpen = (open: boolean) => {
       chat.classList.toggle('is-open', open);
+      if (open) document.addEventListener('touchmove', holdPage, { passive: false });
+      else document.removeEventListener('touchmove', holdPage);
       openButton.setAttribute('aria-expanded', String(open));
       panel.inert = !open;
       openButton.inert = open;
@@ -374,6 +402,10 @@ const script = { greeting: c.greeting, again: c.again, answers: c.topics.map((to
   /* On phones the open chat uses the whole width of the screen, 16px from each edge
      (the "Chat with me" button stays in the bottom right corner) */
   @media (max-width: 809.98px) {
+    /* the website behind stays still while the chat is open */
+    :global(html:has(.chat.is-open)) {
+      overflow: hidden;
+    }
     .chat {
       left: 16px;
     }
