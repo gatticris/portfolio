@@ -149,6 +149,7 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
     display: grid;
     place-items: center;
     z-index: 2;
+    -webkit-tap-highlight-color: transparent; /* no grey flash over the video when tapped on a phone */
   }
   .meet__icon {
     width: 48px;
@@ -241,6 +242,10 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
   @media (max-width: 809.98px) {
     .meet__preview {
       opacity: 1;
+    }
+    /* light, so no dark line shows around the rounded edges */
+    .meet__frame {
+      background: #e6e6e6;
     }
   }
 </style>
