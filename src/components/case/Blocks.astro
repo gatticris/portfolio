@@ -753,7 +753,7 @@ let inner: 'h3' | 'h4' = 'h3';
   }
   .b-grid {
     display: grid;
-    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); /* always equal, whatever is inside */
     gap: 8px;
     align-items: start;
   }
@@ -774,10 +774,13 @@ let inner: 'h3' | 'h4' = 'h3';
   .b-device {
     position: relative;
     aspect-ratio: 1200 / 2526;
-    padding: 2.6%;
     border-radius: 15.5% / 7.4%;
     background: #050505;
     box-shadow: inset 0 0 0 1.5px #7d7d7d;
+  }
+  /* Next to pictures, its size comes only from them: with a shape of its own, iPhones made its column wider */
+  .b-grid:has(:global(img)) .b-device {
+    aspect-ratio: auto;
   }
   .b-device::after {
     /* side buttons */
@@ -864,9 +867,33 @@ let inner: 'h3' | 'h4' = 'h3';
     }
   }
   .b-device :global(video.media) {
-    height: 100%;
+    /* the same thin edge on all sides, in parts of the phone's width and height */
+    position: absolute;
+    top: 1.24%;
+    left: 2.6%;
+    width: 94.8%;
+    height: 97.52%;
     min-height: 0;
     border-radius: 13.5% / 6.3%;
+  }
+  /* On phones the video stands out: as big as four pictures, two beside it and the others below */
+  @media (max-width: 559.98px) {
+    .b-grid:has(:global(img)) .b-device {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .b-device__play span {
+      width: 56px;
+      height: 56px;
+    }
+    .b-device__sound {
+      width: 36px;
+      height: 36px;
+    }
+    .b-device__sound :global(svg) {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   /* Sliding strip */
