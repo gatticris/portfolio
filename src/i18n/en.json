@@ -96,7 +96,11 @@
         "title": "All your games. One place to celebrate them.",
         "summary": "Co-creating Hundo Club, a platform to track progress, collect rewards, and connect with other players.",
         "imageAlt": "The HundoClub app icon on a phone home screen, next to the HundoClub logo",
-        "comingSoon": true
+        "comingSoon": true,
+        "visit": {
+          "text": "Visit Hundo Club at",
+          "url": "https://hundo.club/en"
+        }
       }
     ]
   },

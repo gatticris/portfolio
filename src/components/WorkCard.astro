@@ -13,6 +13,8 @@ interface Props {
   imageAlt: string;
   comingSoon?: boolean;
   comingSoonLabel: string;
+  /** Small link on the cover to the project's own website (made for the HundoClub cover: it sits under the logo). */
+  visit?: { text: string; url: string };
   eager?: boolean;
   /** How wide the picture shows, for the browser to pick the right file. */
   sizes?: string;
@@ -27,7 +29,7 @@ interface Props {
   /** Pop-out cards moved from their usual spot, by their place in the pop-out. */
   nudges?: Record<number, { x?: number; y?: number }>;
 }
-const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, eager, href, reel, clip, topInFront, nudges, sizes = '(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)' } = Astro.props;
+const { client, field, title, summary, image, imageAlt, comingSoon, comingSoonLabel, visit, eager, href, reel, clip, topInFront, nudges, sizes = '(min-width: 1200px) calc(100vw - 488px), (min-width: 810px) calc(100vw - 330px), calc(100vw - 40px)' } = Astro.props;
 // The image and the title both open the case study. The image link is skipped by keyboard
 // and screen readers, so each card is a single stop: the title.
 const Media = href ? 'a' : 'div';
@@ -63,6 +65,14 @@ const summaryWords = keepShortWords(summary).split(' ');
           data-top-front={topInFront ? '' : undefined}
           data-nudges={nudges ? JSON.stringify(nudges) : undefined}
         />
+      )
+    }
+    {comingSoon && <span class="card__banner" aria-hidden="true">{comingSoonLabel}</span>}
+    {
+      visit && !href && (
+        <a class="card__visit" href={visit.url} target="_blank" rel="noopener" data-cursor="none">
+          {visit.text} <span class="card__visit-url">{visit.url}</span>
+        </a>
       )
     }
   </Media>
@@ -572,9 +582,66 @@ const summaryWords = keepShortWords(summary).split(' ');
   .card__media[data-cursor='case'] {
     cursor: pointer;
   }
-  /* "Coming soon" projects are a little faded, as they can't be opened yet */
-  .card--soon.is-visible {
+  /* "Coming soon" projects are a little faded, as they can't be opened yet;
+     only the banner keeps its full colour */
+  .card--soon .card__media {
+    container-type: inline-size;
+  }
+  .card--soon .card__media :global(picture),
+  .card--soon .card__meta,
+  .card--soon .card__text {
     opacity: 0.8;
+  }
+  /* Slanted "Coming soon" banner across the top right corner. Its sizes follow the picture's
+     width (cqw), so it stays clear of the logo on every screen. */
+  .card__banner {
+    position: absolute;
+    top: 12cqw;
+    right: 12cqw;
+    width: 50cqw;
+    padding: max(5px, 1.3cqw) 0;
+    transform: translate(50%, -50%) rotate(45deg);
+    background: var(--blue);
+    color: #fff;
+    font-family: var(--font-pixel);
+    -webkit-text-stroke: var(--pixel-stroke) currentColor;
+    font-size: max(12px, 2.9cqw);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Small website link, centred under the logo on the right of the cover */
+  .card__visit {
+    position: absolute;
+    top: 78.5%;
+    left: 78.3%;
+    transform: translateX(-50%);
+    font-size: max(11px, 1.7cqw);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+    color: #363636; /* the logo's dark grey */
+  }
+  /* a bigger area to tap than the small text itself */
+  .card__visit::after {
+    content: '';
+    position: absolute;
+    inset: -8px -12px;
+  }
+  .card__visit-url {
+    display: block;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .card__visit:hover .card__visit-url,
+  .card__visit:focus-visible .card__visit-url {
+    text-decoration-thickness: 2px;
   }
 
   .card__meta {

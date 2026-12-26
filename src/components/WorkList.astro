@@ -32,6 +32,7 @@ const reels = await Promise.all(t.work.items.map((item) => (pages.has(item.id) ?
         imageAlt={item.imageAlt}
         comingSoon={'comingSoon' in item && item.comingSoon}
         comingSoonLabel={t.work.comingSoon}
+        visit={'visit' in item ? item.visit : undefined}
         eager={i === 0}
       />
     ))

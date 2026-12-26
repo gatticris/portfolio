@@ -5,6 +5,7 @@
 //   data-cursor="soon" data-caption="Text" shows that text and a clock ("Coming soon" projects)
 //   data-caption="Text" data-caption-link shows that text and the external arrow (links to another website)
 //   data-caption="Text"                   shows that text alone (pictures that are not links)
+//   data-cursor="none"                    shows nothing (a small link inside a picture that has a label)
 import Icon from './Icon.astro';
 interface Props {
   label: string;
@@ -45,7 +46,7 @@ const { label } = Astro.props;
     };
     document.addEventListener('pointerover', (e) => {
       const el = (e.target as Element).closest<HTMLElement>('[data-cursor], [data-caption]');
-      if (!el) return hide();
+      if (!el || el.dataset.cursor === 'none') return hide();
       if (el === current) return;
       const wasOn = current !== null;
       current = el;

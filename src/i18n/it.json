@@ -96,7 +96,11 @@
         "title": "Tutti i tuoi giochi. Un solo posto per celebrarli.",
         "summary": "Co-creare Hundo Club, una piattaforma per seguire i propri progressi, ottenere ricompense ed entrare in contatto con altri giocatori.",
         "imageAlt": "L’icona dell’app HundoClub sulla schermata home di un telefono, accanto al logo di HundoClub",
-        "comingSoon": true
+        "comingSoon": true,
+        "visit": {
+          "text": "Visita Hundo Club su",
+          "url": "https://hundo.club/it"
+        }
       }
     ]
   },
