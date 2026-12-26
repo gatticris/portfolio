@@ -87,6 +87,20 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
       if (!raf) raf = requestAnimationFrame(draw);
     });
     full.addEventListener('pause', () => setPlaying(false));
+    // Scrolled past: with less than a quarter still in view, the video pauses and waits there for a new tap.
+    // On phones it stays in place and the page slides up over it, so the part covered by the page counts as
+    // out of view. (On computers the page is beside the video, which is always in view.)
+    const frame = root.querySelector<HTMLElement>('.meet__frame')!;
+    const main = document.querySelector<HTMLElement>('.main');
+    const pauseIfPassed = () => {
+      const f = frame.getBoundingClientRect();
+      const m = main?.getBoundingClientRect();
+      const covers = m && m.left < f.right && m.right > f.left;
+      const bottom = Math.min(f.bottom, window.innerHeight, covers ? m.top : Infinity);
+      if (bottom - Math.max(f.top, 0) < f.height / 4) full.pause();
+    };
+    full.addEventListener('play', () => window.addEventListener('scroll', pauseIfPassed, { passive: true }));
+    full.addEventListener('pause', () => window.removeEventListener('scroll', pauseIfPassed));
     full.addEventListener('loadedmetadata', () => (time.textContent = fmt(full.duration)));
     full.addEventListener('timeupdate', () => {
       if (!full.duration) return;
