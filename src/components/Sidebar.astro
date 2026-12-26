@@ -67,7 +67,7 @@ const links = [
   }
   .sidebar__inner {
     height: 100%;
-    padding-top: 96px;
+    padding-top: 60px;
     display: flex;
     flex-direction: column;
   }
@@ -187,7 +187,7 @@ const links = [
      --missing (how much doesn't fit) and --video-h are worked out in HomePage.astro. */
   @media (min-width: 810px) {
     .sidebar__inner {
-      padding-top: calc(96px - var(--missing) * 0.32);
+      padding-top: calc(60px - var(--missing) * 0.14);
     }
     .sidebar__inner > :global(.meet) {
       width: min(100%, var(--video-h) * 0.7987);
