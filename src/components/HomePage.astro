@@ -42,6 +42,55 @@ const publishedCount = t.work.items.filter((i) => !('comingSoon' in i && i.comin
     max-width: 1440px;
     margin: 0 auto;
   }
+  /* Short screens (many laptops): the left column always fits the height of the window.
+     First its empty spaces tighten, then the intro video gets smaller; on very short ones Resume,
+     Email and LinkedIn also go on one line (see Sidebar.astro). On taller screens nothing changes. */
+  .page {
+    --texts: 212px; /* height of the column's texts, video caption included */
+    --spaces: 349px; /* its empty spaces, plus the three links */
+    --video-max: 313px;
+    --missing: clamp(0px, var(--spaces) + var(--texts) + var(--video-max) - 100vh, 200px);
+    --tighter: 0.6; /* how much of what's missing the spaces give back: the sum of the shares in Sidebar.astro */
+    --links-saved: 0px;
+    --video-h: clamp(
+      110px,
+      100vh - var(--spaces) - var(--texts) + var(--missing) * var(--tighter) + var(--links-saved),
+      var(--video-max)
+    );
+  }
+  :global(html[lang='it']) .page {
+    --texts: 251px;
+  }
+  @media (max-height: 700px) {
+    .page {
+      --links-saved: 62px;
+    }
+  }
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .page {
+      --texts: 252px;
+      --spaces: 285px;
+      --video-max: calc((25vw - 32px) * 1.252);
+      --tighter: 0.28;
+    }
+    :global(html[lang='it']) .page {
+      --texts: 271px;
+    }
+  }
+  @media (min-width: 810px) and (max-width: 899.98px) {
+    .page {
+      --texts: 272px;
+    }
+    :global(html[lang='it']) .page {
+      --texts: 309px;
+    }
+  }
+  @media (min-width: 810px) and (max-width: 1199.98px) and (max-height: 700px) {
+    .page {
+      --links-saved: 35px;
+    }
+  }
+
   .main {
     flex: 1;
     min-width: 0;
