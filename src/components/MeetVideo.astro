@@ -173,15 +173,21 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
   .meet__icon :global(.meet__pause) {
     display: none;
   }
-  .meet__button:hover .meet__icon {
-    transform: scale(1.08);
-  }
+  /* While it plays the button fades away; it comes back under the mouse or with the keyboard.
+     Only with a real mouse: phones keep "hover" on after a tap, so the button would never go. */
   .meet.is-playing .meet__icon {
     opacity: 0;
   }
-  .meet.is-playing .meet__button:hover .meet__icon,
   .meet.is-playing .meet__button:focus-visible .meet__icon {
     opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .meet__button:hover .meet__icon {
+      transform: scale(1.08);
+    }
+    .meet.is-playing .meet__button:hover .meet__icon {
+      opacity: 1;
+    }
   }
   .meet.is-playing .meet__icon :global(.meet__play) {
     display: none;
