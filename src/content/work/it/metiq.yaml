@@ -55,17 +55,17 @@ blocks:
     title: …poi sono arrivati i feedback
     text: |
       Abbiamo pubblicato la prima versione su [Google Play](https://play.google.com/store/search?q=metiq&c=apps&hl=en_US) e [F-Droid](https://f-droid.org/en/packages/xyz.metiq/), e ci ha sorpreso piacevolmente vedere quanto in fretta le persone abbiano iniziato a usare l’app e a interagire con noi.
-      Già nelle prime settimane ==abbiamo ricevuto le prime recensioni positive, insieme a suggerimenti, richieste di nuove funzioni e idee per migliorare,== da parte di chi usava davvero l’app.
+      Da allora ==abbiamo ricevuto recensioni positive, insieme a suggerimenti, richieste di nuove funzioni e idee per migliorare,== da parte di chi usava davvero l’app.
   - type: grid
     cols: 3
     width: 826
     items:
-      - { src: ../../../../case-studies/metiq/12-review.jpg, alt: Una recensione a cinque stelle di Metiq }
-      - { src: ../../../../case-studies/metiq/13-review-simple-and-nice.jpg, alt: "Una recensione a cinque stelle: un’app semplice e carina, senza pubblicità e con un design intuitivo" }
+      - { src: ../../../../case-studies/metiq/12-review-bella.jpg, alt: "Una recensione a cinque stelle: un’app elegante e curata, che si concentra sull’essenziale" }
+      - { src: ../../../../case-studies/metiq/13-review-julian.jpg, alt: "Una recensione a cinque stelle: semplice e utile, senza tracciamento dei dati né pubblicità" }
       - { src: ../../../../case-studies/metiq/14-review-best-app.jpg, alt: "Una recensione a cinque stelle: la migliore app scaricata da tempo" }
-      - { src: ../../../../case-studies/metiq/15-review-more-sounds.jpg, alt: Una recensione a cinque stelle che chiede più suoni, con la risposta del team }
-      - { src: ../../../../case-studies/metiq/16-review-superb.jpg, alt: "Una recensione a cinque stelle: applicazione superba, la sua semplicità è incredibile" }
-      - { src: ../../../../case-studies/metiq/17-review-calm-down.jpg, alt: Una recensione a cinque stelle di un’utente che l’app ha aiutato a calmarsi }
+      - { src: ../../../../case-studies/metiq/15-review-deepak-r.jpg, alt: Una recensione a cinque stelle che chiede più suoni, con la risposta del team }
+      - { src: ../../../../case-studies/metiq/16-review-leo.jpg, alt: "Una recensione a cinque stelle: bella da vedere, con un suono cristallino" }
+      - { src: ../../../../case-studies/metiq/17-review-sara.jpg, alt: "Una recensione a cinque stelle di chi cercava il suono di un ventilatore per dormire durante un blackout" }
   - type: text
     text: Tra le richieste più frequenti c’erano ==l’introduzione dei battiti binaurali== e la ==possibilità di esplorare suoni d’ambiente,== come pioggia, fuoco e vento, e di mixarli tra loro per creare paesaggi sonori personalizzati.
 
@@ -74,7 +74,7 @@ blocks:
     title: Crescere grazie ai feedback
     text: |
       Partendo da questi feedback, ==abbiamo ampliato l’app per offrire un’esperienza più ricca e versatile.==
-      Gli utenti potevano ancora scegliere tra diversi tipi di rumore, come bianco, rosa e marrone, ma ora potevano anche esplorare una ==raccolta di suoni d’ambiente,== tra cui pioggia, fuoco, vento e temporali.
+      Gli utenti potevano ancora scegliere tra diversi tipi di rumore, come bianco, rosa e marrone, ma ora potevano anche esplorare una ==raccolta di suoni d’ambiente,== tra cui pioggia, fuoco e vento.
       Abbiamo introdotto anche i ==battiti binaurali,== che si possono attivare insieme sia ai rumori sia ai suoni d’ambiente.
   - type: grid
     cols: 3

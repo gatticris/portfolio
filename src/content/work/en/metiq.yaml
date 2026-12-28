@@ -55,17 +55,17 @@ blocks:
     title: …then the feedback came in
     text: |
       We released the first version on [Google Play](https://play.google.com/store/search?q=metiq&c=apps&hl=en_US) and [F-Droid](https://f-droid.org/en/packages/xyz.metiq/), and we were pleasantly surprised by how quickly people started engaging with the app.
-      Within the first few weeks, ==we received our first positive reviews, along with suggestions, feature requests, and ideas for improvement== from people actually using the app.
+      Since then, ==we have received positive reviews, along with suggestions, feature requests, and ideas for improvement== from people actually using the app.
   - type: grid
     cols: 3
     width: 826
     items:
-      - { src: ../../../../case-studies/metiq/12-review.jpg, alt: A five-star review of Metiq }
-      - { src: ../../../../case-studies/metiq/13-review-simple-and-nice.jpg, alt: "A five-star review: a simple and nice app with no ads and an intuitive design" }
+      - { src: ../../../../case-studies/metiq/12-review-bella.jpg, alt: "A five-star review: a sleek, beautifully designed app that focuses on the essentials" }
+      - { src: ../../../../case-studies/metiq/13-review-julian.jpg, alt: "A five-star review: simple and useful, with no data tracking and no ads" }
       - { src: ../../../../case-studies/metiq/14-review-best-app.jpg, alt: "A five-star review: the best app downloaded in a while" }
-      - { src: ../../../../case-studies/metiq/15-review-more-sounds.jpg, alt: "A five-star review asking for more sounds, with a reply from the team" }
-      - { src: ../../../../case-studies/metiq/16-review-superb.jpg, alt: "A five-star review: superb application, its simplicity is amazing" }
-      - { src: ../../../../case-studies/metiq/17-review-calm-down.jpg, alt: A five-star review from a user it helped to calm down }
+      - { src: ../../../../case-studies/metiq/15-review-deepak-r.jpg, alt: "A five-star review asking for more sounds, with a reply from the team" }
+      - { src: ../../../../case-studies/metiq/16-review-leo.jpg, alt: "A five-star review: visually appealing, with crystal clear sound" }
+      - { src: ../../../../case-studies/metiq/17-review-sara.jpg, alt: "A five-star review from a user who needed a fan sound to sleep during a power cut" }
   - type: text
     text: Among the most popular requests were the ==introduction of binaural beats== and the ==possibility of exploring ambient sounds,== such as rain, fire, and wind, and mixing them together to create personalised soundscapes.
 
@@ -74,7 +74,7 @@ blocks:
     title: Evolving through user feedback
     text: |
       Taking this feedback on board, ==we expanded the app to offer a richer and more versatile experience.==
-      Users could still choose between different noise types, such as white, pink, and brown noise, but could now also explore a ==collection of ambient sounds,== including rain, fire, wind, and thunderstorms.
+      Users could still choose between different noise types, such as white, pink, and brown noise, but could now also explore a ==collection of ambient sounds,== including rain, fire, and wind.
       We also introduced ==binaural beats,== which could be enabled alongside both noise and ambient sounds.
   - type: grid
     cols: 3

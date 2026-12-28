@@ -78,7 +78,7 @@ const REELS: Record<string, string[]> = {
     '04-social-mix-everything.jpg',
     '07-social-binaural-beats.jpg',
     '08b-social-choose-how-long.jpg',
-    '13-review-simple-and-nice.jpg',
+    '12-review-bella.jpg',
   ],
   metrom: [
     '06-remote-workshop.png',
