@@ -227,6 +227,21 @@ const links = [
     }
   }
 
+  /* Computers: the Italian note is longer than the English one and needs about 290px to stay on
+     two lines. On the narrowest screens it borrows the column's right padding. */
+  @media (min-width: 1200px) {
+    .sidebar__note:lang(it) {
+      max-width: none;
+      margin-right: -20px;
+      text-wrap: balance;
+    }
+  }
+  @media (min-width: 1200px) and (max-width: 1279.98px) {
+    .sidebar__note:lang(it) {
+      font-size: 13px;
+    }
+  }
+
   /* Tablet */
   @media (min-width: 810px) and (max-width: 1199.98px) {
     .sidebar {
