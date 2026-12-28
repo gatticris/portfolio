@@ -43,7 +43,7 @@ const flakes = [
   }
   /* In the picture (620 x 740) the corner of the video is at 380, 250: these offsets put it exactly there */
   .xmas__hat {
-    --w: 80px;
+    --w: 64px;
     position: absolute;
     top: calc(var(--w) * -250 / 620);
     right: calc(var(--w) * -240 / 620);
@@ -90,7 +90,7 @@ const flakes = [
   /* Tablets, phones and short windows: less room above and beside the video, so the hat is smaller */
   @media (max-width: 1199.98px), (max-height: 760px) {
     .xmas__hat {
-      --w: 59px;
+      --w: 48px;
     }
     .xmas__snow {
       top: -30px;
