@@ -1,6 +1,7 @@
 ---
 // "Meet me" video: a short silent loop plays by default; the button plays the full video with sound.
 import Icon from './Icon.astro';
+import ChristmasHat from './ChristmasHat.astro';
 interface Props {
   /** The full video; each language has its own, with its subtitles. */
   src: string;
@@ -36,6 +37,7 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
       ></path>
     </svg>
   </div>
+  <ChristmasHat />
   <figcaption class="meet__caption">
     <span>{caption}</span>
     <span class="meet__time">0:33</span>
@@ -120,6 +122,7 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
 
 <style>
   .meet {
+    position: relative;
     margin: 0;
     width: 250px;
   }
