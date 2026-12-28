@@ -13,7 +13,7 @@ notice: "Please note: I worked on this project about two years ago. The live web
 about: HomeServe is a global home insurance and home assistance provider, helping millions of homeowners protect and maintain their homes through subscription plans for essential household services.
 results:
   items:
-    - { big: "-70%", text: Checkout drop-offs }
+    - { big: "-70%", text: Cost per lead }
     - { big: "+122%", text: Weekly leads }
     - { big: "+125%", text: Customer base }
   note: In the first 3 months after launch.
@@ -153,6 +153,6 @@ blocks:
     text: Once the new experience was live, we could see the ==impact of it in the first 3 months.==
   - type: columns
     items:
-      - { big: "-70%", title: Checkout drop-offs, text: "Simplified the purchase journey by improving guidance, clarity, and user confidence at each stage" }
+      - { big: "-70%", title: Cost per lead, text: "Tested landing pages, messages and ads to find what brought in the right people for less" }
       - { big: "+122%", title: Weekly leads, text: Tested different value propositions and messages to see what worked best with German homeowners }
       - { big: "+125%", title: Customer base, text: Achieved within 3 months of launching the new website experience and marketing initiatives }

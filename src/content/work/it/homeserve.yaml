@@ -13,7 +13,7 @@ notice: "Nota: ho lavorato a questo progetto circa due anni fa. Da allora il sit
 about: HomeServe è un fornitore internazionale di assicurazioni e assistenza per la casa, che aiuta milioni di proprietari a proteggere e mantenere la propria abitazione con abbonamenti per i servizi domestici essenziali.
 results:
   items:
-    - { big: "-70%", text: Abbandoni al checkout }
+    - { big: "-70%", text: Costo per lead }
     - { big: "+122%", text: Contatti settimanali }
     - { big: "+125%", text: Base clienti }
   note: Nei primi 3 mesi dal lancio.
@@ -152,6 +152,6 @@ blocks:
     text: Una volta online la nuova esperienza, abbiamo potuto vederne ==l’impatto già nei primi 3 mesi.==
   - type: columns
     items:
-      - { big: "-70%", title: Abbandoni al checkout, text: "Abbiamo semplificato il percorso d’acquisto migliorando la guida, la chiarezza e la fiducia degli utenti in ogni fase" }
+      - { big: "-70%", title: Costo per lead, text: "Abbiamo testato landing page, messaggi e annunci per capire cosa portava le persone giuste a un costo più basso" }
       - { big: "+122%", title: Contatti settimanali, text: Abbiamo testato value proposition e messaggi diversi per capire cosa funzionava meglio con i proprietari di casa tedeschi }
       - { big: "+125%", title: Base clienti, text: Risultato raggiunto entro 3 mesi dal lancio del nuovo sito e delle iniziative di marketing }
