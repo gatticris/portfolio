@@ -29,13 +29,14 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../../../../case-studies/metiq/02-social-no-ads.jpg, alt: "Metiq social graphic: “No ads. No tracking. Fully offline.”" }
-      - { src: ../../../../case-studies/metiq/03-social-ambient-sounds.jpg, alt: Metiq social graphic with a phone showing ambient sounds }
-      - { src: ../../../../case-studies/metiq/04-social-pick-a-noise.jpg, alt: "Metiq social graphic: “Pick a noise. It starts instantly.”" }
-      - { src: ../../../../case-studies/metiq/05-social-choose-how-long.jpg, alt: "Metiq social graphic: “Choose how long you want to listen.”" }
-      - { src: ../../../../case-studies/metiq/06-social-noise-or-ambience.jpg, alt: "Metiq social graphic: “Noise or ambience. One tap away.”" }
-      - { src: ../../../../case-studies/metiq/07-social-presets.jpg, alt: "Metiq social graphic: “Choose a preset or create your own.”" }
-      - { src: ../../../../case-studies/metiq/08-social-binaural-beats.jpg, alt: "Metiq social graphic: “Listen to binaural beats.”" }
+      - { src: ../../../../case-studies/metiq/02-social-metiq.jpg, alt: "Metiq social graphic: “No ads. No tracking. Fully offline.”" }
+      - { src: ../../../../case-studies/metiq/03-social-create-your-mix.jpg, alt: "Metiq social graphic with a hand holding a phone, open on the “Create your mix” home screen" }
+      - { src: ../../../../case-studies/metiq/04-social-mix-everything.jpg, alt: "Metiq social graphic: “Mix everything. Set every volume.”" }
+      - { src: ../../../../case-studies/metiq/05-social-pick-a-noise.jpg, alt: "Metiq social graphic: “Pick a noise. It starts instantly.”" }
+      - { src: ../../../../case-studies/metiq/06-social-ambient-sounds.jpg, alt: "Metiq social graphic: “Layer ambient sounds.”" }
+      - { src: ../../../../case-studies/metiq/07-social-binaural-beats.jpg, alt: "Metiq social graphic: “Listen to binaural beats.”" }
+      - { src: ../../../../case-studies/metiq/08-social-your-own-sounds.jpg, alt: "Metiq social graphic: “Add your own sounds.”" }
+      - { src: ../../../../case-studies/metiq/08b-social-choose-how-long.jpg, alt: "Metiq social graphic: “Choose how long you want to listen.”" }
 
   - type: text
     label: Designing the experience
@@ -86,11 +87,28 @@ blocks:
       - { src: ../../../../case-studies/metiq/22-set-timer.png, alt: Setting a timer on the noise screen }
       - { src: ../../../../case-studies/metiq/23-noise-screen.png, alt: Metiq noise screen }
   - type: text
+    label: Second update
+    title: One mix for every sound
+    text: |
+      After this update, more feedback came in, and ==many users were asking for the same thing: to mix all the sounds together.== At that point, noise and ambient sounds were in separate tabs, and only one of the two could play at a time.
+      So we updated the app again. The home screen now invites users to ==create their own mix:== noise, ambient sounds, binaural beats, and even their own audio files can all play together.
+      Everything in the mix sits in one panel, where users can add or remove sounds, set the volume of each one, and save the result for later.
+  - type: grid
+    cols: 3
+    width: 740
+    items:
+      - { video: metiq/24-one-mix.mp4, sound: true, phone: true, alt: Creating a mix in the new version of Metiq }
+      - { src: ../../../../case-studies/metiq/25-home.png, alt: "The new Metiq home screen, with circles for noise, ambient sounds, binaural beats and custom sounds" }
+      - { src: ../../../../case-studies/metiq/26-your-mix.png, alt: "All the sounds in the mix in one panel, each with its own volume" }
+      - { src: ../../../../case-studies/metiq/27-ambient-sounds.png, alt: "Adding ambient sounds to the mix in Metiq" }
+      - { src: ../../../../case-studies/metiq/28-your-own-sounds.png, alt: "Personal audio files added to the mix in Metiq" }
+      - { src: ../../../../case-studies/metiq/29-save-mix.png, alt: "Saving a mix with a name in Metiq" }
+  - type: text
     text: |
       From the beginning, we also wanted to ==keep Metiq free from ads and tracking, while keeping the project open source.==
       If you find the app useful, you can support its development with a small donation, helping us keep it free and maintained!
   - type: donate
     items:
-      - { label: GitHub Sponsor, url: "https://github.com/sponsors/metiq-xyz", icon: ../../../../case-studies/metiq/24-donate-github.png }
-      - { label: Ko-fi, url: "https://ko-fi.com/metiq", icon: ../../../../case-studies/metiq/25-donate-kofi.png }
-      - { label: Liberapay, url: "https://liberapay.com/metiq", icon: ../../../../case-studies/metiq/26-donate-liberapay.svg }
+      - { label: GitHub Sponsor, url: "https://github.com/sponsors/metiq-xyz", icon: ../../../../case-studies/metiq/30-donate-github.png }
+      - { label: Ko-fi, url: "https://ko-fi.com/metiq", icon: ../../../../case-studies/metiq/31-donate-kofi.png }
+      - { label: Liberapay, url: "https://liberapay.com/metiq", icon: ../../../../case-studies/metiq/32-donate-liberapay.svg }

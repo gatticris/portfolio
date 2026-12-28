@@ -73,11 +73,11 @@ const REELS: Record<string, string[]> = {
     '12-facebook-ad.jpg',
   ],
   metiq: [
-    '02-social-no-ads.jpg',
-    '04-social-pick-a-noise.jpg',
-    '07-social-presets.jpg',
-    '08-social-binaural-beats.jpg',
-    '05-social-choose-how-long.jpg',
+    '02-social-metiq.jpg',
+    '05-social-pick-a-noise.jpg',
+    '04-social-mix-everything.jpg',
+    '07-social-binaural-beats.jpg',
+    '08b-social-choose-how-long.jpg',
     '13-review-simple-and-nice.jpg',
   ],
   metrom: [
@@ -123,7 +123,7 @@ export async function reelFor(id: string, lang: Lang): Promise<ReelFrame[] | und
 const CLIPS: Record<string, string> = {
   homeserve: 'homeserve/12-checkout-steps.mp4',
   ostrom: 'ostrom/10-neogrid-flow.mp4',
-  metiq: 'metiq/18-mixing-sounds.mp4',
+  metiq: 'metiq/24-one-mix.mp4',
   metrom: 'metrom/07-creating-a-campaign.mp4',
 };
 

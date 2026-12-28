@@ -29,13 +29,14 @@ blocks:
   - type: ticker
     height: 460
     items:
-      - { src: ../../../../case-studies/metiq/02-social-no-ads-it.png, alt: "Grafica social di Metiq: “Niente pubblicità. Senza tracking. 100% offline.”" }
-      - { src: ../../../../case-studies/metiq/03-social-ambient-sounds-it.png, alt: Grafica social di Metiq con un telefono che mostra i suoni d’ambiente }
-      - { src: ../../../../case-studies/metiq/04-social-pick-a-noise-it.png, alt: "Grafica social di Metiq: “Scegli un rumore. Inizia subito.”" }
-      - { src: ../../../../case-studies/metiq/05-social-choose-how-long-it.png, alt: "Grafica social di Metiq: “Scegli per quanto tempo ascoltare.”" }
-      - { src: ../../../../case-studies/metiq/06-social-noise-or-ambience-it.png, alt: "Grafica social di Metiq: “Rumore o atmosfera. Cambia con un tocco.”" }
-      - { src: ../../../../case-studies/metiq/07-social-presets-it.png, alt: "Grafica social di Metiq: “Scegli un preset o creane uno tuo.”" }
-      - { src: ../../../../case-studies/metiq/08-social-binaural-beats-it.png, alt: "Grafica social di Metiq: “Ascolta i battiti binaurali.”" }
+      - { src: ../../../../case-studies/metiq/02-social-metiq-it.png, alt: "Grafica social di Metiq: “Niente pubblicità. Senza tracking. 100% offline.”" }
+      - { src: ../../../../case-studies/metiq/03-social-create-your-mix-it.png, alt: "Grafica social di Metiq con una mano che tiene un telefono, aperto sulla schermata “Crea il tuo mix”" }
+      - { src: ../../../../case-studies/metiq/04-social-mix-everything-it.png, alt: "Grafica social di Metiq: “Mixa tutto. Regola ogni volume.”" }
+      - { src: ../../../../case-studies/metiq/05-social-pick-a-noise-it.png, alt: "Grafica social di Metiq: “Scegli un rumore. Inizia subito.”" }
+      - { src: ../../../../case-studies/metiq/06-social-ambient-sounds-it.png, alt: "Grafica social di Metiq: “Combina i suoni ambientali.”" }
+      - { src: ../../../../case-studies/metiq/07-social-binaural-beats-it.png, alt: "Grafica social di Metiq: “Ascolta i battiti binaurali.”" }
+      - { src: ../../../../case-studies/metiq/08-social-your-own-sounds-it.png, alt: "Grafica social di Metiq: “Aggiungi i tuoi suoni.”" }
+      - { src: ../../../../case-studies/metiq/08b-social-choose-how-long-it.png, alt: "Grafica social di Metiq: “Scegli per quanto tempo ascoltare.”" }
 
   - type: text
     label: Progettare l’esperienza
@@ -86,11 +87,28 @@ blocks:
       - { src: ../../../../case-studies/metiq/22-set-timer-it.png, alt: Impostare un timer nella schermata dei rumori }
       - { src: ../../../../case-studies/metiq/23-noise-screen-it.png, alt: La schermata dei rumori di Metiq }
   - type: text
+    label: Secondo aggiornamento
+    title: Un solo mix per tutti i suoni
+    text: |
+      Dopo questo aggiornamento sono arrivati altri feedback, e ==molti utenti chiedevano la stessa cosa: poter mixare tutti i suoni insieme.== In quel momento rumori e suoni d’ambiente erano in due sezioni separate, e si potevano ascoltare solo gli uni o gli altri.
+      Così abbiamo aggiornato di nuovo l’app. Ora la schermata principale invita a ==creare il proprio mix:== rumori, suoni d’ambiente, battiti binaurali e persino i propri file audio possono suonare tutti insieme.
+      Tutto il mix si trova in un unico pannello, dove si possono aggiungere o togliere suoni, regolare il volume di ognuno e salvare il risultato per dopo.
+  - type: grid
+    cols: 3
+    width: 740
+    items:
+      - { video: metiq/24-one-mix-it.mp4, sound: true, phone: true, alt: Creare un mix nella nuova versione di Metiq }
+      - { src: ../../../../case-studies/metiq/25-home-it.png, alt: "La nuova schermata principale di Metiq, con i cerchi per rumori, suoni d’ambiente, binaurali e suoni personali" }
+      - { src: ../../../../case-studies/metiq/26-your-mix-it.png, alt: "Tutti i suoni del mix in un unico pannello, ognuno con il suo volume" }
+      - { src: ../../../../case-studies/metiq/27-ambient-sounds-it.png, alt: "Aggiungere suoni d’ambiente al mix in Metiq" }
+      - { src: ../../../../case-studies/metiq/28-your-own-sounds-it.png, alt: "File audio personali aggiunti al mix in Metiq" }
+      - { src: ../../../../case-studies/metiq/29-save-mix-it.png, alt: "Salvare un mix con un nome in Metiq" }
+  - type: text
     text: |
       Fin dall’inizio volevamo anche ==mantenere Metiq libera da pubblicità e tracciamento, e il progetto open source.==
       Se trovi utile l’app, puoi sostenerne lo sviluppo con una piccola donazione, aiutandoci a mantenerla gratuita e aggiornata!
   - type: donate
     items:
-      - { label: GitHub Sponsor, url: "https://github.com/sponsors/metiq-xyz", icon: ../../../../case-studies/metiq/24-donate-github.png }
-      - { label: Ko-fi, url: "https://ko-fi.com/metiq", icon: ../../../../case-studies/metiq/25-donate-kofi.png }
-      - { label: Liberapay, url: "https://liberapay.com/metiq", icon: ../../../../case-studies/metiq/26-donate-liberapay.svg }
+      - { label: GitHub Sponsor, url: "https://github.com/sponsors/metiq-xyz", icon: ../../../../case-studies/metiq/30-donate-github.png }
+      - { label: Ko-fi, url: "https://ko-fi.com/metiq", icon: ../../../../case-studies/metiq/31-donate-kofi.png }
+      - { label: Liberapay, url: "https://liberapay.com/metiq", icon: ../../../../case-studies/metiq/32-donate-liberapay.svg }
