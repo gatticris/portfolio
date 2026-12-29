@@ -45,16 +45,20 @@ const letters = [...t.intro.hello];
     var ctx = cv.getContext('2d');
     if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return intro.remove();
 
-    var root = document.documentElement;
     var over = false;
     function done() {
       if (over) return;
       over = true;
       intro.remove();
-      root.classList.remove('intro-running');
+      removeEventListener('wheel', hold);
+      removeEventListener('touchmove', hold);
       removeEventListener('resize', size);
     }
-    root.classList.add('intro-running');
+    // No scrolling during the splash. Not done with overflow: hidden, because that hides
+    // the scroll bar and the page shifts sideways when it comes back.
+    function hold(e) { if (e.cancelable) e.preventDefault(); }
+    addEventListener('wheel', hold, { passive: false });
+    addEventListener('touchmove', hold, { passive: false });
     setTimeout(done, 4500); // safety net
 
     // Times in seconds. OPEN: when the blue starts to drain (the text fades just before, see --open in the CSS);
@@ -122,10 +126,6 @@ const letters = [...t.intro.hello];
 </script>
 
 <style>
-  :global(html.intro-running) {
-    overflow: hidden;
-  }
-
   .intro {
     position: fixed;
     inset: 0;
