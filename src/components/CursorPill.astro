@@ -21,6 +21,8 @@ const { label } = Astro.props;
 </div>
 
 <script>
+  import { whenSettled } from '../lib/settle';
+
   const pill = document.querySelector<HTMLElement>('.cursor-pill');
   const text = pill?.querySelector<HTMLElement>('.cursor-pill__label');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -40,14 +42,21 @@ const { label } = Astro.props;
       raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
     let current: HTMLElement | null = null;
+    let waiting: HTMLElement | null = null; // the picture the mouse is on, its label not shown yet
     const hide = () => {
-      current = null;
+      current = waiting = null;
       pill.classList.remove('is-on');
     };
     document.addEventListener('pointerover', (e) => {
       const el = (e.target as Element).closest<HTMLElement>('[data-cursor], [data-caption]');
       if (!el || el.dataset.cursor === 'none') return hide();
-      if (el === current) return;
+      if (el === current || el === waiting) return;
+      waiting = el;
+      whenSettled(el, e, (at) => show(el, at));
+    });
+    const show = (el: HTMLElement, e: PointerEvent) => {
+      if (waiting !== el) return;
+      waiting = null;
       const wasOn = current !== null;
       current = el;
       text.textContent = el.dataset.caption ?? pill.dataset.label ?? '';
@@ -63,7 +72,7 @@ const { label } = Astro.props;
       }
       if (!raf) tick();
       pill.classList.add('is-on');
-    });
+    };
     document.addEventListener('pointermove', (e) => {
       if (!current) return;
       x = e.clientX;

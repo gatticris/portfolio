@@ -51,6 +51,7 @@ const isEnglishHome = lang === defaultLang && localPath(here, defaultLang) === '
                 document.documentElement.style.visibility = 'hidden';
                 // Tell the Italian homepage to still play the opening animation.
                 sessionStorage.setItem('intro-play', '1');
+                sessionStorage.removeItem('wrapped-2026'); // and to show the big Wrapped box again
                 location.replace('/it/' + location.search + location.hash);
               }
             } catch (e) {}

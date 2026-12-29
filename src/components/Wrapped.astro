@@ -1,0 +1,357 @@
+---
+// "My 2026, wrapped": a small pop-over above the chat button that opens the video on top of the page.
+// Once closed or watched it becomes a round button in the same corner, so the video can always be opened again.
+// Seasonal: to remove it, delete this file, its two lines in HomePage.astro and one in Base.astro, "wrapped" in src/i18n
+// and public/video/wrapped-2026*; src/lib/settle.ts and its uses in WorkCard and CursorPill can go too.
+import Icon from './Icon.astro';
+import { useText, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = useText(lang).wrapped;
+// The video exists in both languages: wrapped-2026.mp4 and wrapped-2026-it.mp4, each with its cover
+// and a sharper "-large" copy for computers (under 25 MB, the most Cloudflare accepts for one file)
+const file = lang === 'it' ? '/video/wrapped-2026-it' : '/video/wrapped-2026';
+const poster = `${file}-poster.jpg`;
+const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks after the comma
+---
+
+<section class="wrapped" id="wrapped" aria-label={w.label}>
+  <div class="wrapped__card">
+    <button class="wrapped__open" type="button" data-wrapped-play>
+      <span class="wrapped__picture"><img src={poster} alt="" width="1280" height="960" /></span>
+      <span class="wrapped__words">
+        <span class="wrapped__title">{year} <br class="wrapped__break" />{rest}</span>
+        <span class="wrapped__text">{w.text} <Icon name="arrow-right" size={15} /></span>
+      </span>
+    </button>
+    <button class="wrapped__dismiss" type="button" aria-label={w.dismiss}><Icon name="close" size={16} /></button>
+  </div>
+  <button class="wrapped__mini" type="button" data-wrapped-play aria-label={w.play} title={w.play}>
+    <img src="/video/wrapped-2026-year.jpg" alt="" width="216" height="216" />
+  </button>
+</section>
+<noscript><style is:inline>.wrapped { display: none; }</style></noscript>
+<script is:inline>
+  // The box shows on every reload and every arrival from outside. Moving around the site (back from a case
+  // study, switching language) keeps the circle if it was closed. Runs right away, so nothing flashes.
+  (function () {
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var type = nav && nav.type;
+      var ref = document.referrer;
+      var fromSite = ref && new URL(ref).origin === location.origin;
+      if (type === 'reload' || (type !== 'back_forward' && !fromSite)) sessionStorage.removeItem('wrapped-2026');
+      else if (sessionStorage.getItem('wrapped-2026') === 'seen') document.getElementById('wrapped').classList.add('is-mini');
+    } catch (e) {}
+  })();
+</script>
+
+<dialog class="wrapped-player" id="wrapped-player" aria-label={w.label}>
+  <button class="wrapped-player__close" type="button" aria-label={w.close}><Icon name="close" size={18} /></button>
+  <video poster={poster} width="1600" height="1200" preload="none" controls playsinline>
+    <source src={`${file}.mp4`} media="(max-width: 809.98px) and (pointer: coarse)" type="video/mp4" />
+    <source src={`${file}-large.mp4`} type="video/mp4" />
+  </video>
+</dialog>
+
+<script>
+  const KEY = 'wrapped-2026'; // remembers, for this visit, that it was closed or watched (read by the short script above)
+
+  const root = document.getElementById('wrapped');
+  const player = document.getElementById('wrapped-player') as HTMLDialogElement | null;
+  if (root && player) {
+    const video = player.querySelector('video')!;
+    const mini = root.querySelector<HTMLButtonElement>('.wrapped__mini')!;
+    // Read in lib/settle.ts, so the project picture under the mouse doesn't start by itself
+    const justClosed = () => (root.dataset.closedAt = String(Date.now()));
+
+    const shrink = () => {
+      justClosed();
+      root.classList.add('is-mini');
+      try {
+        sessionStorage.setItem(KEY, 'seen');
+      } catch {}
+    };
+
+    root.querySelector('.wrapped__dismiss')!.addEventListener('click', () => {
+      shrink();
+      mini.focus({ preventScroll: true });
+    });
+    root.querySelectorAll('[data-wrapped-play]').forEach((button) =>
+      button.addEventListener('click', () => {
+        player.showModal();
+        shrink();
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }),
+    );
+    player.querySelector('.wrapped-player__close')!.addEventListener('click', () => player.close());
+    // A click outside the video closes it too (Esc is built in)
+    player.addEventListener('click', (e) => {
+      if (e.target === player) player.close();
+    });
+    player.addEventListener('close', () => {
+      justClosed();
+      video.pause();
+      mini.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .wrapped {
+    --line: rgba(219, 219, 219, 0.54);
+    position: fixed;
+    right: 30px; /* same right edge as the chat button */
+    bottom: 25px;
+    z-index: 9; /* under the chat */
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  /* The open chat needs this corner */
+  :global(body:has(.chat.is-open)) .wrapped {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* The pop-over */
+  .wrapped__card {
+    position: absolute;
+    right: 0;
+    bottom: 73px; /* above the chat button */
+    width: 264px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    pointer-events: auto;
+    transform-origin: 100% 100%;
+    transition:
+      opacity 0.25s,
+      transform 0.35s var(--ease-out),
+      visibility 0s 0.35s;
+  }
+  .is-mini .wrapped__card {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+  .wrapped__open {
+    display: block;
+    width: 100%;
+    text-align: left;
+    letter-spacing: inherit;
+  }
+  .wrapped__picture {
+    display: block;
+    height: 190px;
+    background: #0b0b0f;
+    overflow: hidden;
+  }
+  .wrapped__picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: wrapped-drift 7s ease-in-out infinite alternate;
+  }
+  .wrapped__words {
+    display: block;
+    padding: 14px 16px 16px;
+  }
+  .wrapped__title,
+  .wrapped__text {
+    display: block;
+    line-height: 1.3;
+  }
+  .wrapped__title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .wrapped__break {
+    display: none;
+  }
+  .wrapped__text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--grey);
+    transition: color 0.2s;
+  }
+  .wrapped__open:hover .wrapped__text {
+    color: var(--blue);
+  }
+  .wrapped__open:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -3px;
+    border-radius: 18px;
+  }
+  .wrapped__dismiss {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    color: #141414;
+  }
+  .wrapped__dismiss:hover {
+    background: #141414;
+    color: #fff;
+  }
+
+  /* Closed: the round button, above "Chat with me" like the box */
+  .wrapped__mini {
+    position: absolute;
+    right: 0;
+    bottom: 73px;
+    width: 54px;
+    height: 54px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #0b0b0f;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.4);
+    transition:
+      opacity 0.25s,
+      transform 0.4s var(--ease-out),
+      box-shadow 0.18s;
+  }
+  .wrapped__mini img {
+    width: 100%;
+    height: 100%;
+  }
+  .is-mini .wrapped__mini {
+    opacity: 1;
+    visibility: inherit; /* so it goes away with the rest when the chat opens */
+    transform: none;
+    pointer-events: auto;
+  }
+  .is-mini .wrapped__mini:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  }
+  .wrapped__mini:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  @keyframes wrapped-drift {
+    to {
+      transform: scale(1.1);
+    }
+  }
+
+  /* Phones: a short bar above the chat button, with the whole cover small on the left and only the title, on two lines */
+  @media (max-width: 809.98px) {
+    .wrapped__card {
+      width: max-content;
+      max-width: calc(100vw - 46px);
+    }
+    .wrapped__open {
+      display: flex;
+      align-items: center;
+    }
+    .wrapped__picture {
+      flex: none;
+      align-self: stretch;
+      width: 70px;
+      height: auto;
+      min-height: 56px;
+      position: relative;
+    }
+    .wrapped__picture img {
+      position: absolute;
+      inset: 0;
+      animation: none; /* the slow zoom would cut the lettering */
+    }
+    .wrapped__words {
+      padding: 10px 36px 10px 10px;
+    }
+    .wrapped__title {
+      font-size: 15px;
+    }
+    .wrapped__break {
+      display: inline;
+    }
+    .wrapped__text {
+      display: none;
+    }
+    .wrapped__dismiss {
+      top: 50%;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      margin-top: -20px;
+    }
+  }
+
+  /* The video, on top of the page (same look as the enlarged pictures in the case studies) */
+  :global(html:has(.wrapped-player[open])) {
+    overflow: hidden;
+  }
+  .wrapped-player {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .wrapped-player[open] {
+    display: grid;
+    place-items: center;
+    animation: wrapped-fade 0.25s var(--ease-out);
+  }
+  .wrapped-player::backdrop {
+    background: rgba(242, 242, 242, 0.92);
+    backdrop-filter: blur(8px);
+  }
+  .wrapped-player video {
+    width: min(92vw, calc((100vh - 128px) * 4 / 3), 1280px);
+    width: min(92vw, calc((100dvh - 128px) * 4 / 3), 1280px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    background: #0b0b0f;
+  }
+  .wrapped-player__close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #141414;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  .wrapped-player__close:hover {
+    background: #141414;
+    color: #fff;
+  }
+  @keyframes wrapped-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

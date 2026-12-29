@@ -102,6 +102,8 @@ const summaryWords = keepShortWords(summary).split(' ');
 </article>
 
 <script>
+  import { whenSettled } from '../lib/settle';
+
   // Hovering a case study picture: the cover shrinks back into a white-edged card on the site's
   // light grey, and five pictures from inside the case study pop out from behind it, one after
   // another, fanning out: two to the left, two to the right and one over the top. They sharpen from big pixels
@@ -467,7 +469,7 @@ const summaryWords = keepShortWords(summary).split(' ');
         my = (e.clientY - r.top) / r.height;
       };
 
-      media.addEventListener('pointerenter', (e) => {
+      const begin = (e: PointerEvent) => {
         loadPictures();
         loadClip();
         video?.play().catch(() => {});
@@ -481,7 +483,8 @@ const summaryWords = keepShortWords(summary).split(' ');
         cancelAnimationFrame(loop);
         last = performance.now();
         loop = requestAnimationFrame(frame);
-      });
+      };
+      media.addEventListener('pointerenter', (e) => whenSettled(media, e, begin));
       // the pictures load as the card scrolls into view, so the hover starts at once; the video waits for the hover
       new IntersectionObserver((entries, seen) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;

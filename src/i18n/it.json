@@ -176,6 +176,14 @@
     ]
   },
 
+  "wrapped": {
+    "label": "Il mio 2026, in breve",
+    "title": "Il mio 2026, in breve 🎁",
+    "text": "Ti va di dare un’occhiata?",
+    "play": "Guarda il mio 2026, in breve",
+    "dismiss": "Riduci",
+    "close": "Chiudi il video"
+  },
   "chat": {
     "label": "Chat con Cristina",
     "open": "Facciamo due chiacchiere",

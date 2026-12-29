@@ -176,6 +176,14 @@
     ]
   },
 
+  "wrapped": {
+    "label": "My 2026, wrapped",
+    "title": "My 2026, wrapped 🎁",
+    "text": "Curious? Take a look",
+    "play": "Watch my 2026, wrapped",
+    "dismiss": "Make this smaller",
+    "close": "Close video"
+  },
   "chat": {
     "label": "Chat with Cristina",
     "open": "Chat with me",
