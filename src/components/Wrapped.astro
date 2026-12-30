@@ -2,7 +2,7 @@
 // "My 2026, wrapped": a small pop-over above the chat button that opens the video on top of the page.
 // Once closed or watched it becomes a round button in the same corner, so the video can always be opened again.
 // Seasonal: to remove it, delete this file, its two lines in HomePage.astro and one in Base.astro, "wrapped" in src/i18n
-// and public/video/wrapped-2026*; src/lib/settle.ts and its uses in WorkCard and CursorPill can go too.
+// public/video/wrapped-2026* and public/wrapped-video-opened.html; src/lib/settle.ts and its uses in WorkCard and CursorPill can go too.
 import Icon from './Icon.astro';
 import { useText, type Lang } from '../i18n';
 interface Props {
@@ -75,6 +75,21 @@ const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks aft
       } catch {}
     };
 
+    // Counts the people who open the video, once per visit: the analytics only counts pages, so an invisible
+    // one is loaded (public/wrapped-video-opened.html). Only in the published site, like the analytics itself.
+    const count = () => {
+      if (!import.meta.env.PROD) return;
+      try {
+        if (sessionStorage.getItem(`${KEY}-counted`)) return;
+        sessionStorage.setItem(`${KEY}-counted`, 'yes');
+      } catch {}
+      const page = document.createElement('iframe');
+      page.src = '/wrapped-video-opened';
+      page.hidden = true;
+      page.tabIndex = -1;
+      document.body.append(page);
+    };
+
     root.querySelector('.wrapped__dismiss')!.addEventListener('click', () => {
       shrink();
       mini.focus({ preventScroll: true });
@@ -85,6 +100,7 @@ const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks aft
         shrink();
         video.currentTime = 0;
         video.play().catch(() => {});
+        count();
       }),
     );
     player.querySelector('.wrapped-player__close')!.addEventListener('click', () => player.close());
