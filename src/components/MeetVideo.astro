@@ -43,6 +43,8 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
 </figure>
 
 <script>
+  import { countOnce } from '../lib/count';
+
   const fmt = (s: number) => {
     const t = Math.max(0, Math.round(s));
     return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
@@ -70,6 +72,7 @@ const { src, caption, playLabel, pauseLabel } = Astro.props;
       if (full.paused) {
         root.classList.add('is-active');
         full.play();
+        countOnce('intro-video-opened'); // for the visit statistics
         preview.pause();
       } else {
         full.pause();

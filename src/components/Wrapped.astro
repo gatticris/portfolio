@@ -57,6 +57,8 @@ const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks aft
 </dialog>
 
 <script>
+  import { countOnce } from '../lib/count';
+
   const KEY = 'wrapped-2026'; // remembers, for this visit, that it was closed or watched (read by the short script above)
 
   const root = document.getElementById('wrapped');
@@ -75,21 +77,6 @@ const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks aft
       } catch {}
     };
 
-    // Counts the people who open the video, once per visit: the analytics only counts pages, so an invisible
-    // one is loaded (public/wrapped-video-opened.html). Only in the published site, like the analytics itself.
-    const count = () => {
-      if (!import.meta.env.PROD) return;
-      try {
-        if (sessionStorage.getItem(`${KEY}-counted`)) return;
-        sessionStorage.setItem(`${KEY}-counted`, 'yes');
-      } catch {}
-      const page = document.createElement('iframe');
-      page.src = '/wrapped-video-opened';
-      page.hidden = true;
-      page.tabIndex = -1;
-      document.body.append(page);
-    };
-
     root.querySelector('.wrapped__dismiss')!.addEventListener('click', () => {
       shrink();
       mini.focus({ preventScroll: true });
@@ -100,7 +87,7 @@ const [year, rest] = w.title.split(/(?<=,) /); // on phones the title breaks aft
         shrink();
         video.currentTime = 0;
         video.play().catch(() => {});
-        count();
+        countOnce('wrapped-video-opened'); // for the visit statistics
       }),
     );
     player.querySelector('.wrapped-player__close')!.addEventListener('click', () => player.close());
